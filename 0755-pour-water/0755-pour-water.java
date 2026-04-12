@@ -12,6 +12,8 @@ class Solution {
                 cur += 1;
             }
             // move left to k again ??
+            // in case the movement was equal all the way
+            // it should have been at k
             while (cur > k && heights[cur] == heights[cur-1]){
                 cur -= 1;
             }
