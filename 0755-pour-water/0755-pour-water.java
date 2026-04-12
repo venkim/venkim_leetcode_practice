@@ -12,7 +12,7 @@ class Solution {
                 cur += 1;
             }
             // move left to k again ??
-            while (cur > k && heights[cur] >= heights[cur-1]){
+            while (cur > k && heights[cur] == heights[cur-1]){
                 cur -= 1;
             }
             heights[cur] += 1;
