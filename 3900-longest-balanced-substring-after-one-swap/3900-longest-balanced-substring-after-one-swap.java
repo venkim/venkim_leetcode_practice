@@ -1,58 +1,58 @@
 class Solution {
+    private static final char ZERO = '0';
+    private static final char ONEX = '1';
     public int longestBalanced(String s) {
         int n = s.length();
-        Map<Integer,List<Integer>> mp = new HashMap<>();
-        mp.put(0, new ArrayList<>());
-        mp.get(0).add( -1 );
-
-        int mx = 0, cnt = 0, cnt0 = 0, cnt1 = 0;
-        int[] pref = new int[1+n];
-        for(int i = 1; i <= n; i++){
-            pref[i] = pref[i-1] + (s.charAt(i-1) == '1' ? 1 : 0);
-            if (s.charAt(i-1) == '1') 
-                cnt1 += 1;
-            else
-                cnt0 += 1;
+        int[] cnt = new int[2];
+        int[] prefones = new int[1+n];
+        for(int i = 0; i < n; i += 1){
+            cnt[s.charAt(i) - '0'] += 1;
+            prefones[i+1] = prefones[i] + (s.charAt(i) == ONEX ? 1 : 0);
         }
 
+        int balance = 0, maxlen = 0;
+        Map<Integer,List<Integer>> cnt2Idx = new HashMap<>();
+        cnt2Idx.put(0, new ArrayList<>());
+        cnt2Idx.get(0).add(-1);
         for(int i = 0; i < n; i++){
             char chq = s.charAt(i);
-            if (chq == '1'){
-                cnt += 1;
-            } else {
-                cnt -= 1;
-            }
-            if (mp.containsKey(cnt)){
-                for(int idx : mp.get(cnt)){
-                    mx = Math.max(mx, i - idx);
+            // balance denotes equal number or a over cnt or under cnt
+            // +s mean more 
+            balance += (s.charAt(i) == ZERO ? -1 : 1);
+            if (cnt2Idx.containsKey(balance)){
+                for(int idx : cnt2Idx.get(balance)){
+                    maxlen = Math.max(maxlen, i - idx);
                     break;
                 }
             }
-            mp.putIfAbsent(cnt, new ArrayList<>());
-            mp.get(cnt).add(i);
+            cnt2Idx.putIfAbsent(balance, new ArrayList<>());
+            cnt2Idx.get(balance).add(i);
 
-            if (mp.containsKey(cnt-2)){
-                List<Integer> lst = mp.get(cnt-2);
-                for(int idx : lst){
-                    int one = pref[i+1] - pref[idx + 1];
-                    int zero = (i - idx - one);
-                    if (zero < cnt0){
-                        mx = Math.max(mx, i - idx);
+            // one too many zero -- so if there is a 1 available exchange
+            if (cnt2Idx.containsKey(balance - 2)){
+                List<Integer> lst = cnt2Idx.get(balance-2);
+                for(int idx: lst){
+                    int oneinside = prefones[i+1] - prefones[idx+1];
+                    int zeroinside = i - idx - oneinside;
+                    if (zeroinside < cnt[0]){
+                        maxlen = Math.max(maxlen, i - idx);
                         break;
                     }
                 }
             }
 
-            if (mp.containsKey(cnt + 2)){
-                for(int idx : mp.get(cnt+2)){
-                    int one = pref[i+1] - pref[idx+1];
-                    if (one < cnt1){
-                        mx = Math.max(mx, i - idx);
+            // one too many ONES - so if there is a zero available
+            if (cnt2Idx.containsKey(balance + 2)){
+                List<Integer> lst = cnt2Idx.get(balance + 2);
+                for(int idx : lst){
+                    int oneinside = prefones[i+1] - prefones[idx+1];
+                    if (oneinside < cnt[1]){
+                        maxlen = Math.max(maxlen, i - idx);
                         break;
                     }
                 }
             }
         }
-        return mx;
+        return maxlen;
     }
 }
