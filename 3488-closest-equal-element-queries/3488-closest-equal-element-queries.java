@@ -4,20 +4,22 @@ class Solution {
         int[] lft = new int[n];
         int[] rgt = new int[n];
 
-        Map<Integer,Integer> pos = new HashMap<>();
-        for(int i = -n; i < n; i += 1){
+        Map<Integer,Integer> posmap = new HashMap<>();
+        for(int i = -1*n; i < n; i++){
+            int x = a[ (i + n) % n];
             if (i >= 0){
-                lft[i] = pos.getOrDefault(a[i], i - n);
+                lft[i] = posmap.getOrDefault(x, i - n);
             }
-            pos.put(a[ (i % n + n) % n] , i);
+            posmap.put(x, i);
         }
 
-        pos.clear();
-        for(int i = 2*n  - 1; i >= 0; i--){
+        posmap.clear();
+        for(int i = 2*n - 1; i >= 0; i--){
+            int x = a[ (i + n) % n];
             if (i < n){
-                rgt[i] = pos.getOrDefault(a[i], i + n);
+                rgt[i] = posmap.getOrDefault(x, i + n);
             }
-            pos.put(a[i % n], i);
+            posmap.put(x, i);
         }
 
         int qlen = queries.length;
