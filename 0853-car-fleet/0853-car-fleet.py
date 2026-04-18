@@ -1,14 +1,15 @@
 class Solution:
     def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
-        posspd = sorted(zip(position, speed))
-        reachtimes = [float(target - p)/s for p,s in posspd]
-        n = len(position)
-        numFleet = 1
-        prevTgtReach = reachtimes[-1]
+        posspd = sorted(zip(position,speed));
+        time2target = [(target - pos)/spd for pos, spd in posspd]
+        numfleet, n = 1, len(position)
+        prevtime2tgt = time2target[-1]
         for i in range(n-2, -1, -1):
-            curTgtReach = reachtimes[i]
-            if curTgtReach > prevTgtReach:  # takes longer to reach target, then fleet adds
-                numFleet += 1               # add fleet cnt and update prev to slower one
-                prevTgtReach = curTgtReach
-        return numFleet
-        
+            curtime2tgt = time2target[i]
+            # if prev fleet would take less time than current 
+            # then fleets increase and prev is set to curr
+            if prevtime2tgt < curtime2tgt:
+                numfleet += 1
+                prevtime2tgt = curtime2tgt
+        return numfleet
+
