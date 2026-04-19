@@ -1,7 +1,8 @@
 class Bucket:
-    self.used = False
-    self.minval = float("inf")
-    self.maxval = float("-inf")
+    def __init__(self):
+        self.used = False
+        self.minval = float("inf")
+        self.maxval = float("-inf")
 class Solution:
     def maximumGap(self, nums: List[int]) -> int:
         if len(nums) < 2:
