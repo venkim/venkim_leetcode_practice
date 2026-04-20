@@ -1,14 +1,18 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        cashonhand, debtonhand = 0, 0
-        n = len(prices)
-        if (n < 2):
-            return 0
-        debtonhand = -prices[0]
-        for i in range(1, n):
-            cashonhand = max(cashonhand, prices[i] + debtonhand)
-            debtonhand = max(debtonhand, cashonhand - prices[i])
+        i, n = 0, len(prices)
+        valley,peak,maxpft = prices[0],prices[0],0
+        while i < n - 1:
+            while i < n - 1 and prices[i] >= prices[i+1]:
+                i += 1
+            
+            valley = prices[i]
+            while i < n - 1 and prices[i] <= prices[i+1]:
+                i += 1
+            peak = prices[i]
+
+            maxpft += (peak - valley)
+        return maxpft
         
-        return max(cashonhand, debtonhand)
-        
+
         
