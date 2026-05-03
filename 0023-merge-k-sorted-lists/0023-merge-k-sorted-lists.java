@@ -10,32 +10,33 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        if (lists == null || lists.length == 0){
+        if (lists == null || lists.length == 0)
             return null;
+        
+        ListNode p = lists[0];
+        for(int i = 1; i < lists.length; i++){
+            p = mergeLists(p, lists[i]);
         }
-        PriorityQueue<ListNode> pq = new PriorityQueue<ListNode>(
-            new Comparator<ListNode>(){
-                public int compare(ListNode u, ListNode v){
-                    return Integer.compare(u.val, v.val);
-                }
-            }
-        );
-
+        return p;
+    }
+    private ListNode mergeLists(ListNode u, ListNode v){
         ListNode dummy = new ListNode(-1);
         ListNode tail = dummy;
-        for(ListNode node: lists){
-            if (node != null)
-                pq.offer(node);
-        }
-
-        while (!pq.isEmpty()){
-            ListNode curr = pq.poll();
-            tail.next = curr;
-            tail = curr;
-            if (curr.next != null){
-                pq.offer(curr.next);
+        while (u != null && v != null){
+            if (u.val < v.val){
+                tail.next = u;
+                tail = u;
+                u = u.next;
+            } else {
+                tail.next = v;
+                tail = v;
+                v = v.next;
             }
         }
+        if (u != null)
+            tail.next = u;
+        if (v != null)
+            tail.next = v;
         return dummy.next;
     }
 }
