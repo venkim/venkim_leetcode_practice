@@ -3,45 +3,37 @@ class Solution {
     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
         this.m = nums1.length;
         this.n = nums2.length;
-
         int total = m + n;
         if (total % 2 == 1){
-            return 1.0 *findKth(nums1, 0, m-1, nums2, 0, n-1, total/2);
+            return findkth(nums1, 0, m-1, nums2, 0, n-1, total / 2);
         } else {
-            int a = findKth(nums1, 0, m-1, nums2, 0, n-1, total/2 - 1);
-            int b = findKth(nums1, 0, m-1, nums2, 0, n-1, total/2);
-            return (1.0*a + 1.0*b)/2.0;
+            int a = findkth(nums1, 0, m-1, nums2, 0, n-1, total/2 - 1);
+            int b = findkth(nums1, 0, m-1, nums2, 0, n-1, total/2);
+            return (a + b)/2.0;
         }
     }
-    private int findKth(int[] nums1, int alo, int ahi, 
-                        int[] nums2, int blo, int bhi, int k){
+    private int findkth(int[] a, int alo, int ahi, int[] b, int blo, int bhi, int k){
         if (alo > ahi){
-            return nums2[k - alo];
+            return b[k - alo];
         }
         if (blo > bhi){
-            return nums1[k - blo];
+            return a[k - blo];
         }
-        int midaidx = (alo + ahi)/2;
-        int midbidx = (blo + bhi)/2;
-
+        int midaidx = alo + (ahi - alo)/2;
+        int midbidx = blo + (bhi - blo)/2;
         if (k <= midaidx + midbidx){
-            // it is on the left side
-            if (nums1[midaidx] < nums2[midbidx]){
-                // skip the high b side
-                return findKth(nums1, alo, ahi,
-                    nums2, blo, midbidx - 1, k);
+            // drop on the high side
+            if (a[midaidx] < b[midbidx]){
+                return findkth(a, alo, ahi, b, blo, midbidx -1, k);
             } else {
-                return findKth(nums1, alo, midaidx - 1,
-                    nums2, blo, bhi, k);
+                return findkth(a, alo, midaidx - 1, b, blo, bhi, k);
             }
         } else {
-            // it is on the right side - so drop the left side
-            if (nums1[midaidx] < nums2[midbidx]){
-                return findKth(nums1, midaidx + 1, ahi,
-                    nums2, blo, bhi, k);
+            // drop on the lo side
+            if (a[midaidx] < b[midbidx]){
+                return findkth(a, midaidx + 1, ahi, b, blo, bhi, k);
             } else {
-                return findKth(nums1, alo, ahi,
-                    nums2, midbidx + 1, bhi, k);
+                return findkth(a, alo, ahi, b, midbidx + 1, bhi, k);
             }
         }
     }
