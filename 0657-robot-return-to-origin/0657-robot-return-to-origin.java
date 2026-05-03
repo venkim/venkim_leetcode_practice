@@ -1,21 +1,22 @@
 class Solution {
-    private static final String dirs = "LRUD";
     public boolean judgeCircle(String moves) {
-        int[] cnt = new int[4];
-        int n = moves.length();
-        for(int i = 0; i < n; i++){
-            int idx = dirs.indexOf(moves.charAt(i));
-            if (idx % 2 == 0){
-                cnt[idx] += 1;
+        int cntlft = 0;
+        int cntup = 0;
+        for(char chq: moves.toCharArray()){
+            if (chq == 'L'){
+                cntlft += 1;
+            } else if (chq == 'R'){
+                cntlft -= 1;
+            } else if (chq == 'U'){
+                cntup += 1;
             } else {
-                cnt[idx] -= 1;
+                cntup -= 1;
             }
         }
-        int lateral = cnt[0] + cnt[1];
-        int updownx = cnt[2] + cnt[3];
-        if (lateral == 0 && updownx == 0)
-            return true;
-        return false;
         
+        if (cntlft == 0 && cntup == 0){
+            return true;
+        }
+        return false;
     }
 }
