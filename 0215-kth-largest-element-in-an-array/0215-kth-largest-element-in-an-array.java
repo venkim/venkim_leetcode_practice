@@ -1,34 +1,32 @@
 class Solution {
     public int findKthLargest(int[] a, int k) {
         int n = a.length;
-        int lft = 0, rgt = n-1;
+        int lft = 0, rgt = n - 1;
         while (true){
             int pvt = partition(a, lft, rgt);
             if (pvt == n - k){
-                // found the element
                 return a[pvt];
             } else if (pvt < n - k){
-                lft = pvt + 1;
+                lft = 1 + pvt; 
             } else {
                 rgt = pvt - 1;
             }
         }
-
     }
     private int partition(int[] a, int lft, int rgt){
-        int pivot = lft + (rgt - lft)/2;
-        int pvtelem = a[pivot];
+        
+        int rnd = lft + (int)( (rgt - lft) * Math.random() );
+        int pvtelem = a[rnd];
         int slow = lft, fast = lft;
-        // put the pivot element to rgt
-        swap(a, pivot, rgt);
+        swap(a, rnd, rgt);
         while (fast < rgt){
             if (a[fast] < pvtelem){
-                swap(a,fast, slow);
-                slow += 1;
+               swap(a, slow, fast);
+               slow += 1; 
             }
             fast += 1;
         }
-        swap(a, slow, rgt);
+        swap(a, slow, fast);
         return slow;
     }
     private void swap(int[] a, int u, int v){
@@ -36,5 +34,4 @@ class Solution {
         a[u] = a[v];
         a[v] = t;
     }
-
 }
