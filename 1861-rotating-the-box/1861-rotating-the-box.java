@@ -1,6 +1,6 @@
 class Solution {
-    private static final char STONE = '#';
     private static final char OBSTA = '*';
+    private static final char STONE = '#';
     private static final char EMPTY = '.';
     int m, n;
     public char[][] rotateTheBox(char[][] boxGrid) {
@@ -8,25 +8,28 @@ class Solution {
         this.n = boxGrid[0].length;
 
         char[][] rslt = new char[n][m];
-
+        // first move all the obstacles to the right most position
+        // possible - i.e., they are going to falling
         for(int i = 0; i < m; i++){
-            int empty = n - 1;
-            for(int j = n-1; j >= 0; j--){
+            // maintain the position of empty
+            int emptyPos = n-1;
+            for(int j = n - 1; j >= 0; j--){
                 char elem = boxGrid[i][j];
                 if (elem == OBSTA){
-                    empty = j - 1;
+                    emptyPos = j - 1; 
                 } else if (elem == STONE){
                     boxGrid[i][j] = EMPTY;
-                    boxGrid[i][empty] = STONE;
-                    empty -= 1;
+                    boxGrid[i][emptyPos] = STONE;
+                    emptyPos -= 1;
                 }
             }
         }
 
-        for(int i = 0; i < m; i++){
-            int tgtcol = m - 1 - i;
+        // i th row will become m - i - 1 th column
+        for(int i = 0; i < m ; i++){
+            int tgtCol = m - 1 - i;
             for(int j = 0; j < n; j++){
-                rslt[j][tgtcol] = boxGrid[i][j];
+                rslt[j][tgtCol] = boxGrid[i][j];
             }
         }
         return rslt;
