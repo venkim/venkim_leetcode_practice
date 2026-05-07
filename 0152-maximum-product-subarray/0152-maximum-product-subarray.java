@@ -1,21 +1,20 @@
 class Solution {
-    public int maxProduct(int[] a) {
-        int n = a.length;
-        int minprod = a[0],maxprod = a[0], rslt = maxprod;
-        for(int rgt = 1; rgt < n; rgt++){
-            int elem = a[rgt];
-            // you have to save the earlier min or max because
-            // you will be changing one of the min or max depending on the order
-            // and if you dont save it - you will have wrong results.
+    public int maxProduct(int[] nums) {
+        int n = nums.length;
+        int minprod = nums[0], maxprod = nums[0];
+        int rslt = maxprod;
+        for(int i = 1; i < n; i++){
+            int elem = nums[i];
             int savmin = minprod;
             int savmax = maxprod;
-            // due to ZERO or negative numbers we have to multiply 
-            // the previous min with elem - or otherwise you will accumulate
-            // across a ZERO or across a negative number
-            minprod = Math.min(savmax*elem, Math.min(elem, elem*savmin));
-            maxprod = Math.max(savmax*elem, Math.max(elem, elem*savmin));
 
-            rslt = Math.max(rslt, Math.max(maxprod, minprod));
+            int temp_max = Math.max(elem, 
+                        Math.max(savmax*elem, savmin*elem));
+            int temp_min = Math.min(elem,
+                        Math.min(savmax*elem, savmin*elem));
+            minprod = temp_min;
+            maxprod = temp_max;
+            rslt = Math.max(rslt, maxprod);
         }
         return rslt;
     }
