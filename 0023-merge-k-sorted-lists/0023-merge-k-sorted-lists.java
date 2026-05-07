@@ -13,11 +13,14 @@ class Solution {
         if (lists == null || lists.length == 0)
             return null;
         
-        ListNode p = lists[0];
-        for(int i = 1; i < lists.length; i++){
-            p = mergeLists(p, lists[i]);
+        int interval = 1, n = lists.length;
+        while (interval < n){
+            for(int i = 0; i < n - interval; i += 2*interval){
+                lists[i] = mergeLists(lists[i], lists[i+interval]);
+            }
+            interval = interval * 2;
         }
-        return p;
+        return lists[0];
     }
     private ListNode mergeLists(ListNode u, ListNode v){
         ListNode dummy = new ListNode(-1);
