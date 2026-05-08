@@ -25,6 +25,7 @@ class Solution {
         int mask = 1, rslt = 0;
         while (u > 0){
             rslt += 1;
+            // Brian kernighan's trick to reset the LSB
             u = (u & (u-1));
         }
         return rslt;
