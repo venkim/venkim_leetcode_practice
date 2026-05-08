@@ -14,31 +14,27 @@
  * }
  */
 class Solution {
-    int[] inorder;
-    int[] preorder;
+    int[] preorder, inorder;
     int n, preidx;
-    Map<Integer,Integer> inposmap;
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        this.n = preorder.length;
-        this.preidx = 0;
-        this.inorder = inorder;
         this.preorder = preorder;
-        inposmap = new HashMap<>();
+        this.inorder = inorder;
+        this.n = preorder.length;
+        Map<Integer,Integer> inordermap = new HashMap<>();
         for(int i = 0; i < n; i++){
-            inposmap.put(inorder[i], i);
+            inordermap.put(inorder[i], i);
         }
-        return helper(0, n-1);
+        preidx = 0;
+        return helper(0, n-1, inordermap);
     }
-    private TreeNode helper(int lo, int hi){
+    private TreeNode helper(int lo, int hi, Map<Integer,Integer> inordermap){
         if (lo > hi) return null;
-        // root will be the preorder 0
+        
         int rootval = preorder[preidx++];
         TreeNode root = new TreeNode(rootval);
-
-        // find the index of the rootval in 
-        int rootidx = inposmap.get(rootval);
-        root.left = helper(lo, rootidx - 1);
-        root.right = helper(rootidx + 1, hi);
+        int inidx = inordermap.get(rootval);
+        root.left = helper(lo, inidx - 1, inordermap);
+        root.right = helper(inidx + 1, hi, inordermap);
         return root;
     }
 }
