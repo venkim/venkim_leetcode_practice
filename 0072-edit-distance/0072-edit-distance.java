@@ -14,7 +14,6 @@ class Solution {
         if (j >= n) return m - i;
 
         if (dp[i][j] != null) return dp[i][j];
-        int rslt = Integer.MAX_VALUE;
         if (word1.charAt(i) == word2.charAt(j)){
             dp[i][j] = helper(i + 1, word1, j + 1, word2, dp);
         } else {
