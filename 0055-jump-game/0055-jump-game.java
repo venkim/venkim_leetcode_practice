@@ -20,6 +20,7 @@ class Solution {
         for(int i = sta + 1; i < n && i <= Math.min(n-1, sta + nums[sta]); i += 1){
             if (helper(i, nums, dp)){
                 rslt = true;
+                break;
             }
         }
         dp[sta] = rslt;
