@@ -15,22 +15,28 @@
  */
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
+        if (root == null) return new ArrayList<>();
+        
         List<Integer> lst = new ArrayList<>();
-        helper(0, root, lst);
+        Queue<TreeNode> q = new LinkedList<>();
+        q.offer(root);
+        while (!q.isEmpty()){
+            Queue<TreeNode> newt = new LinkedList<>();
+            int sz = q.size();
+            for(int i = 0; i < sz; i++){
+                TreeNode curr = q.poll();
+                if (i == sz - 1){
+                    lst.add( curr.val );
+                }
+                if (curr.left != null){
+                    newt.add(curr.left);
+                }
+                if (curr.right != null){
+                    newt.add(curr.right);
+                }
+            }
+            q = newt;
+        }
         return lst;
-    }
-    private void helper(int lvl, TreeNode curr, List<Integer> lst){
-        if (curr == null)
-            return;
-        if (lst.size() == lvl){
-            lst.add(curr.val);
-        }
-        if (curr.right != null){
-            helper(lvl+1, curr.right, lst);
-        } 
-        if (curr.left != null){
-            helper(lvl + 1, curr.left, lst);
-        }
-
     }
 }
