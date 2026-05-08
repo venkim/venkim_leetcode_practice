@@ -4,7 +4,7 @@ class Solution {
         Integer[] a = new Integer[n];
         for(int i = 0; i < n; i++){
             a[i] = arr[i];
-            System.out.println("weight of a[i] = " + a[i] + " weight = " + findWeight(a[i]));
+            // System.out.println("weight of a[i] = " + a[i] + " weight = " + findWeight(a[i]));
         }
 
         Arrays.sort(a, new Comparator<Integer>(){
@@ -24,9 +24,8 @@ class Solution {
     private int findWeight(int u){
         int mask = 1, rslt = 0;
         while (u > 0){
-            if ( (u & mask) != 0)
-                rslt += 1;
-            u >>= 1;
+            rslt += 1;
+            u = (u & (u-1));
         }
         return rslt;
     }
