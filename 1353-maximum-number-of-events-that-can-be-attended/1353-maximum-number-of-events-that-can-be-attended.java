@@ -1,5 +1,6 @@
 class Solution {
     public int maxEvents(int[][] events) {
+        int n = events.length;
         Arrays.sort(events, new Comparator<int[]>(){
             public int compare(int[] u, int[] v){
                 if (u[0] != v[0])
@@ -7,38 +8,34 @@ class Solution {
                 return u[1] - v[1];
             }
         });
-        int n = events.length, idx = 0;
-        int rslt = 0, maxevtday = 0;
-        // we will enqueue all the end dates in here
+
         PriorityQueue<Integer> pq = new PriorityQueue<>();
+        int maxevtday = 0, idx = 0, rslt = 0;
         while (idx < n || !pq.isEmpty()){
             if (pq.isEmpty()){
                 maxevtday = events[idx][0];
             }
             while (idx < n && maxevtday == events[idx][0]){
-                // enq all the end dates here for which evts starting on maxday.
+                // enqueue all those events that can be attended
                 pq.offer( events[idx][1] );
                 idx += 1;
             }
 
             if (!pq.isEmpty()){
-                // attend this event
+                // incr result
                 rslt += 1;
-                // mark this day as attended.
+                // incr the event day - that is already attended
                 maxevtday += 1;
-                // remove that one event
+                // remove that early event
                 pq.poll();
             }
 
-            // remove events that cannot be attended.
-            while (!pq.isEmpty()){
-                if (pq.peek() < maxevtday){
-                    pq.poll();
-                } else {
-                    break;
-                }
+            // now clear out all events that are older than maxevtday
+            while (!pq.isEmpty() && pq.peek() < maxevtday){
+                pq.poll();
             }
         }
         return rslt;
+        
     }
 }
