@@ -1,43 +1,42 @@
 class Solution {
     public int minOperations(int n) {
-        int rslt = 0, minsteps = n;
-        while (n != 0){
-            int loidx = getLo(n);
-            int hiidx = getHi(n);
-            //System.out.println("loidx  = " + loidx + " hiidx = " + hiidx);
-
-            int lodiff = n - (int)Math.pow(2, loidx);
-            int hidiff = (int)Math.pow(2, hiidx) - n;
-            if (lodiff < hidiff){
-                n = lodiff;
+        int rslt = 0;
+        while (n > 0){
+            int floridx = getFloor2(n);
+            int ceilidx = getCeilx2(n);
+            //System.out.println("floridx = " + floridx + " ceilidx = " + ceilidx);
+            int florpwr = (1 << floridx);
+            int ceilpwr = (1 << ceilidx);
+            //System.out.println("florpwr = " + florpwr + " ceilpwr = " + ceilpwr);
+            
+            if (n - florpwr < ceilpwr - n){
+                n = n - florpwr;
             } else {
-                n = hidiff;
+                n = ceilpwr - n;
             }
             rslt += 1;
-            //System.out.println("lodiff = " + lodiff + " hidiff = " + hidiff + " n = " + n + " rslt = " + rslt);
         }
-        return Math.min(minsteps, rslt);
+        return rslt;
     }
-    private int getLo(int n){
+    private int getFloor2(int u){
         int rslt = 0;
-        while (n > 1){
-            n >>= 1;
+        while (u > 1){
+            u = u >> 1;
             rslt += 1;
         }
         return rslt;
     }
-    private int getHi(int n){
+    private int getCeilx2(int u){
         int rslt = 0;
-        int temp = n;
-        while (temp > 1){
-            temp >>= 1;
+        int temp = u;
+        while (u > 1){
+            u = u >> 1;
             rslt += 1;
         }
-        //System.out.println("from getHi " + (1 << rslt));
-        if ((1 << rslt) < n){
-            rslt += 1;
-        } 
-        return rslt;
-    }
+        //System.out.println(" 1 << rslt is " + (1 << rslt));
+        if ( (1 << rslt) < temp)
+            return rslt + 1;
+        return rslt; 
 
+    }
 }
