@@ -1,27 +1,39 @@
 class Solution {
     public int minDistance(String word1, String word2) {
         if (word1 == null && word2 == null) return 0;
-        if (word1 == null || word1.length() == 0) return word2.length();
-        if (word2 == null || word1.length() == 0) return word1.length();
-        if (word1.equals(word2)) return 0;
+        if (word1 == null || word1.isEmpty()){
+            return word2.length();
+        }
+        if (word2 == null || word2.isEmpty()){
+            return word1.length();
+        }
+        if (word1.equals(word2)){
+            return 0;
+        }
         int m = word1.length(), n = word2.length();
         Integer[][] dp = new Integer[m][n];
-        return helper(0, word1, 0, word2, dp); 
+        
+        return helper(0, word1, 0, word2, dp);
     }
-    private int helper(int i, String word1, int j, String word2, Integer[][] dp){
-        int m = word1.length(), n = word2.length();
-        if (i >= m) return n - j;
-        if (j >= n) return m - i;
-
-        if (dp[i][j] != null) return dp[i][j];
-        if (word1.charAt(i) == word2.charAt(j)){
-            dp[i][j] = helper(i + 1, word1, j + 1, word2, dp);
-        } else {
-            int insert = 1 + helper(i+1, word1, j, word2, dp);
-            int delete = 1 + helper(i, word1, j+1, word2, dp);
-            int replace = 1 + helper(i+1, word1, j+1, word2, dp);
-            dp[i][j] = Math.min(insert, Math.min(delete, replace));
+    private int helper(int i, String wd1, int j, String wd2, Integer[][] dp){
+        if (i >= wd1.length())
+            return wd2.length() - j;
+        
+        if (j >= wd2.length())
+            return wd1.length() - i;
+        
+        if (dp[i][j] != null)
+            return dp[i][j];
+        int rslt = Integer.MAX_VALUE;
+        if (wd1.charAt(i) == wd2.charAt(j)){
+            dp[i][j] = helper(i+1, wd1, j+1, wd2, dp);
+            return dp[i][j];
         }
+        int insert = 1 + helper(i+1, wd1, j, wd2, dp);
+        int delete = 1 + helper(i, wd1, j+1, wd2, dp);
+        int replace = 1 + helper(i+1, wd1, j+1, wd2, dp);
+        
+        dp[i][j] =  Math.min(insert, Math.min(delete, replace));
         return dp[i][j];
     }
 }
