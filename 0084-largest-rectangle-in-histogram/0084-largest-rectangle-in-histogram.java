@@ -1,30 +1,36 @@
 class Solution {
+
+    // 2 3 8 8 8 7
     public int largestRectangleArea(int[] heights) {
+        int n = heights.length;
         Stack<Integer> stk = new Stack<>();
         stk.push(-1);
-        int n = heights.length;
+
         int maxArea = 0;
         for(int i = 0; i < n; i++){
-            if (stk.peek() == -1 || heights[i] > heights[stk.peek()]){
-                stk.push(i);    // greater heights
+            if (stk.peek() == -1 || heights[stk.peek()] < heights[i]){
+                // incoming hgt is greater - so keep piling
+                stk.push(i);
             } else {
-                // encountered a smaller height
-                while (stk.peek() != - 1 && heights[i] <= heights[stk.peek()]){
+                while (stk.peek() != -1 && heights[stk.peek()] >= heights[i]){
+                    // hit a right boundary for previous height
                     int curhgt = heights[stk.pop()];
-                    int curwid = i - stk.peek() - 1;
-                    maxArea = Math.max(maxArea, curhgt * curwid);
+                    int rgtboundary = i;
+                    int lftboundary = stk.peek();
+                    int curwid = rgtboundary - lftboundary - 1;
+                    maxArea = Math.max(maxArea, curwid * curhgt);
                 }
-
                 stk.push(i);
             }
         }
-
+        // if heights are in increasing order - you will have a stack.
         while (stk.peek() != -1){
             int curhgt = heights[stk.pop()];
-            int curwid = n - stk.peek() - 1;
-            maxArea = Math.max(maxArea, curhgt * curwid);
+            int rgtboundary = n;
+            int lftboundary = stk.peek();
+            int curwid = rgtboundary - lftboundary - 1;
+            maxArea = Math.max(maxArea, curwid * curhgt);
         }
-
         return maxArea;
     }
 }
