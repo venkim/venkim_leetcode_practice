@@ -1,21 +1,22 @@
 class Solution {
+    // t is longer
     public boolean isSubsequence(String s, String t) {
-        if (s == null || s.length() == 0)
+        if (s == null || s.isEmpty())
             return true;
-        int sidx = 0, tidx = 0;
         int slen = s.length(), tlen = t.length();
+        int sidx = 0, tidx = 0;
         while (sidx < slen && tidx < tlen){
-            // while no match increment tidx  only (t is the longer one)
+            // look for first match between t and s
             while (tidx < tlen && s.charAt(sidx) != t.charAt(tidx)){
                 tidx += 1;
             }
-            // while came out because t ran out
+            // no match
             if (tidx >= tlen) return false;
-            // while came out because - there was a match at sidx 
-            // then go to next character to compare
-            sidx += 1;
-            tidx += 1;
-            if (sidx == slen) return true;
+            // there was a match 
+            sidx += 1;  // look for next char of s
+            tidx += 1;  // position tidx for next character after match
+
+            if (sidx == slen) return true;  // fully matched
         }
         return false;
     }
