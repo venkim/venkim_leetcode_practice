@@ -1,17 +1,13 @@
 class Solution {
     public int subarraysDivByK(int[] a, int k) {
-        int n = a.length;
-        // frq map
-        Map<Integer,Integer> frqmap = new HashMap<>();
-        frqmap.put(0, 1);
-        int runsum = 0, rslt = 0;
+        Map<Integer,Integer> frqsummap = new HashMap<>();
+        frqsummap.put(0, 1);    // start of, f with 0 to 1
+        int cursum = 0, n = a.length, rslt = 0;
         for(int i = 0; i < n; i++){
-            runsum += a[i];
-            int rem = ((runsum % k) + k) % k;
-            if (frqmap.containsKey(rem)){
-                rslt += frqmap.get(rem);
-            }
-            frqmap.put(rem, 1 + frqmap.getOrDefault(rem, 0));
+            cursum = (cursum + a[i]) % k;
+            cursum = (cursum + k) % k;
+            rslt = rslt + frqsummap.getOrDefault(cursum, 0);
+            frqsummap.put(cursum, 1 + frqsummap.getOrDefault(cursum, 0));
         }
         return rslt;
     }
