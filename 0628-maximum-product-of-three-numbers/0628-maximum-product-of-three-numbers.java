@@ -21,10 +21,8 @@ class Solution {
             } else if (elem > max3){
                 max3 = elem;
             }
-        }
 
-       for(int i = 0; i < n; i++){
-            int elem = nums[i];
+            
             if (elem < min1){
                 min3 = min2;
                 min2 = min1;
