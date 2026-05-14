@@ -14,30 +14,32 @@
  * }
  */
 class Solution {
-    int postidx = 0, n = 0;
-    int[] inorder, postorder;
-    Map<Integer,Integer> inordmap;
+    int[] inorder , postorder;
+    int posidx = 0;
+    Map<Integer,Integer> inposmap;
     public TreeNode buildTree(int[] inorder, int[] postorder) {
-        this.n = inorder.length;
-        this.postidx = n-1;
         this.inorder = inorder;
         this.postorder = postorder;
-
-        inordmap = new HashMap<>();
-        for(int i = 0; i < n; i++){
-            inordmap.put(inorder[i], i);
+        
+        int n = inorder.length;
+        this.posidx = n-1;
+        this.inposmap = new HashMap<>();
+        for(int i = 0; i < inorder.length; i++){
+            inposmap.put(inorder[i], i);
         }
         return helper(0, n-1);
     }
     private TreeNode helper(int lo, int hi){
         if (lo > hi) return null;
-        int rootval = postorder[postidx];
-        TreeNode root = new TreeNode(rootval);
-        postidx -= 1;
-        int inordidx = inordmap.get(rootval);
-        root.right = helper(inordidx + 1, hi);
-        root.left = helper(lo, inordidx - 1);
-        return root;
+        TreeNode root = new TreeNode(postorder[posidx--]);
 
+        int indxpos = inposmap.get(root.val);
+        root.right = helper(indxpos + 1, hi);
+        root.left = helper(lo, indxpos - 1);
+        return root;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
