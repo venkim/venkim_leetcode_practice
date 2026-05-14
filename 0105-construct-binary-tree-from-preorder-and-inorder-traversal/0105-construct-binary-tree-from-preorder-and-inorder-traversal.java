@@ -14,27 +14,32 @@
  * }
  */
 class Solution {
+    int preidx = 0;
     int[] preorder, inorder;
-    int n, preidx;
+    Map<Integer,Integer> inordmap;
     public TreeNode buildTree(int[] preorder, int[] inorder) {
+        int n = preorder.length;
+        this.preidx = 0;
         this.preorder = preorder;
         this.inorder = inorder;
-        this.n = preorder.length;
-        Map<Integer,Integer> inordermap = new HashMap<>();
+        inordmap = new HashMap<>();
         for(int i = 0; i < n; i++){
-            inordermap.put(inorder[i], i);
+            inordmap.put(inorder[i], i);
         }
-        preidx = 0;
-        return helper(0, n-1, inordermap);
+        return preinTree(0, n-1);
     }
-    private TreeNode helper(int lo, int hi, Map<Integer,Integer> inordermap){
-        if (lo > hi) return null;
-        
-        int rootval = preorder[preidx++];
-        TreeNode root = new TreeNode(rootval);
-        int inidx = inordermap.get(rootval);
-        root.left = helper(lo, inidx - 1, inordermap);
-        root.right = helper(inidx + 1, hi, inordermap);
+    private TreeNode preinTree(int lo, int hi){
+        if (lo > hi){
+            return null;
+        }
+        TreeNode root = new TreeNode(preorder[preidx++]);
+        int inpos = inordmap.get(root.val);
+        root.left = preinTree(lo, inpos - 1);
+        root.right = preinTree(inpos + 1, hi);
         return root;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
