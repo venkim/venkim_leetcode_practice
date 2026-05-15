@@ -3,9 +3,18 @@ class Solution {
         long n = exp;
         if (n < 0){
             x = 1/x;
-            n = -exp;
+            n = -1l*exp;
         }
-        return myPow2(x , n);
+        double curprod = x;
+        double rslt = 1.0;
+        while (n > 0){
+            if (n % 2 == 1){
+                rslt = rslt * curprod;
+            }
+            curprod = curprod * curprod;
+            n = n / 2;
+        }
+        return rslt;
     }
     private double myPow2(double x, long n){
         if (n == 0) return 1;
