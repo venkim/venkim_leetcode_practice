@@ -1,7 +1,6 @@
 class Solution {
-    public int findMin(int[] a) {
-        int n = a.length;
-        int[] nums = a;
+    public int findMin(int[] nums) {
+        int n = nums.length;
         int lo = 0, hi = n - 1;
         while (lo < hi){
             int mid = lo + (hi - lo)/2;
