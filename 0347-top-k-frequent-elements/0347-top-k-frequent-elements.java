@@ -15,14 +15,14 @@ class Solution {
         }
         // either sort the uniq and get uniq[n-k] or
         // use hoare;s partition method
-        selectionsort(uniq, 0, n-1);
+        hoareSelect(uniq, 0, n-1);
         int [] rslt = new int[k];
         for(int j = n-k; j < n; j++){
             rslt[j - (n-k)] = uniq[j];
         }
         return rslt;
     }
-    private void selectionsort(int[] uniq, int lo, int hi){
+    private void hoareSelect(int[] uniq, int lo, int hi){
         while (true){
             int pvtidx = partition(uniq, lo, hi);
             if (pvtidx == n-k){
