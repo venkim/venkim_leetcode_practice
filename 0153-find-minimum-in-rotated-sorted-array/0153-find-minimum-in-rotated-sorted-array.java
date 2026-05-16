@@ -1,22 +1,22 @@
 class Solution {
-    public int findMin(int[] a) {
-        int n = a.length;
-        if (n == 1) return a[0];
-
+    public int findMin(int[] nums) {
+        int n = nums.length;
+        if (n == 1) return nums[0];
+        int[] a = nums;
         int lo = 0, hi = n-1;
-        if (a[lo] < a[hi]) return a[lo];
+        if (a[lo] < a[hi]){
+            return a[lo];
+        }
         while (lo <= hi){
             int mid = lo + (hi - lo)/2;
-            if (a[mid+1] < a[mid]){
+            if (mid + 1 < n && a[mid] > a[mid+1]){
                 return a[mid+1];
-            }
-            if (a[mid-1] > a[mid]){
+            } else if (mid > 0 && a[mid-1] > a[mid]){
                 return a[mid];
-            }
-            if (a[lo] < a[mid]){
+            } else if (a[mid] < a[hi]){
+                hi = mid;
+            } else if (a[mid] > a[hi]){
                 lo = mid + 1;
-            } else {
-                hi = mid - 1;
             }
         }
         return -1;
