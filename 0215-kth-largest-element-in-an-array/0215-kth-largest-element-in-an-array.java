@@ -1,31 +1,32 @@
 class Solution {
-    public int findKthLargest(int[] a, int k) {
+    public int findKthLargest(int[] nums, int k) {
+        int[] a = nums;
         int n = a.length;
-        int lo = 0, hi = n -1;
+
+        hoareselect(a, 0, n-1, n-k);
+        return a[n-k];
+    }
+    private void hoareselect(int[] a, int lo, int hi, int u){
         while (true){
-            int pvtidx = partition(a, lo, hi);
-            if (pvtidx == n-k){
-                return a[n-k];
-            } else if (pvtidx < n - k){
-                lo = pvtidx + 1 ;
+            int  pvtidx = partition(a, lo,  hi);
+            if (pvtidx == u){
+                return;
+            } else if (pvtidx < u){
+                lo = 1 + pvtidx;
             } else {
                 hi = pvtidx - 1;
             }
         }
     }
     private int partition(int[] a, int lo, int hi){
-        if (lo >= hi) 
-            return lo; 
-        
-        int pvtidx = lo + (int)( (hi -lo)*Math.random() );
-        int pvtval = a[pvtidx];
-
-        int slow = lo, fast = lo;
-        swap(a, pvtidx, hi);
+        int rndidx = lo + (int)( (hi -lo) * Math.random());
+        int elem = a[rndidx];
+        swap(a, rndidx, hi);
+        int fast = lo, slow = lo;
         while (fast < hi){
-            if (a[fast] < pvtval){
+            if (a[fast] < elem){
                 swap(a, slow, fast);
-                slow += 1;
+                slow += 1;  
             }
             fast += 1;
         }
@@ -35,7 +36,7 @@ class Solution {
     private void swap(int[] a, int u, int v){
         int t = a[u];
         a[u] = a[v];
-        a[v] = t;    
+        a[v] = t;
     }
 }
 
