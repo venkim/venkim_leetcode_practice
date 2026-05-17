@@ -1,20 +1,33 @@
 class Solution {
     public int[] findErrorNums(int[] nums) {
+        int xor = 0, xor0 = 0, xor1 = 0;
         int n = nums.length;
-        int[] rslt = new int[2];
-        Set<Integer> seen = new HashSet<>();
-        for(int x: nums){
-            if (!seen.add(x)){
-                // that is the dup element - which is already there
-                rslt[0] = x;
+        for(int x : nums){
+            xor = xor ^ x;
+        }   
+        for(int i = 1; i <= n; i++){
+            xor ^= i;
+        }
+        // now xor contains a XOR of both missing and dup
+        int rgtmostbit = xor & ~(xor - 1);
+        for(int i = 0; i < n; i++){
+            if ( (nums[i] & rgtmostbit) != 0)
+                xor1 ^= nums[i];
+            else
+                xor0 ^= nums[i];
+        }
+        for(int i = 1; i <= n; i++){
+            if ( (i & rgtmostbit) != 0){
+                xor1 ^= i;
+            } else {
+                xor0 ^= i;
             }
         }
-        for(int i = 1;i <= n; i++){
-            if (!seen.contains(i)){
-                rslt[1] = i;
-            }
+        for(int i = 0; i < n; i++){
+            if (nums[i] == xor0)
+                return new int[]{xor0, xor1};
         }
-        return rslt;
+        return new int[]{xor1, xor0};
     }
 }
 
