@@ -1,20 +1,26 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        int[] a = nums;
-        int n = a.length;
-        int slow = a[0], fast = a[0];
-        do {
-            slow = a[slow];
-            fast = a[a[fast]];
-        } while (slow != fast);
-
-        slow = a[0];
-        while (slow != fast){
-            slow = nums[slow];
-            fast = nums[fast];
+        int lo = 1, hi = nums.length - 1;
+        int rslt = hi;
+        while (lo <= hi){
+            int mid = lo + (hi - lo)/2;
+            if (cntlessEqual(mid, nums) > mid){
+                rslt = mid;
+                hi = mid - 1;
+            } else {
+                lo = mid + 1;
+            }
         }
-        return slow;
-        
+        return rslt;
+    }
+    private int cntlessEqual(int u, int[] a){
+        int res = 0;
+        for(int i = 0; i < a.length; i++){
+            if (a[i] <= u){
+                res += 1;
+            }
+        }
+        return res;
     }
 }
 
