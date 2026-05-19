@@ -1,30 +1,29 @@
 class Solution {
+    // int rslt = 0;
+    int[] colors;
     public int maxDistance(int[] colors) {
         int n = colors.length;
-        int rslt = 0;
-        // if you find i and j that is not at the end
-        // you can always extend one further to left or right
-        int lo = 0, hi = n -1;
-        while (lo < hi){
-            if (colors[lo] != colors[hi]){
-                rslt = Math.max(rslt, hi - lo);
-                break;
-            } else {
-                hi -= 1;
-            }
+        this.colors = colors;
+        int lo = 0, hi = n - 1;
+        Integer[][] dp = new Integer[n][n];
+        return helper(lo, hi, dp);
+    }
+    private int helper(int u, int v, Integer[][] dp){
+        if (u > v) return 0;
+        if (dp[u][v] != null) return dp[u][v];
+        int res = 0;
+        if (colors[u] != colors[v]){
+            res = Math.abs(u - v);
+            dp[u][v] = res;
+            return dp[u][v];
         }
 
-        lo = 0;
-        hi = n - 1;
-        while (lo < hi){
-            if (colors[lo] != colors[hi]){
-                rslt = Math.max(rslt, hi - lo);
-                break;
-            } else {
-                lo += 1;
-            }
-        }
-        return rslt;
-        
+        res = Math.max( helper(u+1, v, dp), helper(u, v-1, dp));
+        dp[u][v] = res;
+        return dp[u][v];
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
