@@ -1,26 +1,27 @@
 class Solution {
-    // int rslt = 0;
-    int[] colors;
     public int maxDistance(int[] colors) {
         int n = colors.length;
-        this.colors = colors;
-        int lo = 0, hi = n - 1;
-        Integer[][] dp = new Integer[n][n];
-        return helper(lo, hi, dp);
-    }
-    private int helper(int u, int v, Integer[][] dp){
-        if (u > v) return 0;
-        if (dp[u][v] != null) return dp[u][v];
-        int res = 0;
-        if (colors[u] != colors[v]){
-            res = Math.abs(u - v);
-            dp[u][v] = res;
-            return dp[u][v];
+        int lo = 0, hi = n - 1, rslt = 0;
+        while (lo <= hi){
+            if (colors[lo] != colors[hi]){
+                rslt = Math.max(rslt, Math.abs(hi - lo));
+                break;
+            } else {
+                hi -= 1;
+            }
         }
 
-        res = Math.max( helper(u+1, v, dp), helper(u, v-1, dp));
-        dp[u][v] = res;
-        return dp[u][v];
+        lo = 0;
+        hi = n-1;
+        while (lo <= hi){
+            if (colors[lo] != colors[hi]){
+                rslt = Math.max(rslt, Math.abs(hi - lo));
+                break;
+            } else {
+                lo += 1;
+            }
+        }
+        return rslt;
     }
 }
 
