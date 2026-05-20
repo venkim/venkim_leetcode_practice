@@ -31,9 +31,7 @@ class Solution {
         
         ListNode nhead = slow.next;
         slow.next = null;
-
         fast.next = head;
-
         return nhead;   
     }
 
