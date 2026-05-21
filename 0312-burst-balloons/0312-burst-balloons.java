@@ -1,30 +1,31 @@
 class Solution {
     public int maxCoins(int[] nums) {
-        int n = nums.length;
-        // introduce two new balloons
-        int[] a = new int[2+n];
-
+        int[] a = new int[nums.length + 2];
         a[0] = 1;
-        a[1+n] = 1;
-        n = n + 2;
         for(int i = 0; i < nums.length; i++){
             a[i+1] = nums[i];
         }
+        a[a.length - 1] = 1;
+        int n = a.length;
         Integer[][] dp = new Integer[n][n];
-        // exclude the artificial balloons
         return helper(1, n-2, a, dp);
     }
-    private int helper(int lo, int hi, int[] a, Integer[][] dp){
-        if (lo > hi) return 0;
-        if (dp[lo][hi] != null) return dp[lo][hi];
+    private int helper(int lft, int rgt, int[] a, Integer[][] dp){
+        if (lft > rgt) return 0;
+        if (dp[lft][rgt] != null) return dp[lft][rgt];
         int rslt = 0;
-        for(int i = lo; i <= hi; i++){
-            int burstlft = helper(lo, i-1, a, dp);
-            int burstrgt = helper(i+1, hi, a, dp);
-            int iburst = a[lo-1] * a[i] * a[1+hi];
-            rslt = Math.max(rslt, burstlft + burstrgt + iburst);
+        for(int i = lft; i <= rgt; i++){
+            int lftBurst = helper(lft, i-1, a, dp);
+            int rgtBurst = helper(i+1, rgt, a, dp);
+            int curBurst = a[lft-1] * a[i] * a[rgt + 1];
+             
+            rslt = Math.max(rslt, lftBurst + rgtBurst + curBurst);
         }
-        dp[lo][hi] = rslt;
+        dp[lft][rgt] = rslt;
         return rslt;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
