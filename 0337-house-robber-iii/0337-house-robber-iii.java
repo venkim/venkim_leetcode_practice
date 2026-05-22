@@ -15,26 +15,20 @@
  */
 class Solution {
     public int rob(TreeNode root) {
-        int[] curr = helper(root);
-        return Math.max(curr[0], curr[1]);
+        int[] rslt = helper(root);
+        return Math.max(rslt[0], rslt[1]);
     }
-    // [steal this, dont steal this]
+    // [steal this, dont steal]
     private int[] helper(TreeNode curr){
-        if (curr == null){
-            return new int[]{0,0};
-        }
-        if (curr.left == null && curr.right == null){
-            return new int[]{curr.val, 0};
-        }
+        if (curr == null) return new int[]{0, 0};
         int[] lft = helper(curr.left);
         int[] rgt = helper(curr.right);
+        int take = curr.val + (lft[1] + rgt[1]);
+        take = Math.max(take, (lft[0] + rgt[0]));
+       
 
-        // to steal this - take dont steal of lft and rgt
-        //    dont steal here but take the best of stolen lft,right
-        //    or 
-        int take = Math.max( curr.val + (lft[1] + rgt[1]) , 
-                    lft[0] + rgt[0]);
-        int notake = Math.max(lft[0], lft[1]) + Math.max(rgt[0],rgt[1]);
+        int notake = (lft[0] + rgt[0]); // just take childrens best
+        notake = Math.max(notake, lft[1] + rgt[1]);
         return new int[]{take, notake};
     }
 }
