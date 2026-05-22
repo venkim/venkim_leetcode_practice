@@ -10,6 +10,8 @@ class Solution {
             // let us use this element - to make everything before this to tgt
             // to make this the max freq element you have to increase
             // them. curlen * tgt - cursum if that is greater than k
+            // since array is sorted, curlen * tgt will be greater than cursum
+            // how much greater and can we bridge it with k
             curlen = rgt - lft + 1;
             while (lft <= rgt && 1l * curlen * tgt - cursum > k){
                 cursum -= a[lft++];
