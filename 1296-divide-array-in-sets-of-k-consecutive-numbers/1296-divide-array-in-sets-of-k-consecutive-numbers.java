@@ -1,15 +1,19 @@
 class Solution {
-    public boolean isPossibleDivide(int[] nums, int k) {
-        Map<Integer,Integer> cntmap = new TreeMap<>();
-        for(int elem : nums){
+    public boolean isPossibleDivide(int[] a, int k) {
+        TreeMap<Integer,Integer> cntmap = new TreeMap<>();
+        int n = a.length;
+        for(int elem: a){
             cntmap.put(elem, 1 + cntmap.getOrDefault(elem, 0));
         }
+
         for(int elem : cntmap.keySet()){
             if (cntmap.get(elem) > 0){
-                for(int i = k - 1; i >= 0; --i){
-                    if (cntmap.getOrDefault(elem+i, 0) < cntmap.get(elem))
-                        return false;   // not enough of elem + i
-                    cntmap.put(elem+i, cntmap.get(elem+i) - cntmap.get(elem));
+                for(int j = k - 1; j > 0; j--){
+                    int seqelem = elem + j;
+                    if (cntmap.getOrDefault(seqelem, 0) < cntmap.get(elem)){
+                        return false;
+                    }
+                    cntmap.put(seqelem, cntmap.get(seqelem) - cntmap.get(elem));
                 }
             }
         }
