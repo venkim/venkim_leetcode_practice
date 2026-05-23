@@ -1,29 +1,19 @@
 class Solution {
-    public int hIndex(int[] citations) {
-        Arrays.sort(citations);
-        int[] cits = citations;
+    public int hIndex(int[] cits) {
         int n = cits.length;
-        if (n == 1){
-            if (cits[0] >= 1) return 1;
-            return 0;
-        }
-        int lo = 0, hi = n-1, rslt = 0;
+        int rslt = 0, lo = 0, hi = n -1;
+        Arrays.sort(cits);
         while (lo <= hi){
             int mid = lo + (hi - lo)/2;
-            int numcits = cits[mid];
             int numpapers = n - mid;
-            if (numcits >= numpapers){
-                // you can have more papers;
-                // lower the mid - more papers
-                hi = mid - 1;
+            if (cits[mid] >= numpapers){
                 rslt = numpapers;
+                hi = mid - 1;
             } else {
                 lo = mid + 1;
             }
         }
         return rslt;
-
-        
     }
 }
 
