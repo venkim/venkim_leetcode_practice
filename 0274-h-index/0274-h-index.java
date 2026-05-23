@@ -1,19 +1,26 @@
 class Solution {
     public int hIndex(int[] citations) {
-        Arrays.sort(citations);
-        int n = citations.length, rslt = 0;
-        int lo = 0, hi = n -1;
-        while (lo <= hi){
-            int mid = lo + (hi - lo)/2;
-            int numpapers = n - mid;
-            if (citations[mid] >= numpapers){
-                hi = mid - 1;
-                rslt = numpapers;
-            } else {
-                lo = mid + 1;
+        int n = citations.length;
+        int[] cits = citations;
+        int[] frq = new int[n+1];
+        for(int i = 0; i < n; i++){
+            int elem = cits[i];
+            int modidx = elem;
+            if (elem > n){
+                modidx = n;
             }
+            frq[modidx] += 1;
         }
-        return rslt;
+
+        // now we have a frq array of how many citations there
+        // are at each point
+        int idx = n;
+        for(int s = frq[n]; idx > s; s += frq[idx]){
+            idx -= 1;
+        }
+        return idx;
+
+        
     }
 }
 
