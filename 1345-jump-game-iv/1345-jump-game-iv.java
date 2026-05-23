@@ -1,44 +1,42 @@
 class Solution {
-    int n;
     public int minJumps(int[] arr) {
-        this.n = arr.length;
-        // set rslt to max value possible + 1
-        int rslt = n;
-        // value map to index
-        Map<Integer,List<Integer>> valmap = new HashMap<>(); 
+        int n = arr.length;
+        Map<Integer,List<Integer>> val2Idxlist = new HashMap<>();
         for(int i = 0; i < n; i++){
-            valmap.putIfAbsent(arr[i], new ArrayList<>());
-            valmap.get(arr[i]).add( i ); 
+            val2Idxlist.putIfAbsent(arr[i], new ArrayList<>());
+            val2Idxlist.get(arr[i]).add(i);
         }
-        boolean[] visited = new boolean[n];
+        int minsteps = Integer.MAX_VALUE;
         Queue<int[]> q = new LinkedList<>();
         q.offer(new int[]{0,0});
-        visited[0] = true;
+        Set<Integer> seen = new HashSet<>();
+        seen.add(0);
         while (!q.isEmpty()){
-            int[] curr = q.poll();
-            if (curr[0] == n-1){
-                return curr[1];
-            }
-            // get the possible jumps points
-            List<Integer> lst = valmap.get(arr[curr[0]]);
-            lst.add(curr[0]+1);
-            lst.add(curr[0]-1);
-   
-            for(int idx: lst){
-                if (isValid(idx) && !visited[idx]){
-                    visited[idx] = true;
-                    q.offer(new int[]{idx,1 + curr[1]});
-            
+            int sz = q.size();
+            while (sz-- > 0){
+                int[] curr = q.poll();
+                if (curr[0] == n-1){
+                    return curr[1];
+                }
+                int idx = curr[0];
+                int nsteps = curr[1];
+                if (idx - 1 >= 0 && seen.add(idx-1)){
+                    q.offer(new int[]{idx-1, nsteps + 1});
+                }
+                if (idx + 1 < n && seen.add(idx+1)){
+                    q.offer(new int[]{idx+1, nsteps + 1});
+                }
+                if (val2Idxlist.containsKey(arr[idx])){
+                    for(int neighidx: val2Idxlist.get(arr[idx])){
+                        if (seen.add(neighidx)){
+                            q.offer(new int[]{neighidx, 1 + nsteps});
+                        }
+                    }
+                    val2Idxlist.get(arr[idx]).clear();
                 }
             }
-            lst.clear();
         }
-        return rslt;
-    }
-    private boolean isValid(int u){
-        if (u < 0 || u >= n)
-            return false;
-        return true;
+        return -1;
     }
 }
 
