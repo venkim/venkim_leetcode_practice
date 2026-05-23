@@ -1,27 +1,34 @@
 class Solution {
-    public int[] maxValue(int[] nums) {
-        int n = nums.length;
-        int[] lftGreater = new int[n];
-        lftGreater[0] = nums[0];
-        for(int i = 1; i < n; i++){
-            lftGreater[i] = Math.max(lftGreater[i-1], nums[i]);
+    record Item(int value, int lft, int rgt){}
+    public int[] maxValue(int[] a) {
+        int n = a.length;
+        int[] rslt = new int[n];
+
+        List<Item> stk = new ArrayList<>();
+        for(int i = 0; i < n; i++){
+            Item curr = new Item(a[i], i , i);
+
+            while (!stk.isEmpty() && 
+                    stk.getLast().value() > a[i]){
+                Item top = stk.removeLast();
+                curr = new Item(
+                    Math.max(curr.value(), top.value()),
+                    top.lft(),
+                    curr.rgt()
+                );
+            }
+            stk.add(curr);
         }
 
-        int[] rgtLesser = new int[n];
-        rgtLesser[n-1] = nums[n-1];
-        for(int i = n-2; i >= 0; i--){
-            rgtLesser[i] = Math.min(rgtLesser[i+1], nums[i]);
-        }
-
-        int[] res = new int[n];
-        res[n-1] = lftGreater[n-1];
-        for(int i = n-2; i >= 0; i--){
-            if (lftGreater[i] > rgtLesser[i+1]){
-                res[i] = res[i+1];
-            } else {
-                res[i] = lftGreater[i];
+        for(int i = 0; i < stk.size(); i++){
+            for(int j = stk.get(i).lft(); j <= stk.get(i).rgt(); j++){
+                rslt[j] = stk.get(i).value();
             }
         }
-        return res;
+        return rslt;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
