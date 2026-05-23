@@ -1,28 +1,26 @@
 class Solution {
-    record Item(int value, int lft, int rgt){}
+    record Item(int value, int lft, int rgt){};
+    int n;
     public int[] maxValue(int[] a) {
-        int n = a.length;
-        int[] rslt = new int[n];
+        this.n = a.length;
 
-        List<Item> stk = new ArrayList<>();
+        List<Item> lst = new ArrayList<>();
         for(int i = 0; i < n; i++){
             Item curr = new Item(a[i], i , i);
 
-            while (!stk.isEmpty() && 
-                    stk.getLast().value() > a[i]){
-                Item top = stk.removeLast();
-                curr = new Item(
-                    Math.max(curr.value(), top.value()),
-                    top.lft(),
-                    curr.rgt()
-                );
+            while (!lst.isEmpty() && lst.getLast().value() > a[i]){
+                Item top = lst.removeLast();
+                curr = new Item( Math.max(top.value(), curr.value()), 
+                            top.lft(), curr.rgt() );
+
             }
-            stk.add(curr);
+            lst.add(curr);
         }
 
-        for(int i = 0; i < stk.size(); i++){
-            for(int j = stk.get(i).lft(); j <= stk.get(i).rgt(); j++){
-                rslt[j] = stk.get(i).value();
+        int[] rslt = new int[n];
+        for(int i = 0; i < lst.size(); i++){
+            for(int j = lst.get(i).lft(); j <= lst.get(i).rgt(); j += 1){
+                rslt[j] = lst.get(i).value();
             }
         }
         return rslt;
