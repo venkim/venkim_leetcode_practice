@@ -1,19 +1,19 @@
 class Solution {
     public int hIndex(int[] cits) {
         int n = cits.length;
-        int rslt = 0, lo = 0, hi = n -1;
-        Arrays.sort(cits);
-        while (lo <= hi){
-            int mid = lo + (hi - lo)/2;
-            int numpapers = n - mid;
-            if (cits[mid] >= numpapers){
-                rslt = numpapers;
-                hi = mid - 1;
-            } else {
-                lo = mid + 1;
-            }
+        int[] frq = new int[1+n];
+        // counting sort
+        for(int i = 0; i < n; i++){
+            int idx = Math.min(n, cits[i]);
+            frq[idx] += 1;
         }
-        return rslt;
+
+        int h = n; // assume all papers have higher
+        int sum = 0; 
+        for(h = n; h >= sum; h--){
+            sum += frq[h];
+        }
+        return h + 1;
     }
 }
 
