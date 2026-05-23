@@ -12,15 +12,13 @@ class Solution {
             frq[modidx] += 1;
         }
 
-        // now we have a frq array of how many citations there
-        // are at each point
-        int idx = n;
-        for(int s = frq[n]; idx > s; s += frq[idx]){
-            idx -= 1;
+        int sum = 0;
+        int h = n;
+        for(h = n; h >= sum; h--){
+            sum += frq[h];
         }
-        return idx;
 
-        
+        return h + 1;        
     }
 }
 
