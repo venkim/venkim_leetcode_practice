@@ -1,24 +1,24 @@
 class Solution {
     public int[] corpFlightBookings(int[][] bookings, int n) {
-        int bklen = bookings.length;
-        int[] flightInterval = new int[1+n];
-        for(int[] booking: bookings){
-            int sta = booking[0];
-            int end = booking[1];
-            int seats = booking[2];
-            flightInterval[sta] += seats;
-            if (end != n){
-                flightInterval[end + 1] -= seats;
+        Map<Integer,Integer> flight2Seats = new HashMap<>();
+        for(int i = 1; i <= n; i++){
+            flight2Seats.put(i, 0);
+        }
+
+        for(int[] book: bookings){
+            int from = book[0];
+            int toxx = book[1];
+            int numseats = book[2];
+            for (int i = from ; i <= toxx; i++){
+                flight2Seats.put(i, numseats + flight2Seats.getOrDefault(i, 0));
             }
         }
-        for(int i = 1; i <= n; i++){
-            flightInterval[i] += flightInterval[i-1];
+        int[] rslt = new int[flight2Seats.size()];
+        
+        for(int idx = 1; idx <= n; idx += 1){
+            rslt[idx - 1] = flight2Seats.get(idx);
         }
-        int[] seats = new int[n];
-        for(int i = 1; i <= n; i++){
-            seats[i-1] = flightInterval[i];
-        }
-        return seats;
+        return rslt;
     }
 }
 
