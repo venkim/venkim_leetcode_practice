@@ -1,26 +1,27 @@
 class Solution {
-    record Item(int value, int lft, int rgt){};
-    int n;
+    record Item(int val, int lft, int rgt){};
     public int[] maxValue(int[] a) {
-        this.n = a.length;
-
+        int n = a.length;
         List<Item> lst = new ArrayList<>();
+        int[] rslt = new int[n];
+
         for(int i = 0; i < n; i++){
-            Item curr = new Item(a[i], i , i);
-
-            while (!lst.isEmpty() && lst.getLast().value() > a[i]){
+            int value = a[i];
+            Item curr = new Item(value, i, i);
+            while (!lst.isEmpty() && 
+                    lst.getLast().val() > a[i]){
                 Item top = lst.removeLast();
-                curr = new Item( Math.max(top.value(), curr.value()), 
-                            top.lft(), curr.rgt() );
-
+                curr = new Item(Math.max(curr.val, top.val()), 
+                        top.lft(), curr.rgt());
             }
+
             lst.add(curr);
         }
 
-        int[] rslt = new int[n];
         for(int i = 0; i < lst.size(); i++){
-            for(int j = lst.get(i).lft(); j <= lst.get(i).rgt(); j += 1){
-                rslt[j] = lst.get(i).value();
+            Item curr = lst.get(i);
+            for(int j = curr.lft(); j <= curr.rgt(); j++){
+                rslt[j] = curr.val;
             }
         }
         return rslt;
