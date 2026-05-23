@@ -1,20 +1,21 @@
 class Solution {
-    private static final String PERCENT = "%";
+    private static final String DELIM = "%";
     public String applySubstitutions(List<List<String>> replacements, String text) {
-        Map<String,String> reps = new HashMap<>();
-        for(int i = 0;i < replacements.size(); i++){
-            List<String> onerep = replacements.get(i);
-            reps.put(onerep.get(0) , onerep.get(1));
+        Map<String,String> replmap = new HashMap<>();
+        for(List<String> repl: replacements){
+            String src = repl.get(0);
+            String dst = repl.get(1);
+            replmap.put(src, dst);
         }
 
-        while (text.contains(PERCENT)){
+        while (text.indexOf(DELIM) != -1){
             StringBuilder sb = new StringBuilder();
-            String[] toks = text.split(PERCENT);
+            String[] toks = text.split(DELIM);
             for(int i = 0; i < toks.length; i++){
-                if (i % 2 == 0){
-                    sb.append(toks[i]);
+                if (replmap.containsKey(toks[i])){
+                    sb.append(replmap.get(toks[i]));
                 } else {
-                    sb.append(reps.get(toks[i]));
+                    sb.append(toks[i]);
                 }
             }
             text = sb.toString();
