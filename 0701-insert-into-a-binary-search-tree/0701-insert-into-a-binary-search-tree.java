@@ -15,13 +15,24 @@
  */
 class Solution {
     public TreeNode insertIntoBST(TreeNode root, int val) {
-        if (root == null){
-            return new TreeNode(val);
-        } 
-        if (root.val < val){
-            root.right = insertIntoBST(root.right, val);
-        } else {
-            root.left = insertIntoBST(root.left, val);
+        if (root == null) return new TreeNode(val);
+        Queue<TreeNode> q = new LinkedList<>();
+        q.offer(root);
+        while (!q.isEmpty()){
+            TreeNode curr = q.poll();
+            if (curr.val < val){
+                if (curr.right != null){
+                    q.offer(curr.right);
+                } else {
+                    curr.right = new TreeNode(val);
+                }
+            } else {
+                if (curr.left != null){
+                    q.offer(curr.left);
+                } else {
+                    curr.left = new TreeNode(val);
+                }
+            }
         }
         return root;
     }
