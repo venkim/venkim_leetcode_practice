@@ -1,16 +1,16 @@
 class Solution {
     public long[] distance(int[] a) {
         int n = a.length;
-        int[] cnt = new int[n];
         long[] psum = new long[n];
-
+        int[] cnt = new int[n];
         Map<Integer,Integer> posmap = new HashMap<>();
+
         for(int i = 0; i < n; i++){
             int elem = a[i];
             if (posmap.containsKey(elem)){
                 int prev = posmap.get(elem);
-                psum[i] = psum[prev] + cnt[prev]*(i - prev);
                 cnt[i] = cnt[prev] + 1;
+                psum[i] = psum[prev] + (i - prev) * cnt[prev];
             } else {
                 cnt[i] = 1;
             }
@@ -24,21 +24,19 @@ class Solution {
             int elem = a[i];
             if (posmap.containsKey(elem)){
                 int next = posmap.get(elem);
-                ssum[i] = ssum[next] + (next - i)*cnt[next];
                 cnt[i] = cnt[next] + 1;
+                ssum[i] = ssum[next] + (next - i) * cnt[next];
             } else {
                 cnt[i] = 1;
             }
             posmap.put(elem, i);
         }
-
+        
         long[] rslt = new long[n];
         for(int i = 0; i < n; i++){
             rslt[i] = psum[i] + ssum[i];
         }
         return rslt;
-
-        
     }
 }
 
