@@ -4,16 +4,19 @@ class Solution {
         int[] rslt = new int[n];
         Deque<Integer> dq = new ArrayDeque<>();
         for(int i = 0; i < n; i++){
-            int curhgt = heights[i];
-            while (!dq.isEmpty() && curhgt > heights[dq.peekLast()]){
+            int elem = heights[i];
+            while (!dq.isEmpty() && heights[dq.peekLast()] < elem){
                 int shortie = dq.pollLast();
                 rslt[shortie] += 1;
             }
             if (!dq.isEmpty()){
+                // this guy is taller and so he can see
+                // more shorties earlier may have incremented this count
                 rslt[dq.peekLast()] += 1;
             }
             dq.offerLast(i);
         }
+
         return rslt;
     }
 }
