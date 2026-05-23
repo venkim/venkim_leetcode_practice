@@ -1,21 +1,18 @@
 class Solution {
     public int[] findThePrefixCommonArray(int[] A, int[] B) {
-        Set<Integer> alist = new TreeSet<>();
-        Set<Integer> blist = new TreeSet<>();
-
+        Set<Integer> aset = new HashSet<>();
+        Set<Integer> bset = new HashSet<>();
         int n = A.length;
         int[] rslt = new int[n];
         for(int i = 0; i < n; i++){
-            alist.add( A[i] );
-            blist.add( B[i] );
-            rslt[i] = getCommon(alist, blist);
+            aset.add(A[i]);
+            bset.add(B[i]);
+            rslt[i] = getCommon(aset, bset);
         }
         return rslt;
     }
-
     private int getCommon(Set<Integer> aset, Set<Integer> bset){
-        int k = aset.size();
-        Set<Integer> currset = new TreeSet<>(aset);
+        Set<Integer> currset = new HashSet<>(aset);
         currset.retainAll(bset);
         return currset.size();
     }
