@@ -1,25 +1,30 @@
 class RecentCounter {
-    Deque<Integer> dq;
+    int[] tstamp;
+    int[] count;
+    static final int SIZE = 3001;
 
     public RecentCounter() {
-        dq = new ArrayDeque<>();
+        tstamp = new int[SIZE];
+        count  = new int[SIZE];
     }
-    
+
     public int ping(int t) {
-        int threshold = Math.max(0, t - 3000);
-        dq.offerLast(t);
-        while (!dq.isEmpty() && dq.peekFirst() < threshold){
-            dq.pollFirst();
+        int idx = t % SIZE;
+
+        // store this timestamp
+        tstamp[idx] = t;
+        count[idx]  = 1;
+
+        // count all slots whose stored timestamp falls in [t-3000, t]
+        int total = 0;
+        for (int i = 0; i < SIZE; i++) {
+            if (tstamp[i] >= t - 3000 && tstamp[i] <= t) {
+                total += count[i];
+            }
         }
-        return dq.size();
+        return total;
     }
 }
-
-/**
- * Your RecentCounter object will be instantiated and called as such:
- * RecentCounter obj = new RecentCounter();
- * int param_1 = obj.ping(t);
- */
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
