@@ -1,28 +1,34 @@
 class Solution {
-    public int minimumDistance(int[] nums) {
-        Map<Integer, List<Integer>> posmap;
-        posmap = new HashMap<>();
-        boolean tripleExists = false;
-        for(int i = 0; i < nums.length; i++){
-            posmap.putIfAbsent(nums[i], new ArrayList<>());
-            posmap.get(nums[i]).add(i);
-            if (posmap.get(nums[i]).size() == 3){
-                tripleExists = true;
+    public int minimumDistance(int[] a) {
+        int n = a.length;
+        int[] next = new int[n];
+        Arrays.fill(next, -1);
+        Map<Integer,Integer> posmap = new HashMap<>();
+        for(int i = n-1; i >= 0; i--){
+            if (posmap.containsKey(a[i])){
+                next[i] = posmap.get(a[i]);
             }
+            posmap.put(a[i], i);
         }
-        int maxdis = Integer.MAX_VALUE, curdis = Integer.MAX_VALUE;
-        for(Map.Entry<Integer,List<Integer>> ent: posmap.entrySet()){
-            List<Integer> lst = ent.getValue();
-            if (lst.size() < 3) continue;
 
-            for(int i = 2; i < lst.size(); i++){
-                curdis = Math.abs(lst.get(i) - lst.get(i-1) ) + 
-                         Math.abs(lst.get(i-1) - lst.get(i-2) ) + 
-                         Math.abs(lst.get(i) - lst.get(i-2) );
-                maxdis = Math.min(maxdis, curdis);
+        int rslt = Integer.MAX_VALUE;
+        // (i - j )  + (j - k ) + (i - k)
+        // 2i - 2k and when u take abs() it is 2*(k - i)
+        for(int i = 0; i < n; i++){
+            if (next[i] != -1){
+                int scnd = next[i];
+                if (next[scnd] != -1){
+                    int thrd = next[scnd];
+                    rslt = Math.min(2 * (thrd - i), rslt);
+                }
             }
         }
-        if (maxdis == Integer.MAX_VALUE) return -1;
-        return maxdis;
+        if (rslt == Integer.MAX_VALUE)
+            return -1;
+        return rslt;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
