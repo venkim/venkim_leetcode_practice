@@ -1,35 +1,34 @@
 public class ZigzagIterator {
+    Deque<ListIterator<Integer>> dq;
 
-    Iterator<Integer> iterv1, iterv2;
-    boolean v1turn = true;
     public ZigzagIterator(List<Integer> v1, List<Integer> v2) {
-        this.iterv1 = v1.listIterator();
-        this.iterv2 = v2.listIterator(); 
+        this.dq = new ArrayDeque<>();
+        dq.offerLast(v1.listIterator());
+        dq.offerLast(v2.listIterator());
     }
 
     public int next() {
-        int rtnval = 0;
-        if (v1turn){
-            v1turn = false;
-            if (iterv1.hasNext()){
-                return iterv1.next();
-            } else {
-                return iterv2.next();
-            }
-            
-        } else {
-            v1turn = true;
-            if (iterv2.hasNext()){
-                return iterv2.next();
-            } else {
-                return iterv1.next();
-            }
+        if (hasNext()){
+            ListIterator<Integer> t = dq.pollFirst();
+            int rtnval = t.next();
+            dq.offerLast(t);
+            return rtnval;
         }
+        return -1;
     }
 
     public boolean hasNext() {
-        return iterv1.hasNext() || iterv2.hasNext();
-        
+        // there could be two entries in the q
+        if (dq.isEmpty()) return false;
+        ListIterator<Integer> t = dq.peekFirst();
+        if (t.hasNext()) return true;
+        dq.pollFirst();
+        if (dq.isEmpty()) return false;
+        t = dq.peekFirst();
+        if (t.hasNext()) return true;
+        dq.pollFirst();
+        return false;
+
     }
 }
 
@@ -38,3 +37,7 @@ public class ZigzagIterator {
  * ZigzagIterator i = new ZigzagIterator(v1, v2);
  * while (i.hasNext()) v[f()] = i.next();
  */
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
