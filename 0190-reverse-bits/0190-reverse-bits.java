@@ -1,14 +1,11 @@
 class Solution {
     public int reverseBits(int n) {
-        int val = 0;
-        int i = 0;
-        while (i <= 31){
-            int rem = n % 2;
-            val = val * 2 + rem;
-            if (i < 31){
-                n = n >> 1;
-            }
-            i += 1;
+        int val = 0, mask = 1;
+        for(int i = 0; i < 31; i++){
+            int rem = n & mask;
+            val = val | rem;
+            val = val << 1;
+            n = n >> 1;
         }
         return val;
     }
