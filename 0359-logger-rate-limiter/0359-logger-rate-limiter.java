@@ -1,25 +1,32 @@
 class Logger {
-    Map<String, List<Integer>> logmap;
-    
+    Map<String, Integer> oldlogmap;
+    Map<String, Integer> newlogmap;
+    int oldtimestamp;
     public Logger() {
-        logmap = new HashMap<>();
+        oldlogmap = new HashMap<>();
+        newlogmap = new HashMap<>();
+        oldtimestamp = -1000;
     }
     
     public boolean shouldPrintMessage(int timestamp, String message) {
-        if (!logmap.containsKey(message)){
-            logmap.put(message, new ArrayList<>());
-            logmap.get(message).add(timestamp);
-            return true;
-        }    
-        List<Integer> lst = logmap.get(message);
-        int lsttime = lst.get(lst.size() - 1);
-        boolean retval = false;
-        if (timestamp >= lsttime + 10){
-            retval = true;
-            lst.add(timestamp);
-        } 
-        return retval;
+        if (timestamp - oldtimestamp >= 10){
+            oldlogmap = newlogmap;
+            newlogmap = new HashMap<>();
+            oldtimestamp = timestamp;
+        }
+        if (newlogmap.containsKey(message)){
+            return false;
+        }
 
+        if (oldlogmap.containsKey(message)){
+           int omtime = oldlogmap.get(message);
+           if (timestamp - omtime < 10){
+                return false;
+           }
+        }
+        newlogmap.put(message, timestamp);
+        return true;
+        
     }
 }
 
