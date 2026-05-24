@@ -15,13 +15,13 @@
  */
 class Solution {
     public List<Integer> postorderTraversal(TreeNode root) {
-        List<Integer> rslt = new ArrayList<>();
-        if (root == null) return rslt;
+        List<Integer> lst = new ArrayList<>();
+        if (root == null) return lst;
         Stack<TreeNode> stk = new Stack<>();
         stk.push(root);
         while (!stk.isEmpty()){
             TreeNode curr = stk.pop();
-            rslt.add(0, curr.val);
+            lst.add(0, curr.val);
             if (curr.left != null){
                 stk.push(curr.left);
             }
@@ -29,8 +29,7 @@ class Solution {
                 stk.push(curr.right);
             }
         }
-
-        return rslt;
+        return lst;
     }
 }
 
