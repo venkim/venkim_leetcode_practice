@@ -1,25 +1,25 @@
 class Solution {
     public int binaryGap(int n) {
-        int fstone = -1, scdone = -1;
-        int pos = 0, curgap = 0, maxgap = 0;
-        while (n > 0){
-            int rem = n % 2;
-            if (rem == 1){
-                if (fstone == -1){
-                    fstone = pos;
-                } else if (scdone == -1){
-                    scdone = pos;
-                    curgap = scdone - fstone;
-                } else {
-                    fstone = scdone;
-                    scdone = pos;
-                    curgap = scdone - fstone;
-                }
+        int[] A = new int[32];
+        int mask = 1;
+        int idx = 0;
+        for(int i = 0; i < 32; i++){
+            if ( (n & mask) != 0 ){
+                A[idx++] = i;
             }
-            maxgap = Math.max(maxgap, curgap);
-            pos += 1; 
-            n >>= 1;
+            mask = mask << 1;
         }
-        return maxgap;
+
+        int maxdiff = 0;
+        for(int i = 1; i < 32; i++){
+            if (A[i] - A[i-1] > maxdiff){
+                maxdiff = A[i] - A[i-1];
+            }
+        }
+        return maxdiff;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
