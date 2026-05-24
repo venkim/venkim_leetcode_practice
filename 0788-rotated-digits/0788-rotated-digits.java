@@ -10,33 +10,28 @@ class Solution {
         digmap.put(9, 6);
         digmap.put(8, 8);
 
-
         int rslt = 0;
-        int[] dp = new int[1 + n];
-        Arrays.fill(dp, -1);
-        for(int i = 0; i < 10 && i <= n; i++){
+        int[] dp = new int[1+n];
+        for(int i = 0; i <= Math.min(9, n); i++){
             dp[i] = digmap.getOrDefault(i, -1);
-            if (dp[i] == -1 ||dp[i] == i)
-                continue;
-            rslt += 1;
-            
+            //System.out.println("i = " + i + " dp[i] is = " + dp[i]);
+            if (dp[i] != -1 && dp[i] != i){
+                rslt += 1;
+            }
         }
-        //System.out.println("rslt is " + rslt + " n")
         for(int i = 10; i <= n; i++){
             int remx = i % 10;
-            int quot = i / 10;
+            int quot = i/ 10;
             if (dp[remx] == -1 || dp[quot] == -1){
+                dp[i] = -1;
                 continue;
             }
-            int val = dp[quot]*10 + dp[remx];
-            if (val == i){
-                dp[i] = val;
-                continue;
-            }
-           
-            dp[i] = val ;
-            if (dp[i] != -1)
+            int val = dp[quot] * 10 + dp[remx];
+            dp[i] = val;
+            //System.out.println("i = " + i + " dp i " + dp[i]);
+            if (dp[i] != i ){
                 rslt += 1;
+            }
         }
         return rslt;
     }
