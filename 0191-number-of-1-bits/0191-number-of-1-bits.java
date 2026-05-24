@@ -1,11 +1,11 @@
 class Solution {
     public int hammingWeight(int n) {
-        int rslt = 0;
+        int hwgt = 0;
         while (n > 0){
-            rslt += 1;
-            n = n & (n - 1);
+            hwgt += 1;
+            n = n & (n-1);
         }
-        return rslt;
+        return hwgt;
     }
 }
 
