@@ -1,26 +1,29 @@
 class Solution {
-    public List<List<Integer>> subsetsWithDup(int[] nums) {
-        Arrays.sort(nums);
-        int n = nums.length;
-        int maxcount = (1 << n);
+    public List<List<Integer>> subsetsWithDup(int[] a) {
+        int n = a.length;
+        Arrays.sort(a);
+        int numpwr = (1 << n);
+        Set<String> seen = new HashSet<>();
         List<List<Integer>> rslt = new ArrayList<>();
-        Set<String> seen = new HashSet<String>();
-
-        for(int i = 0; i < maxcount; i++){
+        for(int i = 0; i < numpwr; i++){
+            int mask = 1;
             List<Integer> curr = new ArrayList<>();
-            int fullMask = i;
             StringBuilder sb = new StringBuilder();
-            sb.append("");
             for(int j = 0; j < 10; j++){
-                if ( (fullMask & (1 << j)) != 0){
-                    sb.append("," + nums[j]);
-                    curr.add(nums[j]);
+                int jmask = mask << j;
+                if ( (i & jmask) != 0){
+                    curr.add( a[j] );
+                    sb.append(a[j] + ",");
                 }
             }
-            if (seen.add( sb.toString() )){
+            if (seen.add(sb.toString())){
                 rslt.add(new ArrayList<>(curr));
             }
         }
         return rslt;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
