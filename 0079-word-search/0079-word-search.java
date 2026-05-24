@@ -1,54 +1,50 @@
 class Solution {
-    private static final char HASH = '#';
-    String word;
-    char[][] board;
     int m, n;
-    private int[][] dirs = {
+    char[][] board;
+    String word;
+    private static final int[][] dirs = {
         {1,0},{0,-1},{-1,0},{0,1}
     };
+    private static final char HASH = '#';
     public boolean exist(char[][] board, String word) {
         this.board = board;
         this.word = word;
         this.m = board.length;
         this.n = board[0].length;
-
-        if (m == 1 && n == 1 && word.length() == 1){
-            if (word.charAt(0) == board[0][0]){
-                return true;
+        if (m == 1 && n == 1){
+            if (word.length() == 1){
+                return word.charAt(0) == board[0][0];
             }
-            return false;
         }
-
         for(int i = 0; i < m; i++){
             for(int j = 0; j < n; j++){
-                if (dfs(i, j, 0, word)){
-                    return true;
-                }
+                boolean tres = helper(i, j, 0);
+                if (tres) return true;
             }
         }
         return false;
     }
-    private boolean dfs(int i, int j, int idx, String word){
-        if (idx == word.length()) return true;
-
-        if (!isValid(i, j )) return false;
-
-        if (word.charAt(idx) != board[i][j]){
+    private boolean helper(int u, int v, int idx){
+        if (word.length() == idx){
+            return true;
+        }
+        char chq = board[u][v];
+        if (chq != word.charAt(idx)){
             return false;
         }
-        char save = board[i][j];
-        board[i][j] = HASH;
-        for(int[] dir: dirs){
-            int nx = i + dir[0];
-            int ny = j + dir[1];
-            if (!isValid(nx, ny)){
+        char save = board[u][v];
+        board[u][v] = HASH;
+        for(int[] dir : dirs){
+            int nx = u + dir[0];
+            int ny = v + dir[1];
+            if (!isValid(nx, ny))
                 continue;
-            }
-            if (dfs(nx, ny, idx + 1, word))
-                return true;
+            boolean partial = helper(nx, ny, idx + 1);
+            if (partial) return true;
         }
-        board[i][j] = save;
+        board[u][v] = save;
         return false;
+
     }
     private boolean isValid(int u, int v){
         if (u < 0 || u >= m || v < 0 || v >= n)
