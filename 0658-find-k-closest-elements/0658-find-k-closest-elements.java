@@ -17,10 +17,10 @@ class Solution {
             if (fdiff <= ndiff){
                 hi = mid - 1;
             } else {
-                rslt = mid + 1;
                 lo = mid + 1;
             }
         }
+        rslt = lo;
 
         List<Integer> t = new ArrayList<>();
         for(int i = rslt ; i < rslt + k; i++){
