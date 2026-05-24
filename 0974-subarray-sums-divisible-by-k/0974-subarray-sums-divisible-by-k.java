@@ -1,14 +1,20 @@
 class Solution {
     public int subarraysDivByK(int[] a, int k) {
-        Map<Integer,Integer> frqsummap = new HashMap<>();
-        frqsummap.put(0, 1);    // start of, f with 0 to 1
-        int cursum = 0, n = a.length, rslt = 0;
+        Map<Integer,Integer> summap = new HashMap<>();
+        int n = a.length, cursum = 0, rslt = 0;
+        summap.put(0, 1);
         for(int i = 0; i < n; i++){
             cursum = (cursum + a[i]) % k;
             cursum = (cursum + k) % k;
-            rslt = rslt + frqsummap.getOrDefault(cursum, 0);
-            frqsummap.put(cursum, 1 + frqsummap.getOrDefault(cursum, 0));
+            if (summap.containsKey(cursum)){
+                rslt += summap.get(cursum);
+            }
+            summap.put(cursum, summap.getOrDefault(cursum, 0) + 1);
         }
         return rslt;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
