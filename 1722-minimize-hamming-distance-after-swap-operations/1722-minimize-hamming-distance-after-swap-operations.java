@@ -34,34 +34,37 @@ class Solution {
     }
     public int minimumHammingDistance(int[] source, int[] target, int[][] allowedSwaps) {
         int n = source.length;
-        DSU dsu = new DSU(n);
-        for (int[] swap: allowedSwaps){
-            int u = swap[0];
-            int v = swap[1];
-            dsu.connect(u, v);
-        }       
-
-        Map<Integer, Map<Integer,Integer>> swapgroups = new HashMap<>();
-        for(int i = 0; i < n; i++){
-            int pari = dsu.find(i);
-            swapgroups.putIfAbsent(pari, new HashMap<>());
-            Map<Integer,Integer> cntmap = swapgroups.get(pari);
-            cntmap.put(source[i], 1 + cntmap.getOrDefault(source[i], 0));
+        DSU dsuins = new DSU(n);
+        for(int[] allowed: allowedSwaps){
+            int u = allowed[0];
+            int v = allowed[1];
+            dsuins.connect(u, v);
         }
-        int hamdist = 0;
-        // now we have the groups and frquency of elemnts in group
-        // scan the target now and see if matches
-        for(int i = 0; i < n; i++){
-            int root = dsu.find(i);
-            Map<Integer,Integer> frq = swapgroups.get(root);
-            if (frq.containsKey(target[i]) && 
-                frq.getOrDefault(target[i], 0) > 0){
-                frq.put(target[i], frq.get(target[i]) - 1);
+        int slen = source.length, tlen = target.length;
+
+        // for each parent in dsuins - have a map from number to frequency of that number
+        Map<Integer, Map<Integer,Integer>> swapFreq = new HashMap<>();
+        for(int i = 0; i < slen; i++){
+            int pari = dsuins.find(i);
+            swapFreq.putIfAbsent(pari, new HashMap<>());
+            Map<Integer,Integer> frqmap = swapFreq.get(pari);
+            frqmap.put(source[i], 1 + frqmap.getOrDefault(source[i], 0));
+        }
+        int rslt = 0;
+        // now scan through the target and see the hamming distance
+        for(int i = 0; i < tlen; i++){
+            int telem = target[i];
+            int pari = dsuins.find(i);
+            Map<Integer,Integer> frqmap = swapFreq.get(pari);
+            if (frqmap.containsKey(telem) && frqmap.get(telem) > 0){
+                frqmap.put(telem, frqmap.get(telem) - 1);
             } else {
-                hamdist += 1;
+                rslt += 1;
             }
         }
-        return hamdist;
+    
+          
+        return rslt;
     }
 }
 
