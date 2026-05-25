@@ -1,118 +1,135 @@
 class Solution {
-    static class DUF {
-        Map<String,String> dufMap;
-        DUF(){
-            dufMap = new HashMap<>();
+    class DSU {
+        int n;
+        int[] id;
+        int[] sz;
+        public DSU(int n){
+            this.n = n;
+            this.id = new int[n];
+            this.sz = new int[n];
+            for(int i = 0; i < n; i++){
+                this.id[i] = i;
+                this.sz[i] = 1;
+            }
         }
-        
-        public String find(String u){
-            if (!dufMap.containsKey(u))
-                dufMap.put(u,u);
-            String rtn;
-            while (!dufMap.get(u).equals(u))
-                u = dufMap.get(u);
+        public int find(int u){
+            while (u != id[u]){
+                u = id[u];
+            }
             return u;
         }
-        public boolean connect(String u,String v){
-            String paru = find(u);
-            String parv = find(v);
-            //System.out.println("Connect came in for u = " + u + "$ v = " + v);
-            //System.out.println("par for u = " + paru + "$ parv = " + parv);
-            if (paru.equals(parv)){
-                //System.out.println("Already conn");
-                return false;
+        public boolean connect(int u, int v){
+            int paru = find(u);
+            int parv = find(v);
+            if (paru == parv) return false;
+            if (sz[paru] > sz[parv]){
+                id[parv] = paru;
+                sz[paru] += sz[parv];
             } else {
-                //System.out.println("true - connecting..");
-                dufMap.put(paru,parv);
-                return true;
+                id[paru] = parv;
+                sz[parv] += sz[paru];
             }
-        }
-    }
-    int m;
-    int n;
-    public boolean hasValidPath(int[][] grid) {
-        this.m = grid.length;
-        this.n = grid[0].length;
-        
-        DUF dufins = new DUF();
-        for(int i = 0; i < m; i++){
-            for(int j = 0; j < n; j++){
-                if (grid[i][j] == 1){
-                    int[] prev = new int[]{2*i,2*j-1};
-                    int[] curr = new int[]{2*i, 2*j};
-                    int[] next = new int[]{2*i, 2*j+1};
-                    if (isValid(prev[0],prev[1])){
-                        dufins.connect(prev[0] + "$" + prev[1] ,curr[0]+"$"+curr[1]);
-                    }
-                    if (isValid(next[0],next[1])){
-                        dufins.connect(next[0]+"$" +next[1],curr[0]+"$"+curr[1]);
-                    }
-                } else if (grid[i][j] == 2){
-                    int[] prev = new int[]{2*i-1,2*j};
-                    int[] curr = new int[]{2*i,2*j};
-                    int[] next = new int[]{2*i+1,2*j};
-                    if (isValid(prev[0],prev[1])){
-                        dufins.connect(prev[0] + "$" + prev[1] ,curr[0]+"$"+curr[1]);
-                    }
-                    if (isValid(next[0],next[1])){
-                        dufins.connect(next[0]+"$" +next[1],curr[0]+"$"+curr[1]);
-                    }
-                } else if (grid[i][j] == 3){
-                    int[] prev = new int[]{2*i,2*j-1};
-                    int[] curr = new int[]{2*i,2*j};
-                    int[] next = new int[]{2*i+1,2*j};
-                    if (isValid(prev[0],prev[1])){
-                         dufins.connect(prev[0] + "$" + prev[1] ,curr[0]+"$"+curr[1]);
-                    }
-                    if (isValid(next[0],next[1])){
-                       dufins.connect(next[0]+"$" +next[1],curr[0]+"$"+curr[1]);
-                    }
-                } else if (grid[i][j] == 4){
-                    int[] prev = new int[]{2*i,2*j+1};
-                    int[] curr = new int[]{2*i,2*j};
-                    int[] next = new int[]{2*i+1,2*j};
-                    if (isValid(prev[0],prev[1])){
-                        dufins.connect(prev[0] + "$" + prev[1] ,curr[0]+"$"+curr[1]);
-                    }
-                    if (isValid(next[0],next[1])){
-                        dufins.connect(next[0]+"$" +next[1],curr[0]+"$"+curr[1]);
-                    }
-                } else if (grid[i][j] == 5){
-                    int[] prev = new int[]{2*i,2*j-1};
-                    int[] curr = new int[]{2*i,2*j};
-                    int[] next = new int[]{2*i-1,2*j};
-                    if (isValid(prev[0],prev[1])){
-                         dufins.connect(prev[0] + "$" + prev[1] ,curr[0]+"$"+curr[1]);
-                    }
-                    if (isValid(next[0],next[1])){
-                        dufins.connect(next[0]+"$" +next[1],curr[0]+"$"+curr[1]);
-                    }
-                } else if (grid[i][j] == 6){
-                    int[] prev = new int[]{2*i-1,2*j};
-                    int[] curr = new int[]{2*i,2*j};
-                    int[] next = new int[]{2*i,2*j+1};
-                    if (isValid(prev[0],prev[1])){
-                        dufins.connect(prev[0] + "$" + prev[1] ,curr[0]+"$"+curr[1]);
-                    }
-                    if (isValid(next[0],next[1])){
-                        dufins.connect(next[0]+"$" +next[1],curr[0]+"$"+curr[1]);
-                    }
-                } 
-            }
-        }
-        
-        System.out.println("find for 0 and 0 ##" + dufins.find(0+"$"+0));
-        System.out.println("find m-1 and n-1 ##" + dufins.find(2*(m-1) + "$" + 2*(n-1)));
-        if ( dufins.find(0+"$"+0).equals( dufins.find( 2*(m-1)+"$"+2*(n-1))) ){
             return true;
         }
-        return false;
     }
-    public boolean isValid(int u, int v){
-        //System.out.println("Valid call comes in for u = " + u  + "v = " + v);
-        if (u < 0 || v < 0 || u > 2*m || v > 2*n)
+    private int getId(int u, int v){
+        return u * n + v;
+    }
+    int m, n;
+    int[][] grid;
+    DSU dsuins;
+    public boolean hasValidPath(int[][] grid) {
+        this.grid = grid;
+        this.m = grid.length;
+        this.n = grid[0].length;
+
+        this.dsuins = new DSU(m*n);
+
+        for(int row = 0; row < m; row += 1){
+            for(int col = 0; col < n; col += 1){
+                handle(row, col);
+            }
+        }
+        return dsuins.find(getId(0,0)) == dsuins.find(getId(m-1,n-1));
+    }
+    private void handle(int row ,int col){
+        switch (grid[row][col]){
+            case 1: 
+                detectL(row, col);
+                detectR(row, col);
+                break;
+            case 2: 
+                detectU(row, col);
+                detectD(row, col);
+                break;
+            case 3 :
+                detectL(row, col);
+                detectD(row, col);
+                break;
+            case 4: 
+                detectR(row, col);
+                detectD(row, col);
+                break;
+            case 5 : 
+                detectU(row, col);
+                detectL(row, col);
+                break;
+            case 6:
+                detectU(row, col);
+                detectR(row, col);
+        
+        }
+    }
+    private void detectL(int u, int v){
+        int neighu = u;
+        int neighv = v - 1;
+        if (!isValid(neighu, neighv))
+            return;
+        if (grid[neighu][neighv] == 1 || 
+            grid[neighu][neighv] == 4 || 
+            grid[neighu][neighv] == 6){
+                dsuins.connect( getId(u, v), getId(neighu, neighv));
+        }
+    }
+    private void detectR(int u, int v){
+        int neighu = u;
+        int neighv = v + 1;
+        if (!isValid(neighu, neighv))
+            return;
+        if (grid[neighu][neighv] == 1 || 
+            grid[neighu][neighv] == 3 || 
+            grid[neighu][neighv] == 5){
+                dsuins.connect( getId(u,v), getId(neighu, neighv));
+        }
+    }
+    private void detectU(int u, int v){
+        int nx = u - 1;
+        int ny = v;
+        if (!isValid(nx, ny))
+            return;
+        int val = grid[nx][ny];
+        if (val == 2 || val == 3 || val == 4){
+            dsuins.connect( getId(u,v), getId(nx,ny));
+        }
+    }
+    private void detectD(int u, int v){
+        int nx = u + 1;
+        int ny = v;
+        if (!isValid(nx, ny))
+            return;
+        int val = grid[nx][ny];
+        if (val == 2 || val == 5 || val == 6){
+            dsuins.connect(getId(u, v) , getId(nx, ny));
+        }
+
+    }
+    private boolean isValid(int u, int v){
+        if (u < 0 || u >= m || v < 0 || v >= n)
             return false;
         return true;
     }
-    
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
