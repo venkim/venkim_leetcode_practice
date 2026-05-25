@@ -2,15 +2,19 @@ class Solution {
     public int[] dailyTemperatures(int[] temps) {
         int n = temps.length;
         int[] rslt = new int[n];
-        Stack<Integer> stk = new Stack<>();
+        Deque<Integer> dq = new ArrayDeque<>();
         for(int i = 0; i < n; i++){
-            while (!stk.isEmpty() && 
-                    temps[stk.peek()] < temps[i]){
-                rslt[stk.peek()] = i - stk.peek() ;
-                stk.pop();
+            while (!dq.isEmpty() && temps[dq.peekLast()] < temps[i]){
+                int lowerTemp = dq.pollLast();
+                rslt[lowerTemp] = i - lowerTemp;
             }
-            stk.push(i);
+            
+            dq.addLast(i);
         }
         return rslt;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
