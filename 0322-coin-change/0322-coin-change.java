@@ -1,22 +1,24 @@
 class Solution {
     public int coinChange(int[] coins, int amount) {
-        int[] dp = new int[amount+1];
-        Arrays.fill(dp, Integer.MAX_VALUE);
-        int n = coins.length;
-        Arrays.sort(coins);
-        // here it is the number of coins which is 0 for 0 amount
+        if (amount < 1) return 0;
+        int[] dp = new int[amount + 1];
         dp[0] = 0;
-
-        for(int amt = 1; amt <= amount; amt += 1){
-            for(int j = 0; j < n; j++){
-                if (amt >= coins[j] && dp[amt-coins[j]] != Integer.MAX_VALUE){
-                    dp[amt] = Math.min(dp[amt], 1 + dp[amt - coins[j]]);
-                }
+        return helper(amount, coins, dp);   
+    }
+    private int helper(int remain, int[] coins, int[] count){
+        if (remain < 0) return -1;
+        if (remain == 0) return 0;
+        if (count[remain] != 0)
+            return count[remain];
+        int min = Integer.MAX_VALUE;
+        for(int coin: coins){
+            int res = helper(remain - coin, coins, count);
+            if (res >= 0 && res < min){
+                min = 1 + res;
             }
         }
-        if (dp[amount] == Integer.MAX_VALUE)
-            return -1;
-        return dp[amount];
+        count[remain] = (min == Integer.MAX_VALUE) ? -1 : min;
+        return count[remain];
     }
 }
 
