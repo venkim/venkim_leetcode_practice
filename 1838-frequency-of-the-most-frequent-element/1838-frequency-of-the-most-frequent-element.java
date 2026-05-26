@@ -2,26 +2,20 @@ class Solution {
     public int maxFrequency(int[] a, int k) {
         Arrays.sort(a);
         long cursum = 0;
-        int n = a.length, rgt = 0, lft = 0, maxfrq = 1;
-        // elements are in sorted order
+        int n = a.length;
+        int winlen = 0, maxlen = 0, lft = 0, rgt = 0;
         for(rgt = 0; rgt < n; rgt++){
-            int curelem = a[rgt];
-            cursum += curelem;
-            // can we make this curelem the most frequent element
-            // cursum is always increasing - if we give k to cursum 
-            // to increase the sum
-            int winlen = (rgt - lft + 1);
-            // winlen * curelem is maxsum if we add k to cursum to get that
-            // i.e., every element in the window (total incr k)
-            while (lft <= rgt && 1l*winlen * curelem - cursum > k){
-                // now we are rolling off lft 
-                cursum -= a[lft++];
+            cursum += a[rgt];
+            winlen = rgt - lft + 1;
+            if (lft <= rgt && 1l*winlen * a[rgt] - cursum > k){
+                int rolloff = a[lft++];
+                cursum -= rolloff;
                 winlen = rgt - lft + 1;
             }
             winlen = rgt - lft + 1;
-            maxfrq = Math.max(maxfrq, winlen);
+            maxlen = Math.max(winlen, maxlen);
         }
-        return maxfrq;
+        return maxlen;
     }
 }
 
