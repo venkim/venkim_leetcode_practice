@@ -37,20 +37,22 @@ class Solution {
             curr = tsav;
         }
 
-        // Now separate it out
         Node nhead = new Node(-1);
-        Node tail = nhead;
-
+        Node ntail = nhead;
         curr = head;
         while (curr != null){
-            Node tsave = curr.next.next;
+            Node savNext = curr.next.next;
 
-            tail.next = curr.next;
-            tail = tail.next;
-            curr.next = tsave;
+            ntail.next = curr.next;
+            ntail = ntail.next;
             
-            curr = tsave;
+            curr.next = savNext;
+            curr = savNext;
         }
         return nhead.next;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
