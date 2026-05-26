@@ -1,25 +1,26 @@
 class Solution {
     public char repeatedCharacter(String s) {
-        Map<Character,List<Integer>> frqmap = new HashMap<>();
+        int[] lpos = new int[26];
+        Arrays.fill(lpos, -1);
+
+        char anschar = ' ';
+        int  anspos = -1;
+        Set<Character> cset = new HashSet<>();
         for(int i = 0; i < s.length(); i++){
             char chq = s.charAt(i);
-            frqmap.putIfAbsent(chq, new ArrayList<>());
-            frqmap.get(chq).add( i );
-        }
-
-        char lchq = ' ';
-        int  lpos =  s.length() * 2;
-        for(Map.Entry<Character,List<Integer>> ent: frqmap.entrySet()){
-            char chq = ent.getKey();
-            List<Integer> lst = ent.getValue();
-            if (lst.size() > 1){
-                if (lst.get(1) < lpos){
-                    lpos = lst.get(1);
-                    lchq = chq;
+            if (lpos[chq - 'a'] != -1){
+                continue;
+            }
+            if (cset.contains(chq)){
+                lpos[chq - 'a'] = i;
+                if (anspos == -1){
+                    anschar = chq;
+                    anspos = i;
                 }
             }
+            cset.add(chq);
         }
-        return lchq;
+        return anschar;
     }
 }
 
