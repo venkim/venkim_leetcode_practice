@@ -1,22 +1,23 @@
 class Solution {
     public int[] corpFlightBookings(int[][] bookings, int n) {
-        Map<Integer,Integer> flight2Seats = new HashMap<>();
-        for(int i = 1; i <= n; i++){
-            flight2Seats.put(i, 0);
-        }
-
-        for(int[] book: bookings){
-            int from = book[0];
-            int toxx = book[1];
-            int numseats = book[2];
-            for (int i = from ; i <= toxx; i++){
-                flight2Seats.put(i, numseats + flight2Seats.getOrDefault(i, 0));
+        int[] cumskull = new int[n+1];
+        for(int[] bkng: bookings){
+            int lft = bkng[0];
+            int rgt = bkng[1];
+            int nseats = bkng[2];
+            cumskull[lft] += nseats;
+            if (rgt != n){
+                cumskull[rgt + 1] -= nseats;
             }
         }
-        int[] rslt = new int[flight2Seats.size()];
-        
-        for(int idx = 1; idx <= n; idx += 1){
-            rslt[idx - 1] = flight2Seats.get(idx);
+
+        for(int i = 1; i <= n; i++){
+            cumskull[i] += cumskull[i-1];
+        }
+
+        int[] rslt = new int[n];
+        for(int i = 0; i < n; i++){
+            rslt[i] = cumskull[i+1];
         }
         return rslt;
     }
