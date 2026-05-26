@@ -16,6 +16,7 @@ class Solution {
                 if (anspos == -1){
                     anschar = chq;
                     anspos = i;
+                    break;
                 }
             }
             cset.add(chq);
