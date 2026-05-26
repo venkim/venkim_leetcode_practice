@@ -1,42 +1,52 @@
 class Solution {
-
     public int[][] rotateGrid(int[][] grid, int k) {
-        int m = grid.length;
-        int n = grid[0].length;
-        int nlayer = Math.min(m / 2, n / 2); // level count
-        // enumerate each layer counterclockwise starting from the top-left corner
-        for (int layer = 0; layer < nlayer; ++layer) {
-            List<Integer> r = new ArrayList<>();
-            List<Integer> c = new ArrayList<>();
-            List<Integer> val = new ArrayList<>(); // each element's row index, column index, and value
-            for (int i = layer; i < m - layer - 1; ++i) { // left
-                r.add(i);
-                c.add(layer);
-                val.add(grid[i][layer]);
+        int m = grid.length, n = grid[0].length;
+        int maxlayer = Math.min(m/2,n/2);
+        for(int layer = 0; layer < maxlayer; layer++){
+            List<Integer> rows = new ArrayList<>();
+            List<Integer> cols = new ArrayList<>();
+            List<Integer> vals = new ArrayList<>();
+
+            for(int i = layer ; i < m - 1 - layer; i++){
+                rows.add(i);
+                cols.add(layer);
+                vals.add( grid[i][layer] );
+            }            
+
+            for(int j = layer ; j < n - 1 - layer; j++){
+                rows.add(m - 1 - layer);
+                cols.add( j );
+                vals.add( grid[m-1-layer][j]);
             }
-            for (int j = layer; j < n - layer - 1; ++j) { // down
-                r.add(m - layer - 1);
-                c.add(j);
-                val.add(grid[m - layer - 1][j]);
+
+            for(int i = m - 1- layer; i > layer; i--){
+                rows.add(i);
+                cols.add(n - 1- layer);
+                vals.add( grid[i][n-1-layer]);
             }
-            for (int i = m - layer - 1; i > layer; --i) { // right
-                r.add(i);
-                c.add(n - layer - 1);
-                val.add(grid[i][n - layer - 1]);
+
+            for(int j = n - 1 - layer; j > layer; j--){
+                rows.add(layer);
+                cols.add(j);
+                vals.add( grid[layer][j] );
             }
-            for (int j = n - layer - 1; j > layer; --j) { // up
-                r.add(layer);
-                c.add(j);
-                val.add(grid[layer][j]);
-            }
-            int total = val.size(); // total number of elements in each layer
-            int kk = k % total; // equivalent number of rotations
-            // find the value at each index after rotation
-            for (int i = 0; i < total; ++i) {
-                int idx = (i + total - kk) % total; // the index corresponding to the value after rotation
-                grid[r.get(i)][c.get(i)] = val.get(idx);
+
+            int totsize = vals.size();
+            int kk = k % totsize;
+            System.out.println("k is = " + k + " kk = " + kk);
+            System.out.println("totsize = " + totsize);
+            System.out.println("rows size " + rows.size() + " colsize = " + cols.size());
+            for(int i = 0; i < totsize; i++){
+                int idx = (i - kk + totsize) % totsize;
+                int row = rows.get(i);
+                int col = cols.get(i);
+                grid[row][col] = vals.get(idx);
             }
         }
         return grid;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
