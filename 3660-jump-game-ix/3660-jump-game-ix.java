@@ -1,28 +1,29 @@
 class Solution {
-    public int[] maxValue(int[] nums) {
-        int n = nums.length;
-        int[] lftGreater = new int[n];
-        lftGreater[0] = nums[0];
+    
+    public int[] maxValue(int[] a) {
+        int n = a.length;
+        int[] lftgreater = new int[n];
+        lftgreater[0] = a[0];    
         for(int i = 1; i < n; i++){
-            lftGreater[i] = Math.max(lftGreater[i-1], nums[i]);
+            lftgreater[i] = Math.max(lftgreater[i-1], a[i]);
         }
 
-        int[] rgtLesser = new int[n];
-        rgtLesser[n-1] = nums[n-1];
+        int[] rgtlesser = new int[n];
+        rgtlesser[n-1] = a[n-1];
         for(int i = n-2; i >= 0; i--){
-            rgtLesser[i] = Math.min(rgtLesser[i+1], nums[i]);
+            rgtlesser[i] = Math.min(rgtlesser[i+1], a[i]);
         }
 
-        int[] res = new int[n];
-        res[n-1] = lftGreater[n-1];
+        int[] rslt = new int[n];
+        rslt[n-1] = lftgreater[n-1];
         for(int i = n-2; i >= 0; i--){
-            if (lftGreater[i] > rgtLesser[i+1]){
-                res[i] = res[i+1];
+            if (lftgreater[i] > rgtlesser[i+1]){
+                rslt[i] = rslt[i+1];
             } else {
-                res[i] = lftGreater[i];
+                rslt[i] = lftgreater[i];
             }
         }
-        return res;
+        return rslt;
     }
 }
 
