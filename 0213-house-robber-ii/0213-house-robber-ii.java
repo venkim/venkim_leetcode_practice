@@ -8,17 +8,16 @@ class Solution {
         return Math.max(s1, s2);
     }
     private int simpleRob(int[] a, int lo, int hi){
-        int n = (hi - lo + 1);
-        int[][] dp = new int[n][2];
-        dp[lo - lo][0] = 0;
-        dp[lo - lo][1] = a[lo];
-        //System.out.println("lo = " + lo + " hi = " + hi);
-        for(int i = lo + 1; i <= hi; i++){
-            //System.out.println("i in this iter " + i );
-            dp[i - lo][0] = Math.max(dp[i-1- lo][0], dp[i-1 - lo][1]);    // better of prev rob, norob
-            dp[i - lo][1] = Math.max(dp[i-1- lo][0] + a[i], dp[i-1- lo][1]); // no rob yday + steal, yday steal
-        }
-        return Math.max(dp[hi - lo][0], dp[hi - lo][1]);
+       int prevRob = 0, prevNotRob = 0;
+       int currRob = 0, currNotRob = 0;
+       for(int i = lo; i <= hi; i++){
+            currRob = Math.max(prevNotRob + a[i], prevRob);
+            currNotRob = Math.max(prevNotRob, prevRob);
+
+            prevRob = currRob;
+            prevNotRob = currNotRob;
+       }
+        return Math.max(currRob, currNotRob);
     }
 }
 
