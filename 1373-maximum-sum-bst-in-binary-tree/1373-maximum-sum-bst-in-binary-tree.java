@@ -14,32 +14,28 @@
  * }
  */
 class Solution {
-    int maxsum = 0;
+    int maxsum;
     public int maxSumBST(TreeNode root) {
+        this.maxsum = 0;
         helper(root);
         return maxsum;
     }
-    private int[] helper(TreeNode node){
-        if (node == null){
-            // maxval, minval, sumBST, isBST
-            return new int[]{Integer.MAX_VALUE, Integer.MIN_VALUE, 0, 1};
+    private int[] helper(TreeNode curr){
+        if (curr == null)
+            // a dummy node that will satisfy [min max sumsofar]
+            return new int[]{Integer.MAX_VALUE, Integer.MIN_VALUE, 0};
+        
+        int[] lft = helper(curr.left);
+        int[] rgt = helper(curr.right);
+        if (lft[1] < curr.val && curr.val < rgt[0]){
+            int cursum = lft[2] + rgt[2] + curr.val;
+            maxsum = Math.max(cursum, maxsum);
+
+            int minval = Math.min(curr.val, lft[0]);
+            int maxval = Math.max(curr.val, rgt[1]);
+            return new int[]{minval, maxval, cursum};
         }
-        int[] lft = helper(node.left);
-        int[] rgt = helper(node.right);
-
-        if (lft[3] == 1 && rgt[3] == 1 &&
-            node.val > lft[1] && node.val < rgt[0]){
-            int cursum = node.val + lft[2] + rgt[2];
-            maxsum = Math.max(maxsum, cursum);
-
-            int min = Math.min(node.val, lft[0]);
-            int max = Math.max(node.val, rgt[1]);
-            return new int[]{min, max, cursum, 1};
-        } else {
-            // invalid BST
-            return new int[]{0, 0, 0, 0};
-        }
-
+        return new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE, 0};
     }
 }
 
