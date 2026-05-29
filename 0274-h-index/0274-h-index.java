@@ -1,17 +1,21 @@
 class Solution {
     public int hIndex(int[] cits) {
+        Arrays.sort(cits);
         int n = cits.length;
-        int[] frq = new int[1+n];
-        for(int i = 0; i < n; i++){
-            int idx = Math.min(n, cits[i]);
-            frq[idx] += 1;
+        int lo = 0, hi = n - 1, rslt = 0;
+        while (lo <= hi){
+            int mid = lo + (hi - lo)/2;
+            int numpapers = n - mid;
+            if (cits[mid] >= numpapers){
+                // increase the number of papers - that will happen
+                // when mid goes down - so push hi down to push mid down
+                hi = mid - 1;
+                rslt = numpapers;
+            } else {
+                lo = mid + 1;
+            }
         }
-
-        int h = n, sum = 0;
-        for(h = n; sum <= h; h--){
-            sum += frq[h];
-        }
-        return h + 1;
+        return rslt;
     }
 }
 
