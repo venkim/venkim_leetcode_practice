@@ -1,25 +1,25 @@
 class Solution {
     public int maxCoins(int[] nums) {
-        int[] a = new int[nums.length + 2];
+        int n = nums.length;
+        int[] a = new int[2 + n];
+        n = a.length;
         a[0] = 1;
-        for(int i = 0; i < nums.length; i++){
+        for(int i = 0; i < n - 2; i++){
             a[i+1] = nums[i];
         }
-        a[a.length - 1] = 1;
-        int n = a.length;
+        a[n-1] = 1;
         Integer[][] dp = new Integer[n][n];
-        return helper(1, n-2, a, dp);
+        return helper(a, 1, n-2, dp);
     }
-    private int helper(int lft, int rgt, int[] a, Integer[][] dp){
+    private int helper(int[] a, int lft, int rgt, Integer[][] dp){
         if (lft > rgt) return 0;
         if (dp[lft][rgt] != null) return dp[lft][rgt];
         int rslt = 0;
         for(int i = lft; i <= rgt; i++){
-            int lftBurst = helper(lft, i-1, a, dp);
-            int rgtBurst = helper(i+1, rgt, a, dp);
-            int curBurst = a[lft-1] * a[i] * a[rgt + 1];
-             
-            rslt = Math.max(rslt, lftBurst + rgtBurst + curBurst);
+            int lftBurst = helper(a, lft, i - 1, dp);
+            int rgtBurst = helper(a, i + 1, rgt, dp);
+            int currval = a[lft-1] * a[i] * a[rgt+1];
+            rslt = Math.max(rslt, lftBurst + rgtBurst + currval);
         }
         dp[lft][rgt] = rslt;
         return rslt;
