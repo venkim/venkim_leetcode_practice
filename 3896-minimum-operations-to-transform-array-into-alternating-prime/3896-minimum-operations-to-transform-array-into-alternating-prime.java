@@ -1,42 +1,49 @@
 class Solution {
+    private static final int max = (int)(1e5 + 200);
     public int minOperations(int[] a) {
+        
+        //System.out.println("max is " + max);
+        boolean[] primes = new boolean[max];
+        //System.out.println("max is " + max);
+        popPrimes(primes);
+        //System.out.println("primes length is " + primes.length);
+
         int n = a.length, rslt = 0;
         for(int i = 0; i < n; i++){
+            int elem = a[i];
             if (i % 2 == 0){
-                if (isPrime(a[i])){
+                if (primes[elem]){
                     continue;
-                } else {
-                    int cand = a[i] + 1;
+                }
+                while (!primes[elem]){
+                    elem += 1;
                     rslt += 1;
-                    while (!isPrime(cand)){
-                        cand += 1;
-                        rslt += 1;
-                    }
                 }
             } else {
-                if (isPrime(a[i])){
-                    if (a[i] == 2){
-                        rslt += 2;
-                    } else {
-                        rslt += 1;
-                    }
+                //System.out.println("elem is " + elem);
+                if (!primes[elem])
+                    continue;
+                while (primes[elem]){
+                    elem += 1;
+                    rslt += 1;
                 }
             }
         }
         return rslt;
     }
-    private boolean isPrime(int u){
-        if (u == 1) return false;
-        if (u == 2 || u == 3) return true;
-        int factors = 0;
-        for(int fac = 2; fac <= (int)Math.sqrt(u); fac += 1){
-            if (u % fac == 0){
-                return false;
+    private void popPrimes(boolean[] primes){
+        Arrays.fill(primes, true);
+        primes[1] = false;
+        
+        for(int i = 2 ; i < (int)(Math.sqrt(max) + 1); i++){
+            if (primes[i]){
+                for(int j = i * i; j < max - 1; j += i){
+                    primes[(int)j] = false;
+                }
             }
         }
-        return true;
+
     }
-    
 }
 
 // Synced seamlessly with LeetHub Pro
