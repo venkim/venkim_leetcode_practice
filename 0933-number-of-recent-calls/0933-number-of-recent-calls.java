@@ -12,6 +12,7 @@ class RecentCounter {
         int idx = t % SIZE;
 
         // store this timestamp
+        // guaranteed that each call comes with increasing t
         tstamp[idx] = t;
         count[idx]  = 1;
 
