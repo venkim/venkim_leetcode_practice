@@ -14,32 +14,31 @@
  * }
  */
 class Solution {
-    int maxsum;
+    int maxbstsum = 0;
     public int maxSumBST(TreeNode root) {
-        this.maxsum = 0;
+        this.maxbstsum = 0;
         helper(root);
-        return maxsum;
+        return maxbstsum;
     }
     private int[] helper(TreeNode curr){
         if (curr == null){
-            // [minval, maxval, sumsofar] - for null node special case to satisfy constraints
+            // return [minvalue, maxvalue, sum]
             return new int[]{Integer.MAX_VALUE, Integer.MIN_VALUE, 0};
         }
         int[] lft = helper(curr.left);
         int[] rgt = helper(curr.right);
 
+        // maximum value from left < node.val < min value from right side
         if (lft[1] < curr.val && curr.val < rgt[0]){
-            // valid BST if we came here
-            int cursum = lft[2] + rgt[2] + curr.val;
-            maxsum = Math.max(maxsum, cursum);
-
+            int sum = curr.val + lft[2] + rgt[2];
+            maxbstsum = Math.max(sum, maxbstsum);
             int minval = Math.min(curr.val, lft[0]);
             int maxval = Math.max(curr.val, rgt[1]);
-
-            return new int[]{minval, maxval, cursum};
+            return new int[]{minval, maxval, sum};
         }
-        // invalid BST
+        // return an invalid entry
         return new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE, 0};
+
     }
 }
 
