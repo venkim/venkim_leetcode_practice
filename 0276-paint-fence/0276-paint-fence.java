@@ -1,16 +1,18 @@
 class Solution {
+    int n, k;
     public int numWays(int n, int k) {
         if (n == 1) return k;
-        int twopostback = k;    // number of ways to paint up to 2 posts back
-        int onepostback = k*k;    // previous one can also be k choices - numways = k*k
-        int curr = 0;
-
-        for(int i = 2 ; i < n; i++){
-            curr = (k-1) * (twopostback + onepostback);  // third one not same color so k-1
-            twopostback = onepostback;
-            onepostback = curr;
-        }
-        return onepostback;
+        this.n = n;
+        this.k = k;
+        Integer[] dp = new Integer[n+1];
+        return helper(n, k, dp);
+    }
+    private int helper(int i, int k, Integer[] dp){
+        if (i == 1) return k;
+        if (i == 2) return k*k;
+        if (dp[i] != null) return dp[i];
+        dp[i] =  (k-1) * ( helper(i-1, k, dp) + helper(i-2, k, dp) );
+        return dp[i];
     }
 }
 
