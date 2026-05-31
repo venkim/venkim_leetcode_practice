@@ -1,21 +1,19 @@
 class Solution {
-    public int[] limitOccurrences(int[] nums, int k) {
-        Map<Integer,Integer> frqmap = new TreeMap<>();
-        for(int x: nums){
-            frqmap.put(x, 1 + frqmap.getOrDefault(x, 0));
-        }
-        List<Integer> lst = new ArrayList<>();
-        for(int num: frqmap.keySet()){
-            for(int j = 0; j < Math.min(k, frqmap.get(num)); j++){
-                lst.add(num);
+    public int[] limitOccurrences(int[] a, int k) {
+        int prev = -1, n = a.length, curcount = 0;
+        int slow = 0, fast = 0;
+        while (fast < n){
+            if (fast == 0 || a[fast] != a[fast - 1]){
+                a[slow++] = a[fast];
+                curcount = 1;
+            } else if (curcount < k){
+                a[slow++] = a[fast];
+                curcount += 1;
             }
+            fast += 1;
         }
         
-        int[] rslt = new int[lst.size()];
-        for(int i = 0; i < rslt.length; i++){
-            rslt[i] = lst.get(i);
-        }
-        return rslt;
+        return Arrays.copyOfRange(a, 0, slow);
     }
 }
 
