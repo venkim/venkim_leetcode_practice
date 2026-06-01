@@ -14,28 +14,33 @@
  * }
  */
 class Solution {
-    Map<Long,Integer> summap;
-    int targetSum, rslt;
+    Map<Long,Integer> frqmap;
+    int targetSum, rslt, maxsum;
     public int pathSum(TreeNode root, int targetSum) {
-       if (root == null) return 0;
-       this.rslt = 0;
-       this.targetSum = targetSum;
-       summap = new HashMap<>();
-       summap.put(0l, 1);
-       helper(root, 0l);
-       return rslt;
+        this.targetSum = targetSum;;
+        this.rslt = 0;
+        this.maxsum = 0;
+        frqmap = new HashMap<>();
+        frqmap.put(0l, 1);
+
+        helper(root, 0l);
+        return rslt;
     }
     private void helper(TreeNode curr, long sumsofar){
-       if (curr == null) return;
-       sumsofar += curr.val;
+        if (curr == null){
+            return;
+        }
+        sumsofar += curr.val;
+        rslt += frqmap.getOrDefault(sumsofar - targetSum, 0);
+        this.maxsum = Math.max(maxsum, rslt);
 
-       rslt += summap.getOrDefault(sumsofar - targetSum, 0);
-       summap.put(sumsofar, 1 + summap.getOrDefault(sumsofar, 0));
-       helper(curr.left, sumsofar);
-       helper(curr.right, sumsofar);
-       summap.put(sumsofar, summap.get(sumsofar) - 1);
-       sumsofar -= curr.val;
+        frqmap.put(sumsofar, 1 + frqmap.getOrDefault(sumsofar, 0));
 
+        helper(curr.left, sumsofar);
+        helper(curr.right, sumsofar);
+
+        frqmap.put(sumsofar, frqmap.get(sumsofar) - 1);
+        sumsofar -= curr.val;
     }
 }
 
