@@ -1,20 +1,15 @@
 class Solution {
     public boolean check(int[] a) {
         int n = a.length;
-        int invcount = 0;
-        // are there any inversions
-        for(int i = 1; i < n; i++){
-            if (a[i-1] > a[i]){
-                invcount += 1;
+        boolean inversion = false;
+        for(int i = 0; i < n; i++){
+            if (a[i] > a[(i+1) % n]){
+                if (inversion)
+                    return false;
+                inversion = true;
             }
         }
-        // already sorted
-        if (invcount == 0 && a[0] < a[n-1]) return true;
-        // too many inversions - cannot have been sorted.
-        if (invcount > 1) return false;
-        // could be sorted - but with one inversion and first < last - not a valid sorted array
-        if (invcount == 1 && a[0] < a[n-1]) return false;
-        return true;        
+        return true;
     }
 }
 
