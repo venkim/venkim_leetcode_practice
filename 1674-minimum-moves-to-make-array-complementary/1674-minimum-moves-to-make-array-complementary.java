@@ -1,25 +1,25 @@
 class Solution {
     public int minMoves(int[] a, int limit) {
-        int[] delta = new int[2*limit + 2];
+        // use the line-sweep algorithm - also called window incr/decr - just start and end
+        // every nums[i] less than limit - so 2*limit is the max of any combo sum.
+        int[] deltas = new int[2*limit + 2];
         int n = a.length;
         for(int i = 0; i < n/2; i++){
+            int comsum = a[i] + a[n-1-i];
             int min = Math.min(a[i], a[n-1-i]);
             int max = Math.max(a[i], a[n-1-i]);
-
-            delta[2] += 2;
-            delta[min + 1] -= 1;
-            delta[min + max] -= 1;
-            delta[min + max + 1] += 1;
-            delta[limit + max + 1] += 1;
+            deltas[2] += 2;
+            deltas[min + 1] -= 1;
+            deltas[min+max] -= 1;
+            deltas[1 + min + max] += 1;
+            deltas[limit + max + 1] += 1;
         }
-
-        int curops = 0, minops = n;
-        for(int compsum = 2; compsum <= 2*limit; compsum += 1){
-            curops += delta[compsum];
-            minops = Math.min(curops, minops);
+        int minmoves = Integer.MAX_VALUE, curmoves = 0;
+        for(int combsum = 2; combsum <= limit * 2; combsum += 1){
+            curmoves += deltas[combsum];
+            minmoves = Math.min(minmoves, curmoves);
         }
-        return minops;
-        
+        return minmoves;
     }
 }
 
