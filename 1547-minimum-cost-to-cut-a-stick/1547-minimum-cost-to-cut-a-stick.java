@@ -1,30 +1,30 @@
 class Solution {
+    int n;
     public int minCost(int n, int[] cuts) {
-        Arrays.sort(cuts);
-        Map<String,Integer> dp = new HashMap<>();
-        return helper(0, n, cuts, dp);
+        this.n = n;
+        Map<String,Integer> costmap = new HashMap<>();
+        return (int)helper(0, n, cuts, costmap);
     }
-    private int helper(int lft, int rgt, int[] cuts, Map<String,Integer> dp){
+    private int helper(int lft, int rgt, int[] cuts, Map<String,Integer> costmap){
         if (lft >= rgt) return 0;
-
         String key = lft + "$" + rgt;
-        if (dp.containsKey(key)) 
-            return dp.get(key);
+        if (costmap.containsKey(key)){
+            return costmap.get(key);
+        }
         int rslt = Integer.MAX_VALUE;
         for(int i = 0; i < cuts.length; i++){
             if (cuts[i] <= lft || rgt <= cuts[i])
                 continue;
-            
-            int curcost = (rgt - lft) + helper(lft, cuts[i], cuts, dp) +
-                    helper(cuts[i], rgt, cuts, dp);
+            int curcost = (rgt - lft) + helper(lft, cuts[i], cuts, costmap) + helper(cuts[i], rgt, cuts, costmap);
             rslt = Math.min(rslt, curcost);
         }
-        if (rslt == Integer.MAX_VALUE){
+        if (rslt == Integer.MAX_VALUE)
             rslt = 0;
-        }
-        dp.put(key,  rslt);
+        
+        costmap.put(key, rslt);
         return rslt;
     }
+
 }
 
 // Synced seamlessly with LeetHub Pro
