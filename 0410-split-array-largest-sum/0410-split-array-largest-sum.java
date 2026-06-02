@@ -1,34 +1,40 @@
 class Solution {
-    Integer[][] dp = new Integer[1001][51];
-    public int splitArray(int[] nums, int k) {
-        int n = nums.length;
-        int[] pfxsum = new int[1+n];
+    int k, n;
+    int[] a;
+    public int splitArray(int[] a, int k) {
+        this.a = a;
+        this.n = a.length;
+        this.k = k;
 
+        int lft = 0, rgt = 0;
         for(int i = 0; i < n; i++){
-            pfxsum[i+1] = pfxsum[i] + nums[i];
+            lft = Math.max(a[i], lft);
+            rgt += a[i];
         }
-        return getMinLargestSplitSum(pfxsum, 0, k);
-    }
-    private int getMinLargestSplitSum(int[] pfxsum, int curridx, int subArrayCount){
-        int n = pfxsum.length - 1;
-        if (dp[curridx][subArrayCount] != null){
-            return dp[curridx][subArrayCount];
-        }
-
-        if (subArrayCount == 1){
-            return dp[curridx][subArrayCount] = pfxsum[n] - pfxsum[curridx];
-        }
-        int minLargestSplitSum = Integer.MAX_VALUE;
-        for(int i = curridx; i <= n - subArrayCount; i++){
-            int firstSplitSum = pfxsum[i+1] - pfxsum[curridx];
-        
-            int largestSplitSum = Math.max(firstSplitSum, getMinLargestSplitSum(pfxsum, i+1, subArrayCount - 1));
-            minLargestSplitSum = Math.min(minLargestSplitSum, largestSplitSum);
-            if (firstSplitSum >= minLargestSplitSum){
-                break;
+        int rslt = Integer.MAX_VALUE;
+        while (lft <= rgt){
+            int midsum = lft + (rgt - lft)/2;
+            int numParts = findNumParts( midsum );
+            if (numParts > k){
+                lft = midsum + 1;
+            } else {
+                rgt = midsum - 1;
+                rslt = Math.min(rslt, midsum);
             }
         }
-        return dp[curridx][subArrayCount] = minLargestSplitSum;
+        return rslt;
+    }
+    private int findNumParts(int x){
+        int nparts = 1;
+        int runsum = 0;
+        for(int i = 0; i < n; i++){
+            runsum += a[i];
+            if (runsum > x){
+                nparts += 1;
+                runsum = a[i];
+            } 
+        }
+        return nparts;
     }
 }
 
