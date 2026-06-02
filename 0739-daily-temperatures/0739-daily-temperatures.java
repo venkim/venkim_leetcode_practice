@@ -1,17 +1,17 @@
 class Solution {
     public int[] dailyTemperatures(int[] temps) {
         int n = temps.length;
-        int[] rslt = new int[n];
+        int[] waitday = new int[n];
         Deque<Integer> dq = new ArrayDeque<>();
         for(int i = 0; i < n; i++){
             while (!dq.isEmpty() && temps[dq.peekLast()] < temps[i]){
-                int lowerTemp = dq.pollLast();
-                rslt[lowerTemp] = i - lowerTemp;
+                int prevday = dq.pollLast();
+                waitday[prevday] = i - prevday; 
             }
-            
-            dq.addLast(i);
+            dq.offerLast(i);
         }
-        return rslt;
+        return waitday;
+        
     }
 }
 
