@@ -10,24 +10,25 @@ class Solution {
             public int compare(int[] u, int[] v){
                 // sort by position closest to target 
                 if (v[1] != u[1]){
-                    return v[1] - u[1];
+                    return u[1] - v[1];
                 } else {
-                    return v[0] - u[0];
+                    return u[0] - v[0];
                 }
             }
         });
 
-        int numFleets = 1;
-        double time2Target = (target - spdpos[0][1])/(1.0*spdpos[0][0]);
-        double prev2Target = time2Target;
-        for(int i = 1; i < n; i++){
-            double curtime2Target = (target - spdpos[i][1]) / (1.0*spdpos[i][0]);
-            if (curtime2Target > prev2Target){
-                numFleets += 1;
-            }
-            prev2Target = Math.max(prev2Target, curtime2Target);
+        int numfleet = 1;
+        double prevReachTime = 1.0*(target - spdpos[n-1][1]) / spdpos[n-1][0];
+
+        for(int i = n-2; i >= 0; i--){
+            double curReachTime = 1.0*(target - spdpos[i][1])/spdpos[i][0];
+            if (curReachTime > prevReachTime){
+                numfleet += 1;
+            } 
+            prevReachTime = Math.max(prevReachTime, curReachTime);
         }
-        return numFleets;
+        return numfleet;
+       
 
     }
 }
