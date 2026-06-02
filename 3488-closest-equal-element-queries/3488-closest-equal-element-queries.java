@@ -3,7 +3,6 @@ class Solution {
         int n = a.length, qlen = queries.length;
         int[] lft = new int[n];
         int[] rgt = new int[n];
-
         Map<Integer,Integer> posmap = new HashMap<>();
         for(int i = -1*n; i < n; i++){
             int idx = (i + n) % n;
@@ -15,7 +14,7 @@ class Solution {
         }
 
         posmap.clear();
-        for(int i = 2*n-1; i >= 0; i--){
+        for(int i = 2*n - 1; i >= 0; i--){
             int idx = (i + n) % n;
             int elem = a[idx];
             if (i < n){
@@ -27,10 +26,10 @@ class Solution {
         List<Integer> rslt = new ArrayList<>();
         for(int i = 0; i < qlen; i++){
             int x = queries[i];
-            if (x - lft[x] == n){
-                rslt.add(-1);
+            if (lft[x] == x - n){
+                rslt.add( -1);
             } else {
-                int res = Math.min(x - lft[x], rgt[x] - x);
+                int res = Math.min( x - lft[x], rgt[x] - x);
                 rslt.add(res);
             }
         }
