@@ -1,42 +1,34 @@
 class Solution {
-    int k, n;
-    int[] a;
+    Integer[][] dp = new Integer[1001][51];
     public int splitArray(int[] nums, int k) {
-        a = nums;
-        this.k = k;
-        this.n = a.length;
-        int lo = 0, hi = 0;
-        for(int x: a){
-            lo = Math.max(lo, x);
-            hi += x;
+        int n = nums.length;
+        int[] pfxsum = new int[1+n];
+
+        for(int i = 0; i < n; i++){
+            pfxsum[i+1] = pfxsum[i] + nums[i];
         }
-        int rslt = hi;
-        while (lo <= hi){
-            int mid = lo + (hi - lo)/2;
-            if (isPossible2Split(a, mid)){
-                hi = mid - 1;
-                rslt = mid;
-            } else {
-                lo = mid + 1;
-            }
-        }
-        return rslt;
+        return getMinLargestSplitSum(pfxsum, 0, k);
     }
-    private boolean isPossible2Split(int[] a, int tgt){
-        int numparts = 1;
-        int currsum = a[0];
-        for(int i = 1; i < n; i++){
-            if (currsum + a[i] > tgt){
-                numparts += 1;
-                currsum = a[i];
-            } else {
-                currsum += a[i];
+    private int getMinLargestSplitSum(int[] pfxsum, int curridx, int subArrayCount){
+        int n = pfxsum.length - 1;
+        if (dp[curridx][subArrayCount] != null){
+            return dp[curridx][subArrayCount];
+        }
+
+        if (subArrayCount == 1){
+            return dp[curridx][subArrayCount] = pfxsum[n] - pfxsum[curridx];
+        }
+        int minLargestSplitSum = Integer.MAX_VALUE;
+        for(int i = curridx; i <= n - subArrayCount; i++){
+            int firstSplitSum = pfxsum[i+1] - pfxsum[curridx];
+        
+            int largestSplitSum = Math.max(firstSplitSum, getMinLargestSplitSum(pfxsum, i+1, subArrayCount - 1));
+            minLargestSplitSum = Math.min(minLargestSplitSum, largestSplitSum);
+            if (firstSplitSum >= minLargestSplitSum){
+                break;
             }
         }
-        if (numparts <= k){
-            return true;
-        }
-        return false;
+        return dp[curridx][subArrayCount] = minLargestSplitSum;
     }
 }
 
