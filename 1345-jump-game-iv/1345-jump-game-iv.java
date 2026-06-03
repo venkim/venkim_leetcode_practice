@@ -1,42 +1,52 @@
 class Solution {
+    int n;
     public int minJumps(int[] arr) {
-        int n = arr.length;
-        Map<Integer,List<Integer>> val2Idxlist = new HashMap<>();
+        Map<Integer,List<Integer>> valmap = new HashMap<>();
+        this.n = arr.length;
         for(int i = 0; i < n; i++){
-            val2Idxlist.putIfAbsent(arr[i], new ArrayList<>());
-            val2Idxlist.get(arr[i]).add(i);
+            int elem = arr[i];
+            valmap.putIfAbsent(elem, new ArrayList<>());
+            valmap.get(elem).add(i);
         }
-        int minsteps = Integer.MAX_VALUE;
-        Queue<int[]> q = new LinkedList<>();
-        q.offer(new int[]{0,0});
+
         Set<Integer> seen = new HashSet<>();
-        seen.add(0);
+        Set<Integer> seenValues = new HashSet<>();
+        Queue<int[]> q = new LinkedList<>();
+        q.offer(new int[]{0, 0});
         while (!q.isEmpty()){
-            int sz = q.size();
-            while (sz-- > 0){
-                int[] curr = q.poll();
-                if (curr[0] == n-1){
-                    return curr[1];
-                }
-                int idx = curr[0];
-                int nsteps = curr[1];
-                if (idx - 1 >= 0 && seen.add(idx-1)){
-                    q.offer(new int[]{idx-1, nsteps + 1});
-                }
-                if (idx + 1 < n && seen.add(idx+1)){
-                    q.offer(new int[]{idx+1, nsteps + 1});
-                }
-                if (val2Idxlist.containsKey(arr[idx])){
-                    for(int neighidx: val2Idxlist.get(arr[idx])){
-                        if (seen.add(neighidx)){
-                            q.offer(new int[]{neighidx, 1 + nsteps});
-                        }
-                    }
-                    val2Idxlist.get(arr[idx]).clear();
+            int[] curr = q.poll();
+            int idx = curr[0];
+            int numjumps = curr[1];
+            if (idx == n-1){
+                return numjumps;
+            }
+
+            if (isValid(idx - 1) && seen.add(idx - 1)){
+                q.offer(new int[]{idx-1, numjumps + 1});
+            }
+            if (isValid(idx + 1) && seen.add(idx + 1)){
+                q.offer(new int[]{idx+1, numjumps + 1});
+            }
+            if (!valmap.containsKey( arr[idx] )){
+                continue;
+            }
+            // already processed once.
+            if (seenValues.contains( arr[idx] )){
+                continue;
+            }
+            for(int neigh: valmap.get( arr[idx] )){
+                if (seen.add(neigh) ){
+                    q.offer( new int[]{neigh, numjumps + 1});
                 }
             }
+            seenValues.add( arr[idx] );
         }
         return -1;
+    }
+    private boolean isValid(int u){
+        if (u < 0 || u >= n) 
+            return false;
+        return true;
     }
 }
 
