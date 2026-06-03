@@ -10,39 +10,35 @@
  */
 class Solution {
     public ListNode rotateRight(ListNode head, int k) {
-        if (head == null) return head;
+        if (head == null || k == 0) return head;
+        int len = getLength(head);
+        if (len == 1) return head;
+        k = k % len;
+        if (k == 0) return head;
         ListNode slow = head, fast = head;
-       
-        int n = getLength(head);
-        //System.out.println(" n = " + n + " k = " + k);
-        k = k % n;
-        if (k == 0 || n == 1){
-            return head;
-        }
-        //System.out.println(" n = " + n + " k = " + k);
-        while (k > 0 && fast != null){
-            k -= 1;
+        int count = 0;
+        while (count < k){
             fast = fast.next;
+            count += 1;
         }
         while (fast.next != null){
             fast = fast.next;
             slow = slow.next;
         }
-        
         ListNode nhead = slow.next;
         slow.next = null;
         fast.next = head;
-        return nhead;   
-    }
 
-    private int getLength(ListNode t){
-        ListNode curr = t;
-        int rslt = 0;
+        return nhead;
+    }
+    private int getLength(ListNode h){
+        ListNode curr = h;
+        int len = 0;
         while (curr != null){
             curr = curr.next;
-            rslt += 1;
+            len += 1;
         }
-        return rslt;
+        return len;
     }
 }
 
