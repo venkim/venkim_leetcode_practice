@@ -10,40 +10,42 @@
  */
 class Solution {
     public ListNode reverseKGroup(ListNode head, int k) {
-        ListNode curr = head;
         ListNode nhead = null, ktail = null;
+        ListNode curr = head;
         while (curr != null){
             int count = 0;
-            curr = head;
-            while (curr != null && count < k){
+            while (count < k && curr != null){
                 count += 1;
                 curr = curr.next;
             }
-            if (k == count){
+            if (count == k){
                 ListNode revhead = revk(head, k);
-                if (nhead == null){
+                
+                if (nhead == null)
                     nhead = revhead;
-                }
-                if (ktail != null){
+                if (ktail != null)
                     ktail.next = revhead;
-                }
+            
                 ktail = head;
                 head = curr;
             }
         }
-        if (ktail != null) ktail.next = head;
-        if (nhead == null) return head;
+        if (ktail != null)
+            ktail.next = head;
+           
+        if (nhead == null)
+            return head; 
         return nhead;
-        
     }
-    private ListNode revk(ListNode head, int k){
-        ListNode curr = head, nhead = null;
-        while (k > 0){
-            ListNode save = curr.next;
+    private ListNode revk(ListNode node, int k){
+        int count = 0;
+        ListNode nhead = null, curr = node;
+        while (count < k){
+            ListNode sav = curr.next;
             curr.next = nhead;
             nhead = curr;
-            curr = save;
-            k--;
+            curr = sav;
+            count += 1;
         }
         return nhead;
     }
