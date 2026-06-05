@@ -1,23 +1,21 @@
 class Solution {
     public int earliestFinishTime(int[] landStartTime, int[] landDuration, int[] waterStartTime, int[] waterDuration) {
-        int landThenWater = helper(landStartTime, landDuration, 
-                    waterStartTime, waterDuration);
-        int waterThenLand = helper(waterStartTime, waterDuration,
-                    landStartTime, landDuration);
+        int landThenWater = doVisit(landStartTime, landDuration, waterStartTime, waterDuration);
+        int waterThenLand = doVisit(waterStartTime,waterDuration,landStartTime,landDuration);
         return Math.min(landThenWater, waterThenLand);
-        
     }
-    private int helper(int[] start1, int[] duration1, int[] start2, int[] duration2){
-        int earliestFinish1 = Integer.MAX_VALUE;
-        for(int i = 0; i < start1.length; i++){
-            earliestFinish1 = Math.min(start1[i] + duration1[i], earliestFinish1);
+    private int doVisit(int[] sta1, int[] durn1, int[] sta2, int[] durn2){
+        int earliestFinish = Integer.MAX_VALUE;
+        for(int i = 0; i < sta1.length; i += 1){
+            earliestFinish = Math.min(sta1[i] + durn1[i], earliestFinish);
         }
-        int totalFinish2 = Integer.MAX_VALUE;
-        for(int j = 0; j < start2.length; j++){
-            int curFinish2 = Math.max(earliestFinish1, start2[j]) + duration2[j];
-            totalFinish2 = Math.min(totalFinish2, curFinish2);
+
+        int secondFinish = Integer.MAX_VALUE;
+        for(int i = 0; i < sta2.length; i++){
+            int curFinish = Math.max(earliestFinish, sta2[i]) + durn2[i];
+            secondFinish = Math.min(secondFinish, curFinish);
         }
-        return totalFinish2;
+        return secondFinish;
     }
 }
 
