@@ -1,19 +1,20 @@
 class Solution {
     public int[] leftRightDifference(int[] a) {
         int n = a.length;
-        int[] lftsum = new int[n];
-        lftsum[0] = 0;
+        if (n == 1) return new int[]{0};
+        int[] cumsum = new int[n];
+        cumsum[0] = a[0];
         for(int i = 1; i < n; i++){
-            lftsum[i] = lftsum[i-1] + a[i-1];
+            cumsum[i] = cumsum[i-1] + a[i];
         }
-        int[] rgtsum = new int[n];
-        rgtsum[n-1] = 0;
-        for(int i = n-2; i >= 0; i--){
-            rgtsum[i] = rgtsum[i+1] + a[i+1];
-        }
+
         int[] rslt = new int[n];
-        for(int i = 0; i < n; i++){
-            rslt[i] = Math.abs(lftsum[i] - rgtsum[i]);
+        rslt[0] = Math.abs(cumsum[n-1] - a[0]);
+        rslt[n-1] = Math.abs(cumsum[n-2]);
+        for(int i = 1; i < n - 1; i++){
+            int lftsum = cumsum[i-1];
+            int rgtsum = cumsum[n-1] - cumsum[i];
+            rslt[i] = Math.abs(rgtsum - lftsum);
         }
         return rslt;
     }
