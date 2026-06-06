@@ -15,8 +15,8 @@ class Solution {
         
         int rslt = Integer.MAX_VALUE, curmoves = 0;
         for(int i = 2; i <= 2*limit; i++){
-            curmoves += frq[i];
-            rslt = Math.min(rslt, curmoves);
+            frq[i] += frq[i-1];
+            rslt = Math.min(rslt, frq[i]);
         }
         return rslt;
     }
