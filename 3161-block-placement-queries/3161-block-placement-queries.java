@@ -1,77 +1,73 @@
 class Solution {
-    // create the fenwick tree with all of it and
-    // process it from reverse (back to front)
-    int qlen, n;
+    // cannot handle frequent add -- so add all and come revers
+    int qlen;
     public List<Boolean> getResults(int[][] queries) {
+        int mx = 0; 
         this.qlen = queries.length;
-        int mx = 0;
         TreeSet<Integer> tset = new TreeSet<>();
         tset.add(0);
         for(int i = 0; i < qlen; i++){
-            int[] q = queries[i];
-            if (q[0] == 1){
-                tset.add(q[1]);
-                mx = Math.max(mx, q[1]);
+            int[] qry = queries[i];
+            int type = qry[0];
+            int obsx = qry[1];
+            if (type == 1){
+                tset.add( obsx );
+                mx = Math.max(mx, obsx);
             }
         }
         tset.add(mx);
-
         Fenwick fenins = new Fenwick(1 + mx);
         int prev = 0;
-        for(int x : tset){
-            if (x == 0) continue;
-            fenins.update(x, x - prev);
-            prev = x;
+        for(int locx: tset){
+            if (locx == 0) continue;
+            fenins.update(locx, locx - prev);
+            prev = locx;
         }
 
         List<Boolean> rslt = new ArrayList<>();
         for(int i = qlen - 1; i >= 0; i--){
             int[] q = queries[i];
             if (q[0] == 2){
-                int  x = q[1];
+                int locx = q[1];
                 int sz = q[2];
 
-                int prevVal = Optional.ofNullable(tset.floor(x)).orElse(0);
+                int prevVal = Optional.ofNullable(tset.lower(locx)).orElse(0);
                 int maxSpace = fenins.query(prevVal);
-                maxSpace = Math.max(maxSpace, x - prevVal);
-                rslt.add(maxSpace >= sz);
+                maxSpace = Math.max(maxSpace, locx - prevVal);
+                rslt.add(0, maxSpace >= sz);
             } else {
                 int x = q[1];
-
                 int prevVal = Optional.ofNullable(tset.lower(x)).orElse(0);
                 int nextVal = Optional.ofNullable(tset.higher(x)).orElse(0);
                 fenins.update(nextVal, nextVal - prevVal);
-                tset.remove( x );
+                tset.remove(x);
             }
         }
-        Collections.reverse( rslt );
         return rslt;
     }
     static class Fenwick {
-        int n;
         int[] fentree;
+        int n;
         public Fenwick(int sz){
             this.n = 1 + sz;
-            fentree = new int[1 + n];
+            this.fentree = new int[1+n];
         }
-        private int getLsb(int u){
+        private int lsb(int u){
             return (u & (-u));
         }
-        public void update(int i, int val){
-            i += 1;
-            while (i <= n){
+        public void update(int idx, int val){
+            idx += 1;
+            for(int i = idx; i <= n; i += lsb(i)){
                 fentree[i] = Math.max(val, fentree[i]);
-                i += getLsb(i);
             }
         }
-        private int query(int u){
-            int max = 0;
-            u += 1;
-            while (u > 0){
-                max = Math.max(max, fentree[u]);
-                u -= getLsb(u);
+        public int query(int idx){
+            idx += 1;
+            int val = 0;
+            for(int i = idx; i > 0; i -= lsb(i)){
+                val = Math.max(val, fentree[i]);
             }
-            return max;
+            return val;
         }
     }
 }
