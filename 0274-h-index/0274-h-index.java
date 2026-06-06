@@ -1,17 +1,21 @@
 class Solution {
     public int hIndex(int[] cits) {
         int n = cits.length;
-        int[] bucket = new int[1+n];
-        for(int i = 0; i < n; i++){
-            int idx = Math.min(n, cits[i]);
-            bucket[idx] += 1;
+        Arrays.sort(cits);
+        int lo = 0, hi = n-1, rslt = 0;
+        while (lo <= hi){
+            int mid = lo + (hi - lo)/2;
+            int numpapers = n - mid;    // these are the papers with high
+            if (cits[mid] >= numpapers){
+                // can we go up - i.e., more papers 
+                hi = mid - 1;
+                rslt = numpapers;   // that is the number of papers
+                // can we get a higher number of papers ??
+            } else {
+                lo = mid + 1;
+            }
         }
-
-        int h = n, sum = 0;
-        for(h = n; sum <= h; h -= 1){
-            sum += bucket[h];
-        }
-        return h + 1;
+        return rslt;
     }
 }
 
