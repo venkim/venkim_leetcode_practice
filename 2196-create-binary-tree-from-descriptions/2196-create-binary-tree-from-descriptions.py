@@ -38,7 +38,7 @@ class Solution:
             if parval not in chdnodevalues:
                 root = parnode
 
-        return root;
+        return root
         
 
 # Synced seamlessly with LeetHub Pro
