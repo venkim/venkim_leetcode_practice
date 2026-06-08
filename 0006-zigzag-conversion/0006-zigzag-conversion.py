@@ -1,27 +1,27 @@
 class Solution:
     def convert(self, s: str, numRows: int) -> str:
-        if (numRows == 1):
-            return s
+        sary = [[] for _ in range(numRows)]
 
-        sary = [[] for _ in range(numRows) ]
-        idx = 0
-        dirdown = False
-        for chq in s:
-            sary[idx].append(chq) 
-            if idx == 0 or idx == numRows - 1:
-                dirdown = not dirdown
-            incr = 1
-            if (dirdown):
-                incr = 1
-            else:
-                incr = -1
-            idx += incr
+        idx, slen = 0, len(s)
+        while (idx < slen):
+            for i in range(numRows):
+                if idx < slen:
+                    sary[i].append(s[idx])
+                else:
+                    break
+                idx += 1
+            for i in range(numRows - 2, 0, -1):
+                if idx < slen:
+                    sary[i].append(s[idx])
+                else:
+                    break
+                idx += 1
         
         rslt = ""
-        for lst in sary:
-            t = "".join(lst)
-            rslt += t
+        for i in range(numRows):
+            rslt += "".join(sary[i])
         return rslt
+
         
 
 # Synced seamlessly with LeetHub Pro
