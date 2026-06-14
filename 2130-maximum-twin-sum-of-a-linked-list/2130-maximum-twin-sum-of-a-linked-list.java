@@ -11,20 +11,20 @@
 class Solution {
     public int pairSum(ListNode head) {
         Map<Integer,Integer> posmap = new HashMap<>();
-        int n = 0;
         ListNode curr = head;
         int idx = 0;
         while (curr != null){
-            posmap.put(idx++, curr.val);
+            posmap.put(idx, curr.val);
+            idx += 1;
             curr = curr.next;
-        }       
-        n = idx;
-
+        }
+        int n = idx;
         int rslt = posmap.get(0) + posmap.get(n-1);
-        for(int i = 0; i <= n/2 - 1; i++){
-            rslt = Math.max(posmap.get(i) + posmap.get(n-1-i), rslt);
+        for(int i = 1; i < n/2; i++){
+            rslt = Math.max(rslt, posmap.get(i) + posmap.get(n-1-i));
         }
         return rslt;
+        
     }
 }
 
