@@ -27,10 +27,9 @@ class Solution {
         }
         int rslt = 0;
         
-        rslt = Math.max(rslt, lft + uscore + upx);
-        
-        rslt = Math.max(rslt, Math.abs(lft) + uscore + upx);
-        rslt = Math.max(rslt, Math.abs(upx) + uscore + lft);
+        //rslt = Math.max(rslt, lft + uscore + upx);
+        //rslt = Math.max(rslt, Math.abs(lft) + uscore + upx);
+        //rslt = Math.max(rslt, Math.abs(upx) + uscore + lft);
         rslt = Math.max(rslt, Math.abs(upx) + Math.abs(lft) + uscore);
         return rslt;
     }
