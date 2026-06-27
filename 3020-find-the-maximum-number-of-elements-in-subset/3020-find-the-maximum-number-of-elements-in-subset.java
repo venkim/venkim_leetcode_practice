@@ -1,12 +1,12 @@
 class Solution {
     public int maximumLength(int[] nums) {
         Map<Long,Integer> frqmap = new HashMap<>();
-        for(int x: nums){
-            frqmap.put( (long) x, 1 + frqmap.getOrDefault((long)x, 0));
+        for(int x : nums){
+            frqmap.put( (long) x, 1 + frqmap.getOrDefault((long)x, 0)  );
         }
-        // handle 1s separately   
+        // handle 1s (one s) separately
         int oneCnt = frqmap.getOrDefault(1L, 0);
-        int rslt = (oneCnt %  2 == 1)  ? oneCnt : oneCnt - 1;
+        int rslt = (oneCnt % 2 == 1) ? oneCnt : oneCnt - 1;
         frqmap.remove(1L);
 
         for(long num: frqmap.keySet()){
@@ -15,11 +15,10 @@ class Solution {
 
             while (frqmap.containsKey(x) && frqmap.get(x) > 1){
                 curlen += 2;
-                x *= x;
-                //System.out.println("curlen is " + curlen);
+                x = x * x;
             }
-
-            rslt = Math.max(rslt, curlen + (frqmap.containsKey(x) ? 1 : -1));
+            rslt = Math.max(rslt, 
+                curlen + (frqmap.containsKey(x) ? 1 : -1) );
         }
         return rslt;
     }
