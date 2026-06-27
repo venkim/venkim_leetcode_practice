@@ -1,24 +1,34 @@
 class Solution {
     public int maximumLength(int[] nums) {
+        Long max = Long.MIN_VALUE;
         Map<Long,Integer> frqmap = new HashMap<>();
-        for(int x : nums){
-            frqmap.put( (long) x, 1 + frqmap.getOrDefault((long)x, 0)  );
+        for(int x: nums){
+            frqmap.put(x*1L, 1 + frqmap.getOrDefault(x*1L, 0));
+            max = Math.max(max, x);
         }
-        // handle 1s (one s) separately
-        int oneCnt = frqmap.getOrDefault(1L, 0);
-        int rslt = (oneCnt % 2 == 1) ? oneCnt : oneCnt - 1;
+        int rslt = 1;
+        int oneCount = frqmap.getOrDefault(1L, 0);
+        if (oneCount % 2 == 1){
+            rslt = Math.max(rslt, oneCount);
+        } else {
+            rslt = Math.max(rslt, oneCount - 1);
+        }
         frqmap.remove(1L);
-
-        for(long num: frqmap.keySet()){
+        for(long key: frqmap.keySet()){
+            long curr = key;
             int curlen = 0;
-            long x = num;
-
-            while (frqmap.containsKey(x) && frqmap.get(x) > 1){
+            //System.out.println("key is " + key);
+            while (frqmap.containsKey(curr) && frqmap.get(curr) > 1){
+                curr = curr * curr;
                 curlen += 2;
-                x = x * x;
+                //System.out.println("curlen inside loop is " + curlen);
             }
-            rslt = Math.max(rslt, 
-                curlen + (frqmap.containsKey(x) ? 1 : -1) );
+            //System.out.println("curlen is " + curlen);
+            if (frqmap.containsKey(curr)){
+                rslt = Math.max(rslt, curlen + 1);
+            } else {
+                rslt = Math.max(rslt, curlen - 1);
+            }
         }
         return rslt;
     }
