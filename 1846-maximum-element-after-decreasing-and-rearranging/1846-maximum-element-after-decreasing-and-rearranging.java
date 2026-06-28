@@ -1,18 +1,16 @@
 class Solution {
     public int maximumElementAfterDecrementingAndRearranging(int[] arr) {
         Arrays.sort(arr);
-
-        int idx = 0, n = arr.length;
-        if (arr[idx] != 1){
-            arr[idx] = 1;
-        }
-        int rslt = 1;
-        idx = 1;
+        
+        int rslt = 1, n = arr.length;
+        arr[0] = 1;
+        int idx = 1;
+       
         while (idx < n){
             if (arr[idx] - rslt >= 1){
-                rslt++;
+                rslt += 1;
             }
-            idx++;
+            idx += 1;
         }
         return rslt;
     }
