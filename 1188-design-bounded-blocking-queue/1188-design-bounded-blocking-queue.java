@@ -1,58 +1,54 @@
 class BoundedBlockingQueue {
-    private final Lock lock;
-    private final Condition notFull, notEmpty;
-    int[] bqary;
-    int sz = 0;
-    int capacity = 0, head = 0, tail = 0;
+    int capacity;
+    private ReentrantLock relock;
+    private Condition NOT_FULL;
+    private Condition NOT_EMPTY;
+    Queue<Integer> q;
 
     public BoundedBlockingQueue(int capacity) {
-        this.lock = new ReentrantLock();
         this.capacity = capacity;
-        this.bqary = new int[capacity];
-        this.notEmpty = lock.newCondition();
-        this.notFull = lock.newCondition();
-        this.head = this.tail = 0;
+        relock = new ReentrantLock();
+        NOT_FULL = relock.newCondition();
+        NOT_EMPTY = relock.newCondition();
+        q = new LinkedList<>();
     }
     
     public void enqueue(int element) throws InterruptedException {
-        lock.lock();
+        relock.lock();
         try {
-            while (sz == capacity){
-                notFull.await();
+            while (q.size() == capacity){
+                NOT_FULL.await();
             }
-            bqary[tail] = element;
-            tail = (tail + 1) % capacity;
-            this.sz += 1;
-            notEmpty.signal();
+            q.offer(element);
+            NOT_EMPTY.signal();
         } finally {
-            lock.unlock();
+            relock.unlock();
         }
     }
     
     public int dequeue() throws InterruptedException {
-        lock.lock();
+        relock.lock();
         try {
-            while (sz == 0){
-                notEmpty.await();
+            while (q.size() == 0){
+                NOT_EMPTY.await();
             }
-            int rtn = bqary[head];
-            head = (head +1) % capacity;
-            sz -= 1;
-            notFull.signal();
+            int rtn = q.poll();
+            NOT_FULL.signal();
             return rtn;
-
         } finally {
-            lock.unlock();
+            relock.unlock();
         }
+        
     }
     
     public int size() {
-        lock.lock();
-        try {
-            return this.sz;
-        } finally{
-            lock.unlock();
+        relock.lock();
+        try  {
+            return q.size();
+        } finally {
+            relock.unlock();
         }
+
     }
 }
 
