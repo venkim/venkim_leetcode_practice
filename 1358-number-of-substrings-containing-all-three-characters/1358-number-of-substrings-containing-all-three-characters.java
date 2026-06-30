@@ -1,12 +1,25 @@
 class Solution {
     public int numberOfSubstrings(String s) {
-        int n = s.length(), rslt = 0;
-        int[] pos = new int[3];
-        Arrays.fill(pos, -1);
-        for(int i = 0; i < s.length(); i++){
-            char chq = s.charAt(i);
-            pos[chq -'a'] = i;
-            rslt +=  (1 + Math.min(pos[0], Math.min(pos[1], pos[2])) );
+        int n = s.length();
+
+        int rslt = 0, lft = 0, rgt = 0;
+        Map<Character,Integer> frqmap = new HashMap<>();
+        for(rgt = 0; rgt < n; rgt += 1){
+            char chq = s.charAt(rgt);
+            frqmap.put(chq, 1 + frqmap.getOrDefault(chq, 0));
+            while (frqmap.size() >= 3){
+                // System.out.println("frqmap is " + frqmap + " rgt = " + rgt + " frq sz " + frqmap.size());
+                rslt += (n - rgt);
+                if (lft < rgt){
+                    char rolloff = s.charAt(lft++);
+                    // System.out.println("lft is " + lft + " rolloff is " + rolloff);
+                    frqmap.put(rolloff, frqmap.get(rolloff) - 1);
+                    if (frqmap.get(rolloff).intValue() == 0){
+                        frqmap.remove(rolloff);
+                    }
+                    // System.out.println("lft is " + lft + " rgt is " + rgt + "rslt = " + rslt + " sz = " + frqmap.size());
+                }
+            }
         }
         return rslt;
     }
