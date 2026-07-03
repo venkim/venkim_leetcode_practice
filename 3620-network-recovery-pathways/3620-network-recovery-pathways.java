@@ -1,4 +1,11 @@
 class Solution {
+    // the definition of largest minimum-edge cost
+    // and that if you dont find a edge-cost feasible
+    // that means you have to try a lower cost 
+    //     there if there exists an edge less than what you are 
+    //     targeting for --tgt - then you have to return false
+    //     that piece is what gives the binary search-ability
+    //     also called monotonocity
     Map<Integer,List<int[]>> graph;
     public int findMaxPathScore(int[][] edges, boolean[] online, long k) {
         if (edges.length == 0 && online.length > 0) 
