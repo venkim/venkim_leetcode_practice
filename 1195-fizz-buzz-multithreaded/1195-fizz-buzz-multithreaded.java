@@ -1,42 +1,47 @@
 class FizzBuzz {
     private int n;
-    private int next = 1;
     private ReentrantLock lock;
-    private Condition fizzReady, buzzReady, fizzbuzzReady, otherReady;
-
+    private Condition fizzReady, buzzReady;
+    private Condition fizzbuzzReady, otherReady;
+    private int curr;
     public FizzBuzz(int n) {
         this.n = n;
-        lock = new ReentrantLock();
-        fizzReady = lock.newCondition();
-        buzzReady = lock.newCondition();
-        fizzbuzzReady = lock.newCondition();
-        otherReady = lock.newCondition();
+        this.curr = 1;
+        this.lock = new ReentrantLock();
+        this.fizzReady = lock.newCondition();
+        this.buzzReady = lock.newCondition();
+        this.fizzbuzzReady = lock.newCondition();
+        this.otherReady = lock.newCondition();
     }
 
+    // printFizz.run() outputs "fizz".
     public void fizz(Runnable printFizz) throws InterruptedException {
         lock.lock();
         try {
-            while (next <= n) {
-                while (next <= n && !(next % 3 == 0 && next % 5 != 0)) {
+            while (curr <= n){
+                while (curr <= n && !(curr % 3 == 0 && curr % 5 != 0)){
                     fizzReady.await();
                 }
-                if (next > n) break;
+                if (curr > n) break;
                 printFizz.run();
                 advance();
             }
         } finally {
             lock.unlock();
         }
+        
     }
 
+    // printBuzz.run() outputs "buzz".
     public void buzz(Runnable printBuzz) throws InterruptedException {
         lock.lock();
         try {
-            while (next <= n) {
-                while (next <= n && !(next % 5 == 0 && next % 3 != 0)) {
+            while (curr <= n){
+                while (curr <= n && !(curr % 5 == 0 && curr % 3 != 0)){
                     buzzReady.await();
                 }
-                if (next > n) break;
+                if (curr > n)
+                    break;
                 printBuzz.run();
                 advance();
             }
@@ -45,52 +50,58 @@ class FizzBuzz {
         }
     }
 
-    public void fizzbuzz(Runnable printFizzBuzz) throws InterruptedException {
+    // printFizzBuzz.run() outputs "fizzbuzz".
+    public void fizzbuzz(Runnable printFizzBuzz) throws InterruptedException {  
         lock.lock();
         try {
-            while (next <= n) {
-                while (next <= n && !(next % 3 == 0 && next % 5 == 0)) {
-                    fizzbuzzReady.await();
-                }
-                if (next > n) break;
-                printFizzBuzz.run();
-                advance();
+        while (curr <= n){
+            while (curr <= n && !(curr % 3 == 0 && curr % 5 == 0)){
+                fizzbuzzReady.await();
             }
+            if (curr > n) 
+                break;
+            printFizzBuzz.run();
+            advance();
+        }
         } finally {
             lock.unlock();
         }
     }
 
+    // printNumber.accept(x) outputs "x", where x is an integer.
     public void number(IntConsumer printNumber) throws InterruptedException {
         lock.lock();
         try {
-            while (next <= n) {
-                while (next <= n && (next % 3 == 0 || next % 5 == 0)) {
+            while (curr <= n){
+                while (curr <= n && !(curr % 3 != 0 && curr % 5 != 0)){
                     otherReady.await();
                 }
-                if (next > n) break;
-                printNumber.accept(next);
+                if (curr > n) break;
+                printNumber.accept(curr);
                 advance();
             }
         } finally {
             lock.unlock();
         }
     }
-
-    // must be called while holding lock
     private void advance() {
-        next++;
-        if (next > n) {
+        curr++;
+        if (curr > n){
             fizzReady.signalAll();
             buzzReady.signalAll();
             fizzbuzzReady.signalAll();
             otherReady.signalAll();
             return;
         }
-        if (next % 3 == 0 && next % 5 == 0) fizzbuzzReady.signal();
-        else if (next % 3 == 0) fizzReady.signal();
-        else if (next % 5 == 0) buzzReady.signal();
-        else otherReady.signal();
+        if (curr % 3 == 0 && curr % 5 == 0){
+            fizzbuzzReady.signal();
+        } else if (curr % 3 == 0){
+            fizzReady.signal();
+        } else if (curr % 5 == 0){
+            buzzReady.signal();
+        } else {
+            otherReady.signal();
+        }
     }
 }
 
