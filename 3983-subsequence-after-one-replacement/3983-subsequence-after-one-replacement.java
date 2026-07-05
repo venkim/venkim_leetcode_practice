@@ -2,31 +2,32 @@ class Solution {
     public boolean canMakeSubsequence(String s, String t) {
         int slen = s.length(), tlen = t.length();
 
-        // change tracks with one chat, normal with no cheat
-        int change = 0, normal = 0;
-        for(int tidx = 0; tidx < tlen; tidx += 1){
-            char chq = t.charAt(tidx);
+        // keep two pointers normal -- maintains full match index only if each char up until matches
+        int normal = 0;
+        // change stands for a pointer - with one mismatch
+        int change = 0;
 
-            int savchange = change, savnormal = normal;
+        for(int i = 0; i < tlen; i++){
+            char tchq = t.charAt(i);
 
-            // transition on change when match
-            // change will always be >= normal
-            if (savchange < slen && s.charAt(savchange) == chq)
-                change = savchange + 1;
-            
-            // either change or savnormal + 1 (again change >= normal + 1)
-            if (savnormal < slen)
-                change = Math.max(change, savnormal + 1);
+            int savnormal = normal, savchange = change;
+            // normal transition
+            if (savnormal < slen && s.charAt(savnormal) == tchq){
+                normal += 1;
+            }
 
-            if (savnormal < slen && chq == s.charAt(normal))
-                normal = savnormal + 1;
+            // change 
+            if (change < slen && s.charAt(savchange) == tchq){
+                change = Math.max(savchange + 1, change);
+            }
+            // irrespective of match - one more then normal for change
+            change = Math.max(change, savnormal + 1);
 
-            if (normal == slen || change == slen)
+            if (normal == slen || change == slen){
                 return true;
-
+            }
         }
         return false;
-        
     }
 }
 
