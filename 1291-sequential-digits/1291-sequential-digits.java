@@ -1,37 +1,35 @@
 class Solution {
-    int lo, hi;
-    int minlen, maxlen;
+    int low,high;
     public List<Integer> sequentialDigits(int low, int high) {
-        this.lo = low;
-        this.hi = high;
-        this.minlen = getLen(lo);
-        this.maxlen = getLen(hi);
+        this.low = low;
+        this.high = high;
+        int minlen = getLength(low);
+        int maxlen = getLength(high);
+
         List<Integer> rslt = new ArrayList<>();
-        for(int len = minlen;len <= maxlen; len++){
-            populateList(rslt, len);
+        for(int len = minlen; len <= maxlen; len += 1){
+            populateList(len, rslt);
         }
         return rslt;
     }
-    private void populateList(List<Integer> rslt, int len){
-        for(int i = 1; i <= 9 - len + 1; i++){
-            int sta = i;
+    private void populateList(int u, List<Integer> rslt){
+        for(int sta = 1; sta <= 10 - u; sta += 1){
             int val = sta;
-            for(int j = 1; j < len; j++){
-                int dig = (sta + j);
-                val = val * 10 + dig;
+            for(int j = 1; j < u && sta + j <= 9; j += 1){
+                val = val * 10 + (sta + j);
             }
-            if (val >= lo && val <= hi){
+            if (val >= low && val <= high){
                 rslt.add(val);
             }
         }
     }
-    private int getLen(int u){
-        int len = 0;
+    private int getLength(int u){
+        int rslt = 0;
         while (u > 0){
-            len += 1;
-            u = u/10;
+            rslt += 1;
+            u /= 10;
         }
-        return len;
+        return rslt;
     }
 }
 
