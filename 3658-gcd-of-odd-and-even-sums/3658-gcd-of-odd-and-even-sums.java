@@ -24,7 +24,7 @@ class Solution {
     private int gcd(int u, int v){
         if (u > v) return gcd(v, u);
         if (u == 0) return v;
-        return gcd(v-u, u);
+        return gcd(v % u, u);
     }
 }
 
