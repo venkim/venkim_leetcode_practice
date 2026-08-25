@@ -8,7 +8,7 @@ class Solution:
             if cand not in present:
                 return cand
             cand += k
-        
+        return cand
         
 
 # Synced seamlessly with LeetHub Pro
