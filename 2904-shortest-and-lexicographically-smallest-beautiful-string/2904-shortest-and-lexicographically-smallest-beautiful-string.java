@@ -9,6 +9,7 @@ class Solution {
         for(rgt = 0; rgt < s.length(); rgt += 1){
             char chq = s.charAt(rgt);
             if (chq == '1') cnt += 1;
+            // smallest length still cnt is at least k
             while (cnt > k || s.charAt(lft) == '0'){
                 cnt -= s.charAt(lft) - '0';
                 lft += 1;
