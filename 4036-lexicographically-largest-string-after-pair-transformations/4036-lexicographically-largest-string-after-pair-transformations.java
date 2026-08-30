@@ -5,24 +5,25 @@ class Solution {
 
         for(int i = 0; i < 26; i++){
             convert[i] = base;
-            base *= 2;
+            base = base*2;
         }
 
-        List<String> res = new ArrayList<>();
-        for(int n : nums){
+        int n = nums.length;
+        String[] rslt = new String[n];
+        for(int i = 0; i < n; i++){
             StringBuilder sb = new StringBuilder();
-            while (n > 0){
-                int i = 25;
-                while (convert[i] > n){
-                    i -= 1;
+            int curr = nums[i];
+            while (curr > 0){
+                int idx = 25;
+                while (convert[idx] > curr){
+                    idx -= 1;
                 }
-                sb.append( (char) ('a' + i));
-                n -= convert[i];
+                sb.append( (char)(idx + 'a') );
+                curr -= convert[idx];
             }
-            res.add(sb.toString());
+            rslt[i] = sb.toString();
         }
-
-        return res.toArray(String[]::new);
+        return rslt;
     }
 }
 
