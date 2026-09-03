@@ -1,24 +1,22 @@
 class Solution {
-    public boolean uniformArray(int[] nums) {
-        int oddCount = 0, evenCount = 0;
-        int minElement = nums[0];
-        for(int x: nums){
-            if (x % 2 == 0)
-                evenCount += 1;
-            else
-                oddCount += 1;
-            minElement = Math.min(minElement, x);
+    public boolean uniformArray(int[] nums1) {
+        int oddcount = 0, evencount = 0, n = nums1.length;
+        int minelem = Integer.MAX_VALUE;
+        for(int x: nums1){
+            if (x % 2 == 0){
+                evencount += 1;
+            } else {
+                oddcount += 1;
+            }
+            minelem = Math.min(minelem, x);
         }
-        boolean isOddPossible = false, isEvenPossible = false;
-        boolean isMinOdd = (minElement % 2 == 1);
+        boolean isevenpossible = (evencount == n);
+        boolean isoddpossible = false;
+        if (minelem % 2 == 1){
+            isoddpossible = true;
+        }
+        return isoddpossible || isevenpossible;
         
-        int n = nums.length;
-        // need to find a minimum element of each element
-        // so if minelement is even -- all elements have to be even
-        // and if minelement is odd -- all other elements has to be even
-        isOddPossible = isMinOdd;
-        isEvenPossible = (oddCount == 0);
-        return isOddPossible || isEvenPossible;
     }
 }
 
