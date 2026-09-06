@@ -58,9 +58,6 @@ class Solution {
                     if (nxt_mask == targetMask){
                         return steps + 1;
                     }
-                    if (nxt_cell == targetMask){
-                        return steps + 1;
-                    }
                     if (nxt_cell == RESTART){
                         nxt_e = energy;
                     }
