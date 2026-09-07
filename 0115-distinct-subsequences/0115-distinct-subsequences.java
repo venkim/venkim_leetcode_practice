@@ -1,35 +1,38 @@
 class Solution {
-    // subsequene means skip characters
-    String s, t;
+    String s,t;
     int slen, tlen;
     public int numDistinct(String s, String t) {
         this.s = s;
         this.t = t;
         this.slen = s.length();
         this.tlen = t.length();
-        Integer[][] dp = new Integer[slen][tlen];
 
-        return helper(0,s, 0,t, dp);
+        Integer[][] dp = new Integer[slen][tlen];
+        return helper(s, 0, t, 0, dp);
     }
-    private int helper(int sidx, String s, int tidx, String t, Integer[][] dp){
-        // if either ran out
+    private int helper(String s, int sidx, String t, int tidx, Integer[][] dp){
         if (sidx >= slen || tidx >= tlen){
-            if (tidx >= tlen) return 1;
+            if (tidx >= tlen){
+                return 1;
+            }
             return 0;
         }
-        // not enough string in s - to match for t
         if (slen - sidx < tlen - tidx){
             return 0;
         }
-        if (dp[sidx][tidx] != null)
+        if (dp[sidx][tidx] != null){
             return dp[sidx][tidx];
+        }
         int rslt = 0;
-        // skip current s position
-        rslt = helper(sidx + 1, s, tidx, t, dp);
+        rslt = helper(s, sidx + 1, t, tidx, dp);
         if (s.charAt(sidx) == t.charAt(tidx)){
-            rslt += helper(sidx + 1, s, tidx + 1, t , dp);
+            rslt += helper(s, sidx + 1, t, tidx + 1, dp);
         }
         dp[sidx][tidx] = rslt;
-        return rslt;
+        return dp[sidx][tidx];
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
