@@ -1,5 +1,19 @@
 class Solution {
     private static int MOD = (int)(1e9+7);
+    // very trick solution
+    // for each unique character when you append it to an existing set
+    // you get twice the number -- i.e., existing + all those strings
+    // or sets appended with this character. 
+    // so you get dp[i+1] = 2 * dp[i]
+    // assuming that you start with dp[0] = 1 for non existing or empty string
+    // and dp[1] = 2 * dp[0] i.e., dp[1] = 2;
+    // also last [ x ] = i where x is the representation i.e., x = chq - 'a'
+    // Now if that position ith character isa duplicate 
+    // then recurrence becomes dp[i+1] = 2*dp[i] - dp[ last[x] ] 
+    //    where that last[x] -- stands for the last position where the same
+    //    character was found. 
+    //   prove this with simple cases "" is dp[0] and {"", "a"} as dp[i]
+    //     and when you encounter the next "a"  you cannot count "a" twice
     public int distinctSubseqII(String s) {
         int n = s.length();
         int[] dp = new int[n+1];
