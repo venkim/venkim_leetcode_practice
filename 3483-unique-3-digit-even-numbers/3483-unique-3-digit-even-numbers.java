@@ -5,9 +5,11 @@ class Solution {
 
         for(int dig: digits)
             frq[dig] += 1;
-        
+        // i for first digit - cannot be ZERO
         for(int i = 1; i < 10; i++){
+            // j for second digit -- can be zero.
             for(int j = 0; j < 10; j++){
+                // k for the last digit - has to be even
                 for(int k = 0; k < 9; k += 2){
                     frq[i] -= 1;
                     frq[j] -= 1;
