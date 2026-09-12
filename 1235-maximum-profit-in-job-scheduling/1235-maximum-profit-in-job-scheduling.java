@@ -1,41 +1,38 @@
 class Solution {
-    int n;
+    int n ;
     public int jobScheduling(int[] startTime, int[] endTime, int[] profit) {
-        this.n = profit.length;
+        this.n = startTime.length;
         int[][] jobpft = new int[n][3];
         for(int i = 0; i < n; i++){
             jobpft[i][0] = startTime[i];
             jobpft[i][1] = endTime[i];
             jobpft[i][2] = profit[i];
         }
-        // sort by start time
-        Arrays.sort(jobpft, new Comparator<int[]>(){
-            public int compare(int[] u, int[] v){
-                return u[0] - v[0];
-            }
-        });
 
+        // sort by start time
+        Arrays.sort(jobpft, (u, v)-> Integer.compare(u[0], v[0]));
         Arrays.sort(startTime);
+
+        // dp[i] stands for taking the ith job + whatever possible later on.
+        //                  or not taking the ith job - but doing something else 
         Integer[] dp = new Integer[n];
-        return maxpfter(0, jobpft, startTime, dp);
+        return helper(0, jobpft,startTime, dp);
     }
-    private int maxpfter(int idx, int[][] jobpft, int[] startTime, Integer[] dp){
-        if (idx >= this.n) return 0;
-        if (dp[idx] != null) return dp[idx];
-        // notake
-        int notake = maxpfter(idx + 1, jobpft, startTime, dp);
-        // take
-        // first find index that is right after or at the end time of this job
-        int nxtidx = getNextIdx(startTime, jobpft[idx][1]);
-        int take = jobpft[idx][2] + maxpfter(nxtidx, jobpft, startTime, dp);
-        dp[idx] = Math.max(notake, take);
-        return dp[idx];
+    private int helper(int staidx, int[][] jobpft, int[] statime, Integer[] dp){
+        if (staidx >= n) return 0;
+        if (dp[staidx] != null) return dp[staidx];
+        int notake = helper(staidx + 1, jobpft, statime, dp);
+        // i.e., find the next best index you can take after completion of this job i.e., jobpft[staidx][1]
+        int nxtidx = findNext(statime, jobpft[staidx][1]);
+        int take = jobpft[staidx][2] + helper(nxtidx, jobpft, statime, dp);
+        dp[staidx] = Math.max(take, notake);
+        return dp[staidx];
     }
-    private int getNextIdx(int[] a, int tgt){
-        int lft = 0, rgt = n-1, rslt = n;
+    private int findNext(int[] statime, int endtime){
+        int lft = 0, rgt = n-1, rslt = rgt + 1;
         while (lft <= rgt){
             int mid = lft + (rgt - lft)/2;
-            if (a[mid] < tgt){
+            if (statime[mid] < endtime){
                 lft = mid + 1;
             } else {
                 rslt = mid;
