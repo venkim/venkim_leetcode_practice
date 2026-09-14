@@ -1,13 +1,18 @@
 class Solution {
+    // consecutive sum of k numbers is
+    // k * (k+1)/2  
+    // so if k*(k+1) /2 == n
+    // the k^2 + k = 2*n
+    // max value of k is Math.sqrt ( 2*n)
     public int consecutiveNumbersSum(int n) {
-        int count = 0;
-        int upper_limit = (int)(Math.sqrt(2*n));
-        for(int k = 1; k <= upper_limit; ++k){
-            n -= k;
-            if (n % k == 0)
-                count += 1;
-        }   
-        return count;
+        int rslt = 0, upper_limit = (int)(Math.sqrt(2*n));
+        for(int i = 1; i <= upper_limit; i++){
+            n -= i;
+            if (n % i == 0){
+                rslt += 1;
+            }
+        }
+        return rslt;
     }
 }
 
