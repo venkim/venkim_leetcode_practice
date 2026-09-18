@@ -8,10 +8,7 @@ class Solution {
 
         int maxArea = 0;
         for(int i = 0; i < n; i++){
-            if (stk.peek() == -1 || heights[stk.peek()] < heights[i]){
-                // incoming hgt is greater - so keep piling
-                stk.push(i);
-            } else {
+           
                 while (stk.peek() != -1 && heights[stk.peek()] >= heights[i]){
                     // hit a right boundary for previous height
                     int curhgt = heights[stk.pop()];
@@ -21,7 +18,7 @@ class Solution {
                     maxArea = Math.max(maxArea, curwid * curhgt);
                 }
                 stk.push(i);
-            }
+            
         }
         // if heights are in increasing order - you will have a stack.
         while (stk.peek() != -1){
@@ -34,3 +31,7 @@ class Solution {
         return maxArea;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
