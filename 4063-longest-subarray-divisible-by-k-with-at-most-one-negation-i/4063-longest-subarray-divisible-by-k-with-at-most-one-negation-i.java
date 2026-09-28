@@ -2,12 +2,12 @@ class Solution {
     public int longestSubarray(int[] A, int k) {
         int res = 0, n = A.length;
         for (int i = 0; i < n; i++) {
-            int s = 0;
+            int sum = 0;
             Set<Integer> seen = new HashSet<>();
             for (int j = i; j < n; j++) {
-                s = ((s + A[j]) % k + k) % k;
-                seen.add(((A[j] * 2) % k + k) % k);
-                if (s == 0 || seen.contains(s)) {
+                sum = ((sum + A[j]) % k + k) % k;
+                seen.add(((A[j] * 2) % k + k) % k) ;
+                if (sum == 0 || seen.contains(sum)) {
                     res = Math.max(res, j - i + 1);
                 }
             }
