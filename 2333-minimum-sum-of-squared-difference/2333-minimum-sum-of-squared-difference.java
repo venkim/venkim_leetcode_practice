@@ -21,11 +21,12 @@ class Solution {
         if (totdiff <= ksum) return 0;
 
         // start from maxdiff and try to reduce the sums
-        for(int d  = maxdiff; d > 0 && ksum > 0; d--){
+        for(int d  = maxdiff; d > 0 ; d--){
             if (frqdiff[d] >= ksum){
                 frqdiff[d] -= ksum;
                 frqdiff[d-1] += ksum;
                 ksum = 0;
+                break;
             } else {
                 ksum -= frqdiff[d];
                 frqdiff[d-1] += frqdiff[d];
