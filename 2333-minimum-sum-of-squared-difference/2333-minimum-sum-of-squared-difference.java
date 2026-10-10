@@ -1,41 +1,47 @@
 class Solution {
     public long minSumSquareDiff(int[] nums1, int[] nums2, int k1, int k2) {
         long minsumsq = 0;
-        int[] diffs = new int[100_001];
-        long totalDiff = 0;
-        long ksum = k1 + k2;
-        int currdiff, n = nums1.length;
+        // maintain of frequency of all the diffs 
+        long[] frqdiff = new long[100_001];
+        int n = nums1.length;
+        long  totaldiff = 0;
         int maxdiff = 0;
         for(int i = 0; i < n; i++){
-            currdiff = Math.abs(nums1[i] - nums2[i]);
-            if (currdiff > 0){
-                totalDiff += currdiff;
-                diffs[currdiff] += 1;
-                maxdiff = Math.max(maxdiff, currdiff);
+            int curdiff = Math.abs(nums1[i] - nums2[i]);
+            if (curdiff > 0){
+                frqdiff[ curdiff ] += 1;
+                maxdiff = Math.max(maxdiff, curdiff);
+                totaldiff += curdiff;
             }
         }
 
-        // if totaldiff < ksum (k1 + k2) - we can make all zero 
-        if (totalDiff <= ksum)
+        // now that we have frquency of all differences 
+        // and we know max ammt of diff is 100001
+        // sanity check to make sure all diffs can be zeroed out
+        int ksum = k1 + k2;
+        if (totaldiff <= ksum)
             return 0;
 
+        // take each diff 
+        // and if frqdiff of that i is greater than ksum 
         for(int i = maxdiff; i > 0 && ksum > 0; i--){
-            if (diffs[i] >= ksum){
-                diffs[i] -= ksum;
-                diffs[i-1] += ksum;
-                ksum =0;
+            System.out.println("i diff is " + i + " frq of that is " + frqdiff[i]);
+            if (frqdiff[i] >= ksum){
+                frqdiff[i] -= ksum;
+                frqdiff[i-1] += ksum;
+                ksum = 0;
             } else {
-                diffs[i-1] += diffs[i];
-                ksum -= diffs[i];
-                diffs[i] = 0;
+                frqdiff[i-1] += frqdiff[i];
+                ksum -= frqdiff[i];
+                frqdiff[i] = 0;
             }
         }
 
-        for(int i = 0; i <= maxdiff; i++){
-            if (diffs[i] > 0){
-                minsumsq += (long)(Math.pow( (long) i, 2)) * diffs[i];
+        for(int i = 0;i <= maxdiff; i++){
+            if (frqdiff[i] > 0){
+                minsumsq += (long)(i*1l * i) * 1l*frqdiff[i];
             }
-        }        
+        }
         return minsumsq;
     }
 }
