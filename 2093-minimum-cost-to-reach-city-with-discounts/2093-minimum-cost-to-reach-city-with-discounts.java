@@ -1,18 +1,23 @@
 class Solution {
+    // construct a graph
+    //    discounts - are there -but limited number
+    //  single source - djikstra sum  -- 0 to n-1 
     public int minimumCost(int n, int[][] highways, int discounts) {
-       Map<Integer, List<int[]>> graph = new HashMap<>();
-        for(int i = 0; i < n; i++){
-            graph.put(i, new ArrayList<int[]>());
-        }    
-        for(int[] highway: highways){
-            int u = highway[0];
-            int v = highway[1];
-            int toll = highway[2];
-            graph.get(u).add( new int[]{v, toll} );
-            graph.get(v).add( new int[]{u, toll} );
+        Map<Integer, List<int[]>> graph = new HashMap<>();
+        for(int[] hi: highways){
+            int frm = hi[0];
+            int tox = hi[1];
+            int cost = hi[2];
+            graph.putIfAbsent(frm, new ArrayList<>());
+            graph.get(frm).add(new int[]{tox, cost});
+            graph.putIfAbsent(tox, new ArrayList<>());
+            graph.get(tox).add(new int[]{frm, cost});
         }
-
-        // Min-heap pq - to store [cost, city, discountsused]
+        
+        // now that we have a graph, how to do priority queue to
+        // account for cost going from 0 to n-1
+        // djikstra expolores the lowest ones first by using a Pq
+        // decide what to store [cost, src,  tokensused]
         PriorityQueue<int[]> pq = new PriorityQueue<>(
             new Comparator<int[]>(){
                 public int compare(int[] u, int[] v){
@@ -20,52 +25,44 @@ class Solution {
                 }
             }
         );
-        // start with cost 0 from city 0 with useddisc = 0 
-        pq.offer(new int[]{0,0,0});
-        
+        // need to have some sort of node and discount used
         int[][] dist = new int[n][1 + discounts];
-        // dijisktra dist - cost to reach node u with discused 
-        for(int[] row: dist){
-            Arrays.fill(row, Integer.MAX_VALUE);
-        }
-        // only for reaching city 0, with disc 0 is cost ZERO.
-        dist[0][0] = 0;
+        boolean[][] vis = new boolean[n][1 + discounts];
 
-        // early term - once city is explored
-        boolean[][] visited = new boolean[n][1+discounts];
+        for(int i = 0; i < n; i++){
+            Arrays.fill(dist[i], Integer.MAX_VALUE);
+        }
+        dist[0][0] = 0; // signifiying that node 0 and disc 0 is ZERO
+        // cost = 0, src = 0, discused = 0
+        pq.offer(new int[]{0, 0, 0 });
         while (!pq.isEmpty()){
             int[] curr = pq.poll();
             int curcost = curr[0];
-            int curcity = curr[1];
-            int curduse = curr[2];
-
-            if (visited[curcity][curduse]){
-                continue; // already explored
-            }
-            visited[curcity][curduse] = true;
-
-            for(int[] neigh: graph.get(curcity)){
-                int neighcity = neigh[0];
+            int curnode = curr[1];
+            int crdused = curr[2];
+            if (vis[curnode][crdused])
+                continue;
+            vis[curnode][crdused] = true;
+            if (!graph.containsKey(curnode)) continue;
+            for(int[] neigh: graph.get(curnode)){
+                int neighnode = neigh[0];
                 int neightoll = neigh[1];
 
-                // dont use disc
-                if (curcost + neightoll < dist[neighcity][curduse]){
-                    dist[neighcity][curduse] = dist[curcity][curduse] + neightoll;
-                    pq.offer(new int[]{dist[neighcity][curduse], neighcity, curduse });
+                if (curcost + neightoll < dist[neighnode][crdused]){
+                    dist[neighnode][crdused] = curcost + neightoll;
+                    pq.offer(new int[]{curcost + neightoll, neighnode, crdused});
                 }
 
-                // use disct only if available
-                if (curduse < discounts){
+                // if discount remains - we can try to use
+                if (crdused < discounts){
                     int costwithdisc = curcost + neightoll/2;
-                    if (costwithdisc < dist[neighcity][1 + curduse]){
-                        dist[neighcity][1+curduse] = costwithdisc;
-                        pq.offer(new int[]{costwithdisc, neighcity, curduse + 1});
-                    } 
+                    if (costwithdisc < dist[neighnode][1 + crdused]){
+                        dist[neighnode][1+crdused] = costwithdisc;
+                        pq.offer(new int[]{costwithdisc, neighnode, 1 + crdused});
+                    }
                 }
             }
         }
-        
-        // find min cost to reach city n-1 with any num of disc
         int mincost = Integer.MAX_VALUE;
         for(int d = 0; d <= discounts; d++){
             mincost = Math.min(mincost, dist[n-1][d]);
