@@ -9,6 +9,7 @@ class Solution {
         long sumsq = 0;
         while (k > 0){
             int x = construct(frq);
+            if (x == 0) break;
             sumsq += 1l*x*x;
             sumsq %= MOD;
             k -= 1;
