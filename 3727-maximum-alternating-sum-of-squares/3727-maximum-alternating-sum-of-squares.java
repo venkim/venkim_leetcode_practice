@@ -1,4 +1,10 @@
 class Solution {
+    /*
+    ** Idea is to sort the array
+    ** in such a way - that squares of the integer are sorted in ascending order
+    ** then sum the first half for min, second half for max
+    ** and return the scdhalf square sum - fst half square sum
+    */
     public long maxAlternatingSum(int[] nums) {
         Integer[] a = Arrays.stream(nums).boxed().toArray(Integer[]::new);
         Arrays.sort(a, new Comparator<Integer>(){
@@ -20,8 +26,6 @@ class Solution {
             scdhalfsum += 1l*a[i]*a[i];
         }
         return scdhalfsum - fsthalfsum;
-
-        
     }
 }
 
