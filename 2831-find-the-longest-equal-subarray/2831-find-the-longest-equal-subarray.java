@@ -1,4 +1,13 @@
 class Solution {
+    // sub-array is called equal - if all equal
+    // empty one is equal longestEqualSubarray
+    // allowed to delete atmost k elements from num
+    //  - it could become a subseq then
+    // keep track of frequencies and a window range
+    // rgt - lft + 1 out of which maxfrq + <rest of elements> 
+    // that <rest of elements> should be less than keep
+    // if it becomes > k - then shorten the window 
+    //    keep track of maxlen 
     public int longestEqualSubarray(List<Integer> nums, int k) {
         Map<Integer,Integer> frqmap = new HashMap<>();
         int n = nums.size(), lft = 0, rgt = 0, maxfrq = 0;
