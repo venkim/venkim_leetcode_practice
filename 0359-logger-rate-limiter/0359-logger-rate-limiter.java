@@ -1,28 +1,30 @@
 class Logger {
-    Map<String, Deque<Integer>> logmap;
+    Map<String,Integer> nlogmap;
+    Map<String,Integer> ologmap;
+    int oldtimestamp;
     public Logger() {
-        logmap = new HashMap<>();
+        nlogmap = new HashMap<>();
+        ologmap = new HashMap<>();
+        this.oldtimestamp = - 1000;
     }
     
     public boolean shouldPrintMessage(int timestamp, String message) {
-        if (!logmap.containsKey(message)){
-            logmap.put(message, new ArrayDeque<Integer>());
-            logmap.get(message).offerLast(timestamp);
-            return true;
+        if (oldtimestamp + 10 <= timestamp){
+            ologmap = nlogmap;
+            nlogmap = new HashMap<>();
+            oldtimestamp = timestamp;
         }
-
-        Deque<Integer> dq = logmap.get(message);
-        while (!dq.isEmpty() && dq.peekFirst() <= timestamp - 10){
-            dq.pollFirst();
-        }
-
-        if (!dq.isEmpty()){
+        if (nlogmap.containsKey(message)){
             return false;
         }
-
-        logmap.get(message).offerLast(timestamp);
+        if (ologmap.containsKey(message)){
+            if (timestamp - ologmap.get(message) < 10){
+                return false;
+            }
+        }
+        nlogmap.put(message, timestamp);
+        // oldtimestamp = timestamp;
         return true;
-
     }
 }
 
