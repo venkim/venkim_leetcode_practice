@@ -1,49 +1,28 @@
 class Logger {
-    Map<String,Integer> nlogmap;
-    Map<String,Integer> ologmap;
-    int oldtimestamp;
+    Map<String, Deque<Integer>> logmap;
     public Logger() {
-        nlogmap = new HashMap<>();
-        ologmap = new HashMap<>();
-        this.oldtimestamp = -1000;
+        logmap = new HashMap<>();
     }
     
     public boolean shouldPrintMessage(int timestamp, String message) {
-        if (oldtimestamp + 10 < timestamp){
-            // rotation if needed.
-            ologmap = nlogmap;
-            nlogmap = new HashMap<>();
-        }
-        // both new and old does not contain
-        if (!nlogmap.containsKey(message) &&
-            !ologmap.containsKey(message)){
-            oldtimestamp = timestamp;
-            nlogmap.put(message, timestamp);
+        if (!logmap.containsKey(message)){
+            logmap.put(message, new ArrayDeque<Integer>());
+            logmap.get(message).offerLast(timestamp);
             return true;
         }
-        // one of them has it - if old contains
-        if (!nlogmap.containsKey(message)){
-            int prev = ologmap.get(message);
-            if (prev + 10 <= timestamp){
-                nlogmap.put(message,timestamp);
-                oldtimestamp = timestamp;
-                return true;
-            } else {
-                return false;
-            }
+
+        Deque<Integer> dq = logmap.get(message);
+        while (!dq.isEmpty() && dq.peekFirst() <= timestamp - 10){
+            dq.pollFirst();
         }
-        // if new has it
-        if (nlogmap.containsKey(message)){
-            int prev = nlogmap.get(message);
-            if (prev + 10 <= timestamp){
-                nlogmap.put(message, timestamp);
-                oldtimestamp = timestamp;
-                return true;
-            } else {
-                return false;
-            }
+
+        if (!dq.isEmpty()){
+            return false;
         }
-        return false;
+
+        logmap.get(message).offerLast(timestamp);
+        return true;
+
     }
 }
 
@@ -55,4 +34,4 @@ class Logger {
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
-// Get it here: https://chromewebstore.google.com/detail/leethub-v4/bcilpkkbokcopmabingnndookdogmbna
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
