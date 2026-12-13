@@ -1,4 +1,4 @@
-<h2><a href="https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap">4491. Count Pairs With Equal Digit Sum and Index Gap</a></h2><h3>Medium</h3><hr><p>You are given an integer array <code>nums</code> of length <code>n</code> and an integer <code>d</code>.</p>
+<h2><a href="https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap">4140. Count Pairs With Equal Digit Sum and Index Gap</a></h2><h3>Medium</h3><hr><p>You are given an integer array <code>nums</code> of length <code>n</code> and an integer <code>d</code>.</p>
 
 <p>A pair of indices <code>(i, j)</code> is <strong>valid</strong> if:</p>
 
