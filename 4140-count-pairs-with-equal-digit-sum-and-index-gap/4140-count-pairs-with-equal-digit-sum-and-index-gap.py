@@ -2,9 +2,6 @@ class Solution:
     def countPairs(self, nums: list[int], d: int) -> int:
         # with constraints - the quadratic soln would not work
         n = len(nums)
-        digsum = []
-        for x in nums:
-            digsum.append( self.getdigsum(x) )
 
         rslt = 0
         # keep the map of sum so far
@@ -12,11 +9,11 @@ class Solution:
         for idx in range(d, n , 1):
             # idx -d becamse eligible to be considered for the summap
             # that would start from 0 (since the idx starts from d)
-            summap[ digsum[idx -d]] += 1
+            summap[ self.getdigsum( nums[idx-d] )  ] += 1
             # now the digsum[idx] would be a number
             # and however many times that appeared before 
             # would be matched with this index idx
-            rslt += summap[ digsum[idx]]
+            rslt += summap[ self.getdigsum(nums[idx]) ]
         return rslt
 
     def getdigsum(self, x: int):
