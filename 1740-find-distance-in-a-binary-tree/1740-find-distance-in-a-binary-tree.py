@@ -7,31 +7,31 @@
 class Solution:
     def findDistance(self, root: TreeNode | None, p: int, q: int) -> int:
         lca = self.findlca(root, p, q)
-        return self.finddist(lca, p) + self.finddist(lca, q)
-
-    def finddist(self, curr: TreeNode, target: int, currdep=0) -> int:
-        if not curr:
-            return -1
-        if curr.val == target:
-            return currdep
-        lftdist = self.finddist(curr.left,  target, currdep + 1)
-        rgtdist = self.finddist(curr.right, target, currdep + 1)
-        return max(lftdist, rgtdist)
-
-    def findlca(self, curr: TreeNode| None, p: int, q: int)->TreeNode:
-        if (not curr):
-            return None
+        pdist = self.getdepth(lca, p)
+        qdist = self.getdepth(lca, q)
+        return pdist + qdist
+    def findlca(self, curr:TreeNode, p:int, q:int) -> TreeNode:
+        if curr is None:
+            return curr
         if curr.val == p or curr.val == q:
             return curr
-        lft = self.findlca(curr.left, p, q)
+        lft = self.findlca(curr.left,  p, q)
         rgt = self.findlca(curr.right, p, q)
-        
         if lft and rgt:
             return curr
         elif lft:
             return lft
         else:
             return rgt
+    def getdepth(self, curr:TreeNode, target:int, curdep = 0)-> int:
+        if curr is None:
+            return -1
+        if curr.val == target:
+            return curdep
+        lftdep = self.getdepth(curr.left,  target, 1 + curdep)
+        rgtdep = self.getdepth(curr.right, target, 1 + curdep)
+        return max(lftdep, rgtdep)
+        
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
