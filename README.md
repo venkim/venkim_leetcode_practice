@@ -14,6 +14,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
+| [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
 ## Dynamic Programming
 |  |
 | ------- |
@@ -61,4 +62,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+## Enumeration
+|  |
+| ------- |
+| [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
 <!---LeetCode Topics End-->
