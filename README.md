@@ -33,22 +33,26 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+| [0742-closest-leaf-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/0742-closest-leaf-in-a-binary-tree) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 ## Depth-First Search
 |  |
 | ------- |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+| [0742-closest-leaf-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/0742-closest-leaf-in-a-binary-tree) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 ## Breadth-First Search
 |  |
 | ------- |
+| [0742-closest-leaf-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/0742-closest-leaf-in-a-binary-tree) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 ## Binary Tree
 |  |
 | ------- |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+| [0742-closest-leaf-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/0742-closest-leaf-in-a-binary-tree) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 ## Binary Lifting
 |  |
