@@ -29,7 +29,7 @@ class Solution:
                 maxlen = max(maxlen, lftendlen[i-1] + 1)
             if i+1 < n:
                 maxlen = max(maxlen, rgtstalen[i+1] + 1)
-            if i > 0 and i < n-1:
+            if i >= 2 and i <= n-2:
                 gap = a[i+1] - a[i-1]
            
                 if gap % 2 == 0:
