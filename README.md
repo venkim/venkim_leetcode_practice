@@ -6,6 +6,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## String
 |  |
 | ------- |
+| [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
@@ -39,6 +40,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Hash Table
 |  |
 | ------- |
+| [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
@@ -141,4 +143,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
+## Math
+|  |
+| ------- |
+| [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
 <!---LeetCode Topics End-->
