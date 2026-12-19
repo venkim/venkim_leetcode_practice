@@ -7,6 +7,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
+| [0020-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0020-valid-parentheses) |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
@@ -80,6 +81,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Stack
 |  |
 | ------- |
+| [0020-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0020-valid-parentheses) |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
@@ -121,6 +123,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Bracket Sequences
 |  |
 | ------- |
+| [0020-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0020-valid-parentheses) |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 ## Two Pointers
 |  |
