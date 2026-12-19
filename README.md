@@ -11,6 +11,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
 | [1844-replace-all-digits-with-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/1844-replace-all-digits-with-characters) |
+| [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 ## Array
 |  |
 | ------- |
@@ -18,6 +19,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0051-n-queens](https://github.com/venkim/venkim_leetcode_practice/tree/master/0051-n-queens) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
@@ -122,6 +124,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
+| [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 ## Monotonic Stack
 |  |
 | ------- |
