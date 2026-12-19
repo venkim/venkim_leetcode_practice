@@ -8,6 +8,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
+| [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
 | [1844-replace-all-digits-with-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/1844-replace-all-digits-with-characters) |
 ## Array
@@ -37,6 +38,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
+| [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 ## Tree
 |  |
@@ -132,4 +134,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0051-n-queens](https://github.com/venkim/venkim_leetcode_practice/tree/master/0051-n-queens) |
+## Sliding Window
+|  |
+| ------- |
+| [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 <!---LeetCode Topics End-->
