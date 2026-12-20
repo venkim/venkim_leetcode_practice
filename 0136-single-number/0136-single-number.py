@@ -1,9 +1,12 @@
 class Solution:
     def singleNumber(self, nums: List[int]) -> int:
-        mask = 0
+        nodups = []
         for x in nums:
-            mask = mask ^ x
-        return mask
+            if x in nodups:
+                nodups.remove(x)
+            else:
+                nodups.append(x)
+        return nodups.pop()
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
