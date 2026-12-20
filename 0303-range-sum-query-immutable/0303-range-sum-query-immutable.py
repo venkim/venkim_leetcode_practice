@@ -1,16 +1,13 @@
 class NumArray:
-    
+
     def __init__(self, nums: list[int]):
         self.n = len(nums)
         self.cumsum = [0]*self.n
-        #print("num elements is " , self.n)
 
         self.cumsum[0] = nums[0]
         for i in range(1, self.n):
-            #print("doing something with i = " , i)
             self.cumsum[i] = self.cumsum[i-1] + nums[i]
-        #print ("printing cumsum" , self.cumsum)
-
+            
     def sumRange(self, lft: int, rgt: int) -> int:
         if lft == 0:
             return self.cumsum[rgt]
