@@ -24,6 +24,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0136-single-number](https://github.com/venkim/venkim_leetcode_practice/tree/master/0136-single-number) |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
@@ -49,6 +50,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
+| [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 ## Tree
 |  |
@@ -106,6 +108,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 ## Heap (Priority Queue)
 |  |
 | ------- |
