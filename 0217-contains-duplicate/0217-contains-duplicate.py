@@ -5,7 +5,7 @@ class Solution:
         setlen = len(numset)
         if n == setlen:
             return False
-        return True  
+        return True
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
