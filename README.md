@@ -17,6 +17,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Array
 |  |
 | ------- |
+| [0035-search-insert-position](https://github.com/venkim/venkim_leetcode_practice/tree/master/0035-search-insert-position) |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0051-n-queens](https://github.com/venkim/venkim_leetcode_practice/tree/master/0051-n-queens) |
@@ -150,4 +151,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
+## Binary Search
+|  |
+| ------- |
+| [0035-search-insert-position](https://github.com/venkim/venkim_leetcode_practice/tree/master/0035-search-insert-position) |
 <!---LeetCode Topics End-->
