@@ -22,6 +22,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0051-n-queens](https://github.com/venkim/venkim_leetcode_practice/tree/master/0051-n-queens) |
 | [0136-single-number](https://github.com/venkim/venkim_leetcode_practice/tree/master/0136-single-number) |
+| [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
@@ -47,6 +48,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
+| [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 ## Tree
 |  |
@@ -96,11 +98,13 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0023-merge-k-sorted-lists](https://github.com/venkim/venkim_leetcode_practice/tree/master/0023-merge-k-sorted-lists) |
+| [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 ## Sorting
 |  |
 | ------- |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
+| [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 ## Heap (Priority Queue)
 |  |
@@ -166,4 +170,12 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0136-single-number](https://github.com/venkim/venkim_leetcode_practice/tree/master/0136-single-number) |
+## Counting
+|  |
+| ------- |
+| [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
+## Boyer–Moore Majority Vote Algorithm
+|  |
+| ------- |
+| [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 <!---LeetCode Topics End-->
