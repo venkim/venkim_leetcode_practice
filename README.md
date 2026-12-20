@@ -32,6 +32,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
+| [0070-climbing-stairs](https://github.com/venkim/venkim_leetcode_practice/tree/master/0070-climbing-stairs) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 ## Matrix
@@ -151,8 +152,13 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0013-roman-to-integer](https://github.com/venkim/venkim_leetcode_practice/tree/master/0013-roman-to-integer) |
+| [0070-climbing-stairs](https://github.com/venkim/venkim_leetcode_practice/tree/master/0070-climbing-stairs) |
 ## Binary Search
 |  |
 | ------- |
 | [0035-search-insert-position](https://github.com/venkim/venkim_leetcode_practice/tree/master/0035-search-insert-position) |
+## Memoization
+|  |
+| ------- |
+| [0070-climbing-stairs](https://github.com/venkim/venkim_leetcode_practice/tree/master/0070-climbing-stairs) |
 <!---LeetCode Topics End-->
