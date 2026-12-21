@@ -33,6 +33,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
+| [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 | [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
 ## Dynamic Programming
@@ -102,6 +103,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
 | [0234-palindrome-linked-list](https://github.com/venkim/venkim_leetcode_practice/tree/master/0234-palindrome-linked-list) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+| [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 ## Enumeration
 |  |
 | ------- |
@@ -156,6 +158,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
+| [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 ## Backtracking
 |  |
 | ------- |
