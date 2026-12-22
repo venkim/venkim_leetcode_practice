@@ -6,14 +6,12 @@
 #         self.right = right
 class Solution:
     def splitBST(self, root: TreeNode | None, target: int) -> list[TreeNode | None]:
-        if not root:
+        if root is None:
             return [None, None]
-
-        if root.val > target:
+        if target < root.val:
             lft = self.splitBST(root.left, target)
             root.left = lft[1]
             return [lft[0], root]
-        #otherwise, recursively split right subtree
         else:
             rgt = self.splitBST(root.right, target)
             root.right = rgt[0]
