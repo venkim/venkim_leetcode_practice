@@ -188,6 +188,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0070-climbing-stairs](https://github.com/venkim/venkim_leetcode_practice/tree/master/0070-climbing-stairs) |
 | [0231-power-of-two](https://github.com/venkim/venkim_leetcode_practice/tree/master/0231-power-of-two) |
 | [0258-add-digits](https://github.com/venkim/venkim_leetcode_practice/tree/master/0258-add-digits) |
+| [0319-bulb-switcher](https://github.com/venkim/venkim_leetcode_practice/tree/master/0319-bulb-switcher) |
 ## Binary Search
 |  |
 | ------- |
@@ -245,4 +246,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0359-logger-rate-limiter](https://github.com/venkim/venkim_leetcode_practice/tree/master/0359-logger-rate-limiter) |
+## Brainteaser
+|  |
+| ------- |
+| [0319-bulb-switcher](https://github.com/venkim/venkim_leetcode_practice/tree/master/0319-bulb-switcher) |
 <!---LeetCode Topics End-->
