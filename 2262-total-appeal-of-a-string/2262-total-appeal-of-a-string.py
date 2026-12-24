@@ -1,27 +1,17 @@
 class Solution:
     def appealSum(self, s: str) -> int:
-        seen = [-1]*26
-        # curr stands for the strings up to that previous point
-        # when you are at position idx, 
-        # that character contributes (idx - seen[i]) -- the individual chars
-        # but it also contributes to all strings before it 
-        # that is the reason you do the rslt += curr
-        # because in addition to contributing curr it also contributes the (idx - seen[i])
-        # abc - test case
-        # for a it is 1,
-        # when you get to b that idx - seen[i] gets you 2
-        #  but you add that to rslt so you add 3
-        # when you see c -- that itself contributes 3 i.e., a b c
-        #  but it also contributes ab bc abc - so total of 6
-        # similarly if it repeats
-        rslt,curr = 0,0
+        n = len(s)
+        #position of each character 
+        last = [-1]*26
 
+        rslt = 0
         for idx,chq in enumerate(s):
-            i = ord(chq) - ord("a")
+            ichq = ord(chq) - ord("a")
+            lftlen = (idx - last[ichq])
+            rgtlen = (n - idx)
+            rslt += lftlen * rgtlen
 
-            curr += (idx - seen[i])
-            seen[i] = idx 
-            rslt += curr
+            last[ichq] = idx
         return rslt
 
 
