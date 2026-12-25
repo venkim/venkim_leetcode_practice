@@ -32,6 +32,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0219-contains-duplicate-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0219-contains-duplicate-ii) |
 | [0303-range-sum-query-immutable](https://github.com/venkim/venkim_leetcode_practice/tree/master/0303-range-sum-query-immutable) |
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
+| [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
@@ -113,6 +114,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
 | [0234-palindrome-linked-list](https://github.com/venkim/venkim_leetcode_practice/tree/master/0234-palindrome-linked-list) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+| [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 ## Enumeration
 |  |
@@ -169,6 +171,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
+| [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 ## Backtracking
 |  |
