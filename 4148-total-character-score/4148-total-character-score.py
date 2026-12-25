@@ -1,9 +1,7 @@
 class Solution:
     def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
         scoremap = dict(zip(chars, limits))
-
-
-        print("scoremap is ", scoremap)
+        #print("scoremap is ", scoremap)
 
         rslt = 0
         for chq in word:
