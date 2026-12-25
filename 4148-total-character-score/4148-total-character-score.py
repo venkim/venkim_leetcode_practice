@@ -1,9 +1,8 @@
 class Solution:
     def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
-        scoremap = defaultdict(int)
-        for idx, chq in enumerate(chars):
-            scoremap[chars[idx]] = limits[idx]
-        
+        scoremap = dict(zip(chars, limits))
+
+
         print("scoremap is ", scoremap)
 
         rslt = 0
