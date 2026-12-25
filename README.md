@@ -79,12 +79,14 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
+| [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
 | [0742-closest-leaf-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/0742-closest-leaf-in-a-binary-tree) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 ## Breadth-First Search
 |  |
 | ------- |
+| [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
 | [0742-closest-leaf-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/0742-closest-leaf-in-a-binary-tree) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
@@ -189,6 +191,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0231-power-of-two](https://github.com/venkim/venkim_leetcode_practice/tree/master/0231-power-of-two) |
 | [0258-add-digits](https://github.com/venkim/venkim_leetcode_practice/tree/master/0258-add-digits) |
 | [0319-bulb-switcher](https://github.com/venkim/venkim_leetcode_practice/tree/master/0319-bulb-switcher) |
+| [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
 ## Binary Search
 |  |
 | ------- |
@@ -202,6 +205,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0136-single-number](https://github.com/venkim/venkim_leetcode_practice/tree/master/0136-single-number) |
 | [0231-power-of-two](https://github.com/venkim/venkim_leetcode_practice/tree/master/0231-power-of-two) |
+| [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
 ## Counting
 |  |
 | ------- |
