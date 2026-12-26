@@ -36,6 +36,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
 | [1856-maximum-subarray-min-product](https://github.com/venkim/venkim_leetcode_practice/tree/master/1856-maximum-subarray-min-product) |
+| [1944-number-of-visible-people-in-a-queue](https://github.com/venkim/venkim_leetcode_practice/tree/master/1944-number-of-visible-people-in-a-queue) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
@@ -123,6 +124,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0901-online-stock-span](https://github.com/venkim/venkim_leetcode_practice/tree/master/0901-online-stock-span) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
 | [1856-maximum-subarray-min-product](https://github.com/venkim/venkim_leetcode_practice/tree/master/1856-maximum-subarray-min-product) |
+| [1944-number-of-visible-people-in-a-queue](https://github.com/venkim/venkim_leetcode_practice/tree/master/1944-number-of-visible-people-in-a-queue) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 ## Enumeration
 |  |
@@ -184,6 +186,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0901-online-stock-span](https://github.com/venkim/venkim_leetcode_practice/tree/master/0901-online-stock-span) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
 | [1856-maximum-subarray-min-product](https://github.com/venkim/venkim_leetcode_practice/tree/master/1856-maximum-subarray-min-product) |
+| [1944-number-of-visible-people-in-a-queue](https://github.com/venkim/venkim_leetcode_practice/tree/master/1944-number-of-visible-people-in-a-queue) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 ## Backtracking
 |  |
