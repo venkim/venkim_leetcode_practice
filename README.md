@@ -25,6 +25,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
 | [0049-group-anagrams](https://github.com/venkim/venkim_leetcode_practice/tree/master/0049-group-anagrams) |
 | [0051-n-queens](https://github.com/venkim/venkim_leetcode_practice/tree/master/0051-n-queens) |
+| [0084-largest-rectangle-in-histogram](https://github.com/venkim/venkim_leetcode_practice/tree/master/0084-largest-rectangle-in-histogram) |
 | [0136-single-number](https://github.com/venkim/venkim_leetcode_practice/tree/master/0136-single-number) |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
@@ -115,6 +116,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0020-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0020-valid-parentheses) |
 | [0032-longest-valid-parentheses](https://github.com/venkim/venkim_leetcode_practice/tree/master/0032-longest-valid-parentheses) |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
+| [0084-largest-rectangle-in-histogram](https://github.com/venkim/venkim_leetcode_practice/tree/master/0084-largest-rectangle-in-histogram) |
 | [0234-palindrome-linked-list](https://github.com/venkim/venkim_leetcode_practice/tree/master/0234-palindrome-linked-list) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
@@ -176,6 +178,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
+| [0084-largest-rectangle-in-histogram](https://github.com/venkim/venkim_leetcode_practice/tree/master/0084-largest-rectangle-in-histogram) |
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
 | [1856-maximum-subarray-min-product](https://github.com/venkim/venkim_leetcode_practice/tree/master/1856-maximum-subarray-min-product) |
@@ -269,4 +272,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [1856-maximum-subarray-min-product](https://github.com/venkim/venkim_leetcode_practice/tree/master/1856-maximum-subarray-min-product) |
+## Range Minimum/Maximum Query
+|  |
+| ------- |
+| [0084-largest-rectangle-in-histogram](https://github.com/venkim/venkim_leetcode_practice/tree/master/0084-largest-rectangle-in-histogram) |
 <!---LeetCode Topics End-->
