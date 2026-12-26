@@ -42,6 +42,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
+| [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 | [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
 ## Dynamic Programming
 |  |
@@ -74,6 +75,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 | [2262-total-appeal-of-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/2262-total-appeal-of-a-string) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 ## Tree
 |  |
 | ------- |
@@ -144,6 +146,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 ## Heap (Priority Queue)
 |  |
 | ------- |
@@ -243,6 +246,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0258-add-digits](https://github.com/venkim/venkim_leetcode_practice/tree/master/0258-add-digits) |
+| [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 ## Number Theory
 |  |
 | ------- |
