@@ -42,6 +42,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
+| [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 | [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
@@ -154,6 +155,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0023-merge-k-sorted-lists](https://github.com/venkim/venkim_leetcode_practice/tree/master/0023-merge-k-sorted-lists) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
+| [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
 ## Quickselect
 |  |
 | ------- |
@@ -207,6 +209,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [0219-contains-duplicate-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0219-contains-duplicate-ii) |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
+| [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
 ## Math
 |  |
 | ------- |
@@ -294,12 +297,15 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
+| [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
 ## Ordered Set
 |  |
 | ------- |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
+| [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
 ## Monotonic Queue
 |  |
 | ------- |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
+| [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
 <!---LeetCode Topics End-->
