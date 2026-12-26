@@ -25,7 +25,6 @@ class Solution:
             curarea = curwid * xcurhgt
             maxarea = max(maxarea, curarea) 
 
-
         return maxarea 
         
 
