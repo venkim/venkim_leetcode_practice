@@ -36,6 +36,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [1046-last-stone-weight](https://github.com/venkim/venkim_leetcode_practice/tree/master/1046-last-stone-weight) |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
 | [1856-maximum-subarray-min-product](https://github.com/venkim/venkim_leetcode_practice/tree/master/1856-maximum-subarray-min-product) |
@@ -146,6 +147,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 ## Sorting
 |  |
 | ------- |
@@ -154,6 +156,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 ## Heap (Priority Queue)
@@ -163,6 +166,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0703-kth-largest-element-in-a-stream) |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [1046-last-stone-weight](https://github.com/venkim/venkim_leetcode_practice/tree/master/1046-last-stone-weight) |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
 | [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
@@ -171,6 +175,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 ## Linked List
 |  |
 | ------- |
@@ -230,6 +235,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0258-add-digits](https://github.com/venkim/venkim_leetcode_practice/tree/master/0258-add-digits) |
 | [0319-bulb-switcher](https://github.com/venkim/venkim_leetcode_practice/tree/master/0319-bulb-switcher) |
 | [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 ## Binary Search
 |  |
 | ------- |
@@ -327,4 +333,12 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+## Geometry
+|  |
+| ------- |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
+## K-D Tree
+|  |
+| ------- |
+| [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 <!---LeetCode Topics End-->
