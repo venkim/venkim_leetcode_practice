@@ -32,6 +32,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [0219-contains-duplicate-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0219-contains-duplicate-ii) |
 | [0303-range-sum-query-immutable](https://github.com/venkim/venkim_leetcode_practice/tree/master/0303-range-sum-query-immutable) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
@@ -73,6 +74,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [0219-contains-duplicate-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0219-contains-duplicate-ii) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0359-logger-rate-limiter](https://github.com/venkim/venkim_leetcode_practice/tree/master/0359-logger-rate-limiter) |
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
@@ -143,6 +145,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0023-merge-k-sorted-lists](https://github.com/venkim/venkim_leetcode_practice/tree/master/0023-merge-k-sorted-lists) |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 ## Sorting
 |  |
 | ------- |
@@ -150,6 +153,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 ## Heap (Priority Queue)
@@ -157,6 +161,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0023-merge-k-sorted-lists](https://github.com/venkim/venkim_leetcode_practice/tree/master/0023-merge-k-sorted-lists) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0703-kth-largest-element-in-a-stream) |
 | [1046-last-stone-weight](https://github.com/venkim/venkim_leetcode_practice/tree/master/1046-last-stone-weight) |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
@@ -165,6 +170,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 ## Linked List
 |  |
 | ------- |
@@ -242,6 +248,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 ## Boyer–Moore Majority Vote Algorithm
 |  |
@@ -316,4 +323,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit](https://github.com/venkim/venkim_leetcode_practice/tree/master/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit) |
 | [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
+## Bucket Sort
+|  |
+| ------- |
+| [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 <!---LeetCode Topics End-->
