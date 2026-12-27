@@ -33,6 +33,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0219-contains-duplicate-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0219-contains-duplicate-ii) |
 | [0303-range-sum-query-immutable](https://github.com/venkim/venkim_leetcode_practice/tree/master/0303-range-sum-query-immutable) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
@@ -63,6 +64,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Matrix
 |  |
 | ------- |
+| [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 | [1992-find-all-groups-of-farmland](https://github.com/venkim/venkim_leetcode_practice/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 ## Hash Table
@@ -156,6 +158,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
@@ -165,6 +168,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0023-merge-k-sorted-lists](https://github.com/venkim/venkim_leetcode_practice/tree/master/0023-merge-k-sorted-lists) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0703-kth-largest-element-in-a-stream) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [1046-last-stone-weight](https://github.com/venkim/venkim_leetcode_practice/tree/master/1046-last-stone-weight) |
@@ -240,6 +244,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0035-search-insert-position](https://github.com/venkim/venkim_leetcode_practice/tree/master/0035-search-insert-position) |
+| [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 ## Memoization
 |  |
 | ------- |
