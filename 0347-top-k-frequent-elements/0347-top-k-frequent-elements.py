@@ -2,7 +2,7 @@ class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
         # get the frequency map using Counter collections
         cntr = collections.Counter(nums)
-        frqmap = dict( sorted(cntr.items(), key = lambda x: (x[1]), reverse=True))
+        frqmap = dict( sorted(cntr.items(), key = lambda x: (x[1]), reverse=True) )
         return list(frqmap.keys())[0:k] 
 
         
