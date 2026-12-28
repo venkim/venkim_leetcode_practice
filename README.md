@@ -17,6 +17,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/venkim/venkim_leetcode_practice/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 | [2262-total-appeal-of-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/2262-total-appeal-of-a-string) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3894-traffic-signal-color](https://github.com/venkim/venkim_leetcode_practice/tree/master/3894-traffic-signal-color) |
 ## Array
 |  |
 | ------- |
@@ -243,6 +244,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0319-bulb-switcher](https://github.com/venkim/venkim_leetcode_practice/tree/master/0319-bulb-switcher) |
 | [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
+| [3894-traffic-signal-color](https://github.com/venkim/venkim_leetcode_practice/tree/master/3894-traffic-signal-color) |
 ## Binary Search
 |  |
 | ------- |
@@ -279,6 +281,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0258-add-digits](https://github.com/venkim/venkim_leetcode_practice/tree/master/0258-add-digits) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
+| [3894-traffic-signal-color](https://github.com/venkim/venkim_leetcode_practice/tree/master/3894-traffic-signal-color) |
 ## Number Theory
 |  |
 | ------- |
