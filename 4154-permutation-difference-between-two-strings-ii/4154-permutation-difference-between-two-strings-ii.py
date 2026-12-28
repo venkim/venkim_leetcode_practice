@@ -16,10 +16,7 @@ class Solution:
                 diff = abs( smlist[chq][i] - tmlist[chq][i])
                 rslt += diff
 
-        return rslt    
-        
-
-        
+        return rslt
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
