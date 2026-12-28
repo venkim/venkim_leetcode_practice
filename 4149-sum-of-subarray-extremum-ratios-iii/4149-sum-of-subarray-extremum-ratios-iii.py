@@ -10,9 +10,7 @@ class Solution:
             else:
                 total += count * (count + 1) // 2
                 count = 1
-
         total += count * (1 + count) // 2
-
         return total
         
 
