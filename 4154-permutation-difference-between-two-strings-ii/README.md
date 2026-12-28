@@ -1,4 +1,4 @@
-<h2><a href="https://leetcode.com/problems/permutation-difference-between-two-strings-ii">4490. Permutation Difference Between Two Strings II</a></h2><h3>Medium</h3><hr><p>You are given two strings <code>s</code> and <code>t</code> of the <strong>same</strong> length, consisting of lowercase English letters, where <code>t</code> is an <strong><span data-keyword="anagram">anagram</span></strong> of <code>s</code>.</p>
+<h2><a href="https://leetcode.com/problems/permutation-difference-between-two-strings-ii">4154. Permutation Difference Between Two Strings II</a></h2><h3>Medium</h3><hr><p>You are given two strings <code>s</code> and <code>t</code> of the <strong>same</strong> length, consisting of lowercase English letters, where <code>t</code> is an <strong><span data-keyword="anagram">anagram</span></strong> of <code>s</code>.</p>
 
 <p>A pairing is <strong>valid</strong> if every index <code>i</code> of <code>s</code> is paired with <strong>exactly one</strong> index <code>j</code> of <code>t</code> such that <code>s[i] == t[j]</code>, and every index of <code>t</code> is used <strong>exactly once</strong>.</p>
 
