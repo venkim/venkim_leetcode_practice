@@ -1,4 +1,4 @@
-<h2><a href="https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iii">4504. Sum of Subarray Extremum Ratios III</a></h2><h3>Medium</h3><hr><p>You are given an integer array <code>nums</code>.</p>
+<h2><a href="https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iii/">4149. Sum of Subarray Extremum Ratios III</a></h2><h3>Medium</h3><hr><p>You are given an integer array <code>nums</code>.</p>
 
 <p>For a <strong><span data-keyword="subarray-nonempty">subarray</span></strong>, let:</p>
 
