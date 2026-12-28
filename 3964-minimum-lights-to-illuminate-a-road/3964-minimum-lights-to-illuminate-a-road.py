@@ -13,13 +13,13 @@ class Solution:
                 diffary[lft] += 1
                 if rgt + 1 < n:
                     diffary[rgt + 1] -= 1
-        
+
         for i in range(1, n):
-            diffary[i] = diffary[i] + diffary[i-1]
+            diffary[i] += diffary[i-1]
 
         rslt = 0
         for i in range(n):
-            if lights[i] == 0 and diffary[i] == 0:
+            if diffary[i] == 0:
                 rslt += 1
                 diffary[i] = 1
                 if i + 1 < n:
