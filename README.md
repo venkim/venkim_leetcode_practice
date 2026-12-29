@@ -162,6 +162,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
 | [0217-contains-duplicate](https://github.com/venkim/venkim_leetcode_practice/tree/master/0217-contains-duplicate) |
+| [0295-find-median-from-data-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0295-find-median-from-data-stream) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
@@ -172,6 +173,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0023-merge-k-sorted-lists](https://github.com/venkim/venkim_leetcode_practice/tree/master/0023-merge-k-sorted-lists) |
 | [0215-kth-largest-element-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0215-kth-largest-element-in-an-array) |
+| [0295-find-median-from-data-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0295-find-median-from-data-stream) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0373-find-k-pairs-with-smallest-sums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0373-find-k-pairs-with-smallest-sums) |
 | [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
@@ -209,6 +211,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0042-trapping-rain-water](https://github.com/venkim/venkim_leetcode_practice/tree/master/0042-trapping-rain-water) |
 | [0234-palindrome-linked-list](https://github.com/venkim/venkim_leetcode_practice/tree/master/0234-palindrome-linked-list) |
+| [0295-find-median-from-data-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0295-find-median-from-data-stream) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 ## Monotonic Stack
 |  |
@@ -292,6 +295,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Design
 |  |
 | ------- |
+| [0295-find-median-from-data-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0295-find-median-from-data-stream) |
 | [0303-range-sum-query-immutable](https://github.com/venkim/venkim_leetcode_practice/tree/master/0303-range-sum-query-immutable) |
 | [0359-logger-rate-limiter](https://github.com/venkim/venkim_leetcode_practice/tree/master/0359-logger-rate-limiter) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0703-kth-largest-element-in-a-stream) |
@@ -314,6 +318,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 ## Data Stream
 |  |
 | ------- |
+| [0295-find-median-from-data-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0295-find-median-from-data-stream) |
 | [0359-logger-rate-limiter](https://github.com/venkim/venkim_leetcode_practice/tree/master/0359-logger-rate-limiter) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0703-kth-largest-element-in-a-stream) |
 | [0901-online-stock-span](https://github.com/venkim/venkim_leetcode_practice/tree/master/0901-online-stock-span) |
