@@ -49,6 +49,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [2104-sum-of-subarray-ranges](https://github.com/venkim/venkim_leetcode_practice/tree/master/2104-sum-of-subarray-ranges) |
 | [2762-continuous-subarrays](https://github.com/venkim/venkim_leetcode_practice/tree/master/2762-continuous-subarrays) |
+| [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
 | [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
@@ -63,6 +64,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/venkim/venkim_leetcode_practice/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/venkim/venkim_leetcode_practice/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [2262-total-appeal-of-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/2262-total-appeal-of-a-string) |
+| [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 ## Matrix
 |  |
@@ -260,6 +262,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0136-single-number](https://github.com/venkim/venkim_leetcode_practice/tree/master/0136-single-number) |
 | [0231-power-of-two](https://github.com/venkim/venkim_leetcode_practice/tree/master/0231-power-of-two) |
 | [0672-bulb-switcher-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0672-bulb-switcher-ii) |
+| [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
 ## Counting
 |  |
 | ------- |
@@ -353,4 +356,16 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
+## Graph Theory
+|  |
+| ------- |
+| [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
+## Topological Sort
+|  |
+| ------- |
+| [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
+## Bitmask
+|  |
+| ------- |
+| [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
 <!---LeetCode Topics End-->
