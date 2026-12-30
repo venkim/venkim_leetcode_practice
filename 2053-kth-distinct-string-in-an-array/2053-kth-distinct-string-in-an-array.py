@@ -8,4 +8,3 @@ class Solution:
             if runcnt == k:
                 return xstr
         return ""
-        
