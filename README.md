@@ -39,6 +39,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0373-find-k-pairs-with-smallest-sums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0373-find-k-pairs-with-smallest-sums) |
 | [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
+| [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [0739-daily-temperatures](https://github.com/venkim/venkim_leetcode_practice/tree/master/0739-daily-temperatures) |
 | [0907-sum-of-subarray-minimums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0907-sum-of-subarray-minimums) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
@@ -88,6 +89,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0359-logger-rate-limiter](https://github.com/venkim/venkim_leetcode_practice/tree/master/0359-logger-rate-limiter) |
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
+| [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
 | [2053-kth-distinct-string-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/2053-kth-distinct-string-in-an-array) |
 | [2262-total-appeal-of-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/2262-total-appeal-of-a-string) |
@@ -170,6 +172,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0295-find-median-from-data-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0295-find-median-from-data-stream) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
+| [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 | [3842-toggle-light-bulbs](https://github.com/venkim/venkim_leetcode_practice/tree/master/3842-toggle-light-bulbs) |
@@ -183,6 +186,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
 | [0373-find-k-pairs-with-smallest-sums](https://github.com/venkim/venkim_leetcode_practice/tree/master/0373-find-k-pairs-with-smallest-sums) |
 | [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
+| [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/venkim/venkim_leetcode_practice/tree/master/0703-kth-largest-element-in-a-stream) |
 | [0973-k-closest-points-to-origin](https://github.com/venkim/venkim_leetcode_practice/tree/master/0973-k-closest-points-to-origin) |
 | [1046-last-stone-weight](https://github.com/venkim/venkim_leetcode_practice/tree/master/1046-last-stone-weight) |
@@ -278,6 +282,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | ------- |
 | [0169-majority-element](https://github.com/venkim/venkim_leetcode_practice/tree/master/0169-majority-element) |
 | [0347-top-k-frequent-elements](https://github.com/venkim/venkim_leetcode_practice/tree/master/0347-top-k-frequent-elements) |
+| [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [2053-kth-distinct-string-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/2053-kth-distinct-string-in-an-array) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 ## Boyer–Moore Majority Vote Algorithm
@@ -319,6 +324,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0253-meeting-rooms-ii](https://github.com/venkim/venkim_leetcode_practice/tree/master/0253-meeting-rooms-ii) |
+| [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 ## Binary Search Tree
 |  |
