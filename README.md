@@ -269,6 +269,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [0035-search-insert-position](https://github.com/venkim/venkim_leetcode_practice/tree/master/0035-search-insert-position) |
+| [0278-first-bad-version](https://github.com/venkim/venkim_leetcode_practice/tree/master/0278-first-bad-version) |
 | [0378-kth-smallest-element-in-a-sorted-matrix](https://github.com/venkim/venkim_leetcode_practice/tree/master/0378-kth-smallest-element-in-a-sorted-matrix) |
 ## Memoization
 |  |
@@ -396,4 +397,8 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 |  |
 | ------- |
 | [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/venkim/venkim_leetcode_practice/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
+## Interactive
+|  |
+| ------- |
+| [0278-first-bad-version](https://github.com/venkim/venkim_leetcode_practice/tree/master/0278-first-bad-version) |
 <!---LeetCode Topics End-->
