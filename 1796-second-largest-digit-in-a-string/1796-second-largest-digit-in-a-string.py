@@ -7,6 +7,6 @@ class Solution:
                 if num > fst:
                     scd = fst
                     fst = num
-                elif scd < num < fst:
+                elif scd < num and num < fst:
                     scd = num
         return scd
