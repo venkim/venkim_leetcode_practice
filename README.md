@@ -13,6 +13,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0076-minimum-window-substring](https://github.com/venkim/venkim_leetcode_practice/tree/master/0076-minimum-window-substring) |
 | [0536-construct-binary-tree-from-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0536-construct-binary-tree-from-string) |
 | [0767-reorganize-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0767-reorganize-string) |
+| [1796-second-largest-digit-in-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/1796-second-largest-digit-in-a-string) |
 | [1844-replace-all-digits-with-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/1844-replace-all-digits-with-characters) |
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [2053-kth-distinct-string-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/2053-kth-distinct-string-in-an-array) |
@@ -93,6 +94,7 @@ Collection of LeetCode / GFG / Hackerrank questions to ace the coding interview!
 | [0621-task-scheduler](https://github.com/venkim/venkim_leetcode_practice/tree/master/0621-task-scheduler) |
 | [0767-reorganize-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/0767-reorganize-string) |
 | [1740-find-distance-in-a-binary-tree](https://github.com/venkim/venkim_leetcode_practice/tree/master/1740-find-distance-in-a-binary-tree) |
+| [1796-second-largest-digit-in-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/1796-second-largest-digit-in-a-string) |
 | [2053-kth-distinct-string-in-an-array](https://github.com/venkim/venkim_leetcode_practice/tree/master/2053-kth-distinct-string-in-an-array) |
 | [2262-total-appeal-of-a-string](https://github.com/venkim/venkim_leetcode_practice/tree/master/2262-total-appeal-of-a-string) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/venkim/venkim_leetcode_practice/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
